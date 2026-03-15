@@ -25,12 +25,26 @@ export const generateAIInsights = async (industry) => {
           Include at least 5 skills and trends.
         `;
 
-    const { result } = await generateWithAI(prompt);
-    const response = result.response;
-    const text = response.text();
+    try {
+        const { result } = await generateWithAI(prompt);
+        const response = result.response;
+        const text = response.text();
 
-    const cleanedText = text.replace(/```(?:json)?\n?/g, "").trim();
-    return JSON.parse(cleanedText);
+        const cleanedText = text.replace(/```(?:json)?\n?/g, "").trim();
+        return JSON.parse(cleanedText);
+    } catch (error) {
+        console.error("AI Generation Error in Dashboard:", error);
+        // Return a basic fallback structure so the page doesn't crash
+        return {
+            salaryRanges: [],
+            growthRate: 0,
+            demandLevel: "Medium",
+            topSkills: [],
+            marketOutlook: "Neutral",
+            keyTrends: [],
+            recommendedSkills: []
+        };
+    }
 };
 
 export async function getIndustryInsights() {
@@ -47,6 +61,10 @@ export async function getIndustryInsights() {
 
     if (!user) {
         throw new Error('User not found');
+    }
+
+    if (!user.industry) {
+        return null;
     }
 
     if (!user.industryInsight) {

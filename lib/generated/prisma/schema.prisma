@@ -55,6 +55,8 @@ model User {
   email           String           @unique
   name            String?
   imageUrl        String?
+  /// interviewIQ origin: user credits for interview runs / purchases
+  credits         Int              @default(100)
   industry        String? // Combined industry-subindustry (e.g., "tech-software-development")
   industryInsight IndustryInsight? @relation(fields: [industry], references: [industry])
   createdAt       DateTime         @default(now())
@@ -80,6 +82,55 @@ model User {
   messages              MentorMessage[]
   recommendations       MentorRecommendation[] @relation("MenteeRecommendations")
   notifications         Notification[]
+
+  /// interviewIQ origin: interviews + payments
+  interviewIqInterviews InterviewIQInterview[]
+  interviewIqPayments   InterviewIQPayment[]
+}
+
+/// interviewIQ origin: Interview sessions (ported from Mongoose `Interview`)
+model InterviewIQInterview {
+  id     String @id @default(cuid())
+  userId String
+  user   User   @relation(fields: [userId], references: [id])
+
+  role       String
+  experience String
+  mode       String // "HR" | "Technical" (kept as string for compatibility)
+  resumeText String? @db.Text
+
+  /// Array of question objects (question, difficulty, timeLimit, answer, feedback, score, confidence, communication, correctness)
+  questions  Json?
+  finalScore Float  @default(0)
+  status     String @default("Incompleted") // "Incompleted" | "completed"
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
+  @@index([status])
+  @@index([createdAt])
+}
+
+/// interviewIQ origin: Payments (ported from Mongoose `Payment`)
+model InterviewIQPayment {
+  id     String @id @default(cuid())
+  userId String
+  user   User   @relation(fields: [userId], references: [id])
+
+  planId            String?
+  amount            Int?
+  credits           Int?
+  razorpayOrderId   String?
+  razorpayPaymentId String?
+  status            String  @default("created") // created | paid | failed
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
+  @@index([razorpayOrderId])
+  @@index([status])
 }
 
 model Assessment {

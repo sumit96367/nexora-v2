@@ -36,14 +36,23 @@ export default function RootLayout({ children }) {
             enableSystem
             disableTransitionOnChange
           >
-            {/*header */}
             <Header />
             <main className="min-h-screen"> {children} </main>
             <Toaster richColors />
-            {/*footer */}
-            <footer className="bg-muted/50 py-12">
-              <div className="container mx-auto px-4 text-center text-gray-200">
-                <p>Made by Sumit</p>
+            <footer className="border-t border-white/5 bg-slate-900/50 backdrop-blur-xl py-12 relative z-10">
+              <div className="container mx-auto px-4 text-center">
+                <div className="flex flex-col items-center gap-4">
+                  <div className="text-xl font-black text-white tracking-widest uppercase">
+                    nexora<span className="text-emerald-500">.ai</span>
+                  </div>
+                  <p className="text-slate-500 text-sm font-bold tracking-tight">
+                    Architecting the future of technical excellence.
+                  </p>
+                  <div className="h-px w-20 bg-emerald-500/20 my-4" />
+                  <p className="text-slate-600 text-xs font-black uppercase tracking-[2px]">
+                    © {new Date().getFullYear()} NEXORA CORE SIMULATIONS
+                  </p>
+                </div>
               </div>
             </footer>
           </ThemeProvider>

@@ -50,128 +50,179 @@ enum NotificationType {
 }
 
 model User {
-  id            String    @id @default(uuid())
-  clerkUserId   String    @unique // clerk user id
-  email         String    @unique
-  name          String?
-  imageUrl      String?
-  industry      String?    // Combined industry-subindustry (e.g., "tech-software-development")
+  id              String           @id @default(uuid())
+  clerkUserId     String           @unique // clerk user id
+  email           String           @unique
+  name            String?
+  imageUrl        String?
+  /// interviewIQ origin: user credits for interview runs / purchases
+  credits         Int              @default(100)
+  industry        String? // Combined industry-subindustry (e.g., "tech-software-development")
   industryInsight IndustryInsight? @relation(fields: [industry], references: [industry])
-  createdAt     DateTime  @default(now())
-  updatedAt     DateTime  @updatedAt
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
 
   // Profile fields
-  bio           String?
-  experience    Int?      // Years of experience
-  
+  bio        String?
+  experience Int? // Years of experience
+
   // Relations
-  skills        String[]  // Array of skills
-  assessments   Assessment[]
-  resume        Resume?
-  coverLetter   CoverLetter[]
+  skills      String[] // Array of skills
+  assessments Assessment[]
+  resume      Resume?
+  coverLetter CoverLetter[]
 
   // Mentor fields
-  mentorStatus          MentorStatus @default(NONE)
+  mentorStatus          MentorStatus           @default(NONE)
   mentorStatusReason    String?
   mentorStatusUpdatedAt DateTime?
   mentorProfile         MentorProfile?
-  mentorSessions        MentorSession[] @relation("MenteeSessions")
-  conversations         MentorConversation[] @relation("MenteeConversations")
+  mentorSessions        MentorSession[]        @relation("MenteeSessions")
+  conversations         MentorConversation[]   @relation("MenteeConversations")
   messages              MentorMessage[]
   recommendations       MentorRecommendation[] @relation("MenteeRecommendations")
   notifications         Notification[]
+
+  /// interviewIQ origin: interviews + payments
+  interviewIqInterviews InterviewIQInterview[]
+  interviewIqPayments   InterviewIQPayment[]
+}
+
+/// interviewIQ origin: Interview sessions (ported from Mongoose `Interview`)
+model InterviewIQInterview {
+  id     String @id @default(cuid())
+  userId String
+  user   User   @relation(fields: [userId], references: [id])
+
+  role       String
+  experience String
+  mode       String // "HR" | "Technical" (kept as string for compatibility)
+  resumeText String? @db.Text
+
+  /// Array of question objects (question, difficulty, timeLimit, answer, feedback, score, confidence, communication, correctness)
+  questions  Json?
+  finalScore Float  @default(0)
+  status     String @default("Incompleted") // "Incompleted" | "completed"
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
+  @@index([status])
+  @@index([createdAt])
+}
+
+/// interviewIQ origin: Payments (ported from Mongoose `Payment`)
+model InterviewIQPayment {
+  id     String @id @default(cuid())
+  userId String
+  user   User   @relation(fields: [userId], references: [id])
+
+  planId            String?
+  amount            Int?
+  credits           Int?
+  razorpayOrderId   String?
+  razorpayPaymentId String?
+  status            String  @default("created") // created | paid | failed
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
+  @@index([razorpayOrderId])
+  @@index([status])
 }
 
 model Assessment {
-  id            String    @id @default(cuid())
-  userId        String
-  user          User      @relation(fields: [userId], references: [id])
-  quizScore     Float     // Overall quiz score
-  questions     Json[]    // Array of {question, answer, userAnswer, isCorrect}
-  category      String    // "Technical", "Behavioral", etc.
-  improvementTip String?  // AI-generated improvement tip
-  createdAt     DateTime  @default(now())
-  updatedAt     DateTime  @updatedAt
+  id             String   @id @default(cuid())
+  userId         String
+  user           User     @relation(fields: [userId], references: [id])
+  quizScore      Float // Overall quiz score
+  questions      Json[] // Array of {question, answer, userAnswer, isCorrect}
+  category       String // "Technical", "Behavioral", etc.
+  improvementTip String? // AI-generated improvement tip
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
 
   @@index([userId])
 }
 
 model Resume {
-  id          String    @id @default(cuid())
-  userId      String    @unique    // One resume per user
-  user        User      @relation(fields: [userId], references: [id])
-  content     String    @db.Text // Markdown content
-  atsScore    Float?
-  feedback    String?
-  createdAt   DateTime  @default(now())
-  updatedAt   DateTime  @updatedAt
+  id        String   @id @default(cuid())
+  userId    String   @unique // One resume per user
+  user      User     @relation(fields: [userId], references: [id])
+  content   String   @db.Text // Markdown content
+  atsScore  Float?
+  feedback  String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }
 
 model CoverLetter {
-  id              String    @id @default(cuid())
-  userId          String
-  user            User      @relation(fields: [userId], references: [id])
-  content         String    // Markdown content
-  jobDescription  String?
-  companyName     String    // Name of the company applying to
-  jobTitle        String    // Position applying for
-  status          String    @default("draft") // draft, completed
-  createdAt       DateTime  @default(now())
-  updatedAt       DateTime  @updatedAt
+  id             String   @id @default(cuid())
+  userId         String
+  user           User     @relation(fields: [userId], references: [id])
+  content        String // Markdown content
+  jobDescription String?
+  companyName    String // Name of the company applying to
+  jobTitle       String // Position applying for
+  status         String   @default("draft") // draft, completed
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
 
   @@index([userId])
 }
 
 // Combined Industry Trends and Salary Insights
 model IndustryInsight {
-  id            String    @id @default(cuid())
-  industry      String    @unique  // The industry this data belongs to (e.g., "tech-software-development")
-  
+  id       String @id @default(cuid())
+  industry String @unique // The industry this data belongs to (e.g., "tech-software-development")
+
   // Users in this industry
-  users         User[]
-  
+  users User[]
+
   // Salary data
-  salaryRanges  Json[]    // Array of { role: string, min: float, max: float, median: float, location: string? }
-  
+  salaryRanges Json[] // Array of { role: string, min: float, max: float, median: float, location: string? }
+
   // Industry trends
-  growthRate    Float     // Industry growth rate
-  demandLevel   String    // "High", "Medium", "Low"
-  topSkills     String[]  // Most in-demand skills
-  
+  growthRate  Float // Industry growth rate
+  demandLevel String // "High", "Medium", "Low"
+  topSkills   String[] // Most in-demand skills
+
   // Market conditions
-  marketOutlook String    // "Positive", "Neutral", "Negative"
-  keyTrends     String[]  // Array of current industry trends
-  
+  marketOutlook String // "Positive", "Neutral", "Negative"
+  keyTrends     String[] // Array of current industry trends
+
   // Learning suggestions
-  recommendedSkills String[]  // Skills recommended for the industry
-  
-  lastUpdated   DateTime  @default(now())
-  nextUpdate    DateTime  // Scheduled update time
+  recommendedSkills String[] // Skills recommended for the industry
+
+  lastUpdated DateTime @default(now())
+  nextUpdate  DateTime // Scheduled update time
 
   @@index([industry])
 }
 
 model MentorProfile {
-  id              String         @id @default(uuid())
-  userId          String         @unique
-  user            User           @relation(fields: [userId], references: [id])
-  status          MentorStatus   @default(PENDING)
+  id              String       @id @default(uuid())
+  userId          String       @unique
+  user            User         @relation(fields: [userId], references: [id])
+  status          MentorStatus @default(PENDING)
   headline        String?
   bio             String?
   yearsExperience Int?
   industries      String[]
   skills          String[]
-  hourlyRate      Decimal?       @db.Decimal(10, 2)
-  currency        String?        @default("USD")
+  hourlyRate      Decimal?     @db.Decimal(10, 2)
+  currency        String?      @default("USD")
   availability    Json?
   ratingAverage   Float?
-  submittedAt     DateTime       @default(now())
+  submittedAt     DateTime     @default(now())
   approvedAt      DateTime?
   rejectedAt      DateTime?
   rejectionReason String?
-  lastEventAt     DateTime       @default(now())
-  createdAt       DateTime       @default(now())
-  updatedAt       DateTime       @updatedAt
+  lastEventAt     DateTime     @default(now())
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
 
   proofDocuments  MentorDocument[]
   sessions        MentorSession[]
@@ -214,7 +265,7 @@ model MentorSession {
   createdAt          DateTime            @default(now())
   updatedAt          DateTime            @updatedAt
 
-  recommendations    MentorRecommendation[]
+  recommendations MentorRecommendation[]
 
   @@index([mentorId])
   @@index([menteeId])
@@ -222,16 +273,16 @@ model MentorSession {
 }
 
 model MentorConversation {
-  id            String          @id @default(uuid())
+  id            String        @id @default(uuid())
   mentorId      String
-  mentor        MentorProfile   @relation(fields: [mentorId], references: [id])
+  mentor        MentorProfile @relation(fields: [mentorId], references: [id])
   menteeId      String
-  mentee        User            @relation("MenteeConversations", fields: [menteeId], references: [id])
+  mentee        User          @relation("MenteeConversations", fields: [menteeId], references: [id])
   lastMessageAt DateTime?
-  createdAt     DateTime        @default(now())
-  updatedAt     DateTime        @updatedAt
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
 
-  messages      MentorMessage[]
+  messages MentorMessage[]
 
   @@unique([mentorId, menteeId])
   @@index([lastMessageAt])

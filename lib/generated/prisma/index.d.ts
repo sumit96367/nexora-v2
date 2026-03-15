@@ -19,6 +19,16 @@ export type PrismaPromise<T> = $Public.PrismaPromise<T>
  */
 export type User = $Result.DefaultSelection<Prisma.$UserPayload>
 /**
+ * Model InterviewIQInterview
+ * interviewIQ origin: Interview sessions (ported from Mongoose `Interview`)
+ */
+export type InterviewIQInterview = $Result.DefaultSelection<Prisma.$InterviewIQInterviewPayload>
+/**
+ * Model InterviewIQPayment
+ * interviewIQ origin: Payments (ported from Mongoose `Payment`)
+ */
+export type InterviewIQPayment = $Result.DefaultSelection<Prisma.$InterviewIQPaymentPayload>
+/**
  * Model Assessment
  * 
  */
@@ -288,6 +298,26 @@ export class PrismaClient<
     * ```
     */
   get user(): Prisma.UserDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.interviewIQInterview`: Exposes CRUD operations for the **InterviewIQInterview** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more InterviewIQInterviews
+    * const interviewIQInterviews = await prisma.interviewIQInterview.findMany()
+    * ```
+    */
+  get interviewIQInterview(): Prisma.InterviewIQInterviewDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.interviewIQPayment`: Exposes CRUD operations for the **InterviewIQPayment** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more InterviewIQPayments
+    * const interviewIQPayments = await prisma.interviewIQPayment.findMany()
+    * ```
+    */
+  get interviewIQPayment(): Prisma.InterviewIQPaymentDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.assessment`: Exposes CRUD operations for the **Assessment** model.
@@ -849,6 +879,8 @@ export namespace Prisma {
 
   export const ModelName: {
     User: 'User',
+    InterviewIQInterview: 'InterviewIQInterview',
+    InterviewIQPayment: 'InterviewIQPayment',
     Assessment: 'Assessment',
     Resume: 'Resume',
     CoverLetter: 'CoverLetter',
@@ -879,7 +911,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "assessment" | "resume" | "coverLetter" | "industryInsight" | "mentorProfile" | "mentorDocument" | "mentorSession" | "mentorConversation" | "mentorMessage" | "mentorRecommendation" | "notification" | "realtimeEvent"
+      modelProps: "user" | "interviewIQInterview" | "interviewIQPayment" | "assessment" | "resume" | "coverLetter" | "industryInsight" | "mentorProfile" | "mentorDocument" | "mentorSession" | "mentorConversation" | "mentorMessage" | "mentorRecommendation" | "notification" | "realtimeEvent"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -954,6 +986,154 @@ export namespace Prisma {
           count: {
             args: Prisma.UserCountArgs<ExtArgs>
             result: $Utils.Optional<UserCountAggregateOutputType> | number
+          }
+        }
+      }
+      InterviewIQInterview: {
+        payload: Prisma.$InterviewIQInterviewPayload<ExtArgs>
+        fields: Prisma.InterviewIQInterviewFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.InterviewIQInterviewFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InterviewIQInterviewPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.InterviewIQInterviewFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InterviewIQInterviewPayload>
+          }
+          findFirst: {
+            args: Prisma.InterviewIQInterviewFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InterviewIQInterviewPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.InterviewIQInterviewFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InterviewIQInterviewPayload>
+          }
+          findMany: {
+            args: Prisma.InterviewIQInterviewFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InterviewIQInterviewPayload>[]
+          }
+          create: {
+            args: Prisma.InterviewIQInterviewCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InterviewIQInterviewPayload>
+          }
+          createMany: {
+            args: Prisma.InterviewIQInterviewCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.InterviewIQInterviewCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InterviewIQInterviewPayload>[]
+          }
+          delete: {
+            args: Prisma.InterviewIQInterviewDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InterviewIQInterviewPayload>
+          }
+          update: {
+            args: Prisma.InterviewIQInterviewUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InterviewIQInterviewPayload>
+          }
+          deleteMany: {
+            args: Prisma.InterviewIQInterviewDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.InterviewIQInterviewUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.InterviewIQInterviewUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InterviewIQInterviewPayload>[]
+          }
+          upsert: {
+            args: Prisma.InterviewIQInterviewUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InterviewIQInterviewPayload>
+          }
+          aggregate: {
+            args: Prisma.InterviewIQInterviewAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateInterviewIQInterview>
+          }
+          groupBy: {
+            args: Prisma.InterviewIQInterviewGroupByArgs<ExtArgs>
+            result: $Utils.Optional<InterviewIQInterviewGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.InterviewIQInterviewCountArgs<ExtArgs>
+            result: $Utils.Optional<InterviewIQInterviewCountAggregateOutputType> | number
+          }
+        }
+      }
+      InterviewIQPayment: {
+        payload: Prisma.$InterviewIQPaymentPayload<ExtArgs>
+        fields: Prisma.InterviewIQPaymentFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.InterviewIQPaymentFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InterviewIQPaymentPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.InterviewIQPaymentFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InterviewIQPaymentPayload>
+          }
+          findFirst: {
+            args: Prisma.InterviewIQPaymentFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InterviewIQPaymentPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.InterviewIQPaymentFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InterviewIQPaymentPayload>
+          }
+          findMany: {
+            args: Prisma.InterviewIQPaymentFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InterviewIQPaymentPayload>[]
+          }
+          create: {
+            args: Prisma.InterviewIQPaymentCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InterviewIQPaymentPayload>
+          }
+          createMany: {
+            args: Prisma.InterviewIQPaymentCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.InterviewIQPaymentCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InterviewIQPaymentPayload>[]
+          }
+          delete: {
+            args: Prisma.InterviewIQPaymentDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InterviewIQPaymentPayload>
+          }
+          update: {
+            args: Prisma.InterviewIQPaymentUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InterviewIQPaymentPayload>
+          }
+          deleteMany: {
+            args: Prisma.InterviewIQPaymentDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.InterviewIQPaymentUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.InterviewIQPaymentUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InterviewIQPaymentPayload>[]
+          }
+          upsert: {
+            args: Prisma.InterviewIQPaymentUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InterviewIQPaymentPayload>
+          }
+          aggregate: {
+            args: Prisma.InterviewIQPaymentAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateInterviewIQPayment>
+          }
+          groupBy: {
+            args: Prisma.InterviewIQPaymentGroupByArgs<ExtArgs>
+            result: $Utils.Optional<InterviewIQPaymentGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.InterviewIQPaymentCountArgs<ExtArgs>
+            result: $Utils.Optional<InterviewIQPaymentCountAggregateOutputType> | number
           }
         }
       }
@@ -1930,6 +2110,8 @@ export namespace Prisma {
   }
   export type GlobalOmitConfig = {
     user?: UserOmit
+    interviewIQInterview?: InterviewIQInterviewOmit
+    interviewIQPayment?: InterviewIQPaymentOmit
     assessment?: AssessmentOmit
     resume?: ResumeOmit
     coverLetter?: CoverLetterOmit
@@ -2043,6 +2225,8 @@ export namespace Prisma {
     messages: number
     recommendations: number
     notifications: number
+    interviewIqInterviews: number
+    interviewIqPayments: number
   }
 
   export type UserCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -2053,6 +2237,8 @@ export namespace Prisma {
     messages?: boolean | UserCountOutputTypeCountMessagesArgs
     recommendations?: boolean | UserCountOutputTypeCountRecommendationsArgs
     notifications?: boolean | UserCountOutputTypeCountNotificationsArgs
+    interviewIqInterviews?: boolean | UserCountOutputTypeCountInterviewIqInterviewsArgs
+    interviewIqPayments?: boolean | UserCountOutputTypeCountInterviewIqPaymentsArgs
   }
 
   // Custom InputTypes
@@ -2113,6 +2299,20 @@ export namespace Prisma {
    */
   export type UserCountOutputTypeCountNotificationsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: NotificationWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountInterviewIqInterviewsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: InterviewIQInterviewWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountInterviewIqPaymentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: InterviewIQPaymentWhereInput
   }
 
 
@@ -2293,10 +2493,12 @@ export namespace Prisma {
   }
 
   export type UserAvgAggregateOutputType = {
+    credits: number | null
     experience: number | null
   }
 
   export type UserSumAggregateOutputType = {
+    credits: number | null
     experience: number | null
   }
 
@@ -2306,6 +2508,7 @@ export namespace Prisma {
     email: string | null
     name: string | null
     imageUrl: string | null
+    credits: number | null
     industry: string | null
     createdAt: Date | null
     updatedAt: Date | null
@@ -2322,6 +2525,7 @@ export namespace Prisma {
     email: string | null
     name: string | null
     imageUrl: string | null
+    credits: number | null
     industry: string | null
     createdAt: Date | null
     updatedAt: Date | null
@@ -2338,6 +2542,7 @@ export namespace Prisma {
     email: number
     name: number
     imageUrl: number
+    credits: number
     industry: number
     createdAt: number
     updatedAt: number
@@ -2352,10 +2557,12 @@ export namespace Prisma {
 
 
   export type UserAvgAggregateInputType = {
+    credits?: true
     experience?: true
   }
 
   export type UserSumAggregateInputType = {
+    credits?: true
     experience?: true
   }
 
@@ -2365,6 +2572,7 @@ export namespace Prisma {
     email?: true
     name?: true
     imageUrl?: true
+    credits?: true
     industry?: true
     createdAt?: true
     updatedAt?: true
@@ -2381,6 +2589,7 @@ export namespace Prisma {
     email?: true
     name?: true
     imageUrl?: true
+    credits?: true
     industry?: true
     createdAt?: true
     updatedAt?: true
@@ -2397,6 +2606,7 @@ export namespace Prisma {
     email?: true
     name?: true
     imageUrl?: true
+    credits?: true
     industry?: true
     createdAt?: true
     updatedAt?: true
@@ -2501,6 +2711,7 @@ export namespace Prisma {
     email: string
     name: string | null
     imageUrl: string | null
+    credits: number
     industry: string | null
     createdAt: Date
     updatedAt: Date
@@ -2537,6 +2748,7 @@ export namespace Prisma {
     email?: boolean
     name?: boolean
     imageUrl?: boolean
+    credits?: boolean
     industry?: boolean
     createdAt?: boolean
     updatedAt?: boolean
@@ -2556,6 +2768,8 @@ export namespace Prisma {
     messages?: boolean | User$messagesArgs<ExtArgs>
     recommendations?: boolean | User$recommendationsArgs<ExtArgs>
     notifications?: boolean | User$notificationsArgs<ExtArgs>
+    interviewIqInterviews?: boolean | User$interviewIqInterviewsArgs<ExtArgs>
+    interviewIqPayments?: boolean | User$interviewIqPaymentsArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
 
@@ -2565,6 +2779,7 @@ export namespace Prisma {
     email?: boolean
     name?: boolean
     imageUrl?: boolean
+    credits?: boolean
     industry?: boolean
     createdAt?: boolean
     updatedAt?: boolean
@@ -2583,6 +2798,7 @@ export namespace Prisma {
     email?: boolean
     name?: boolean
     imageUrl?: boolean
+    credits?: boolean
     industry?: boolean
     createdAt?: boolean
     updatedAt?: boolean
@@ -2601,6 +2817,7 @@ export namespace Prisma {
     email?: boolean
     name?: boolean
     imageUrl?: boolean
+    credits?: boolean
     industry?: boolean
     createdAt?: boolean
     updatedAt?: boolean
@@ -2612,7 +2829,7 @@ export namespace Prisma {
     mentorStatusUpdatedAt?: boolean
   }
 
-  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "clerkUserId" | "email" | "name" | "imageUrl" | "industry" | "createdAt" | "updatedAt" | "bio" | "experience" | "skills" | "mentorStatus" | "mentorStatusReason" | "mentorStatusUpdatedAt", ExtArgs["result"]["user"]>
+  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "clerkUserId" | "email" | "name" | "imageUrl" | "credits" | "industry" | "createdAt" | "updatedAt" | "bio" | "experience" | "skills" | "mentorStatus" | "mentorStatusReason" | "mentorStatusUpdatedAt", ExtArgs["result"]["user"]>
   export type UserInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     industryInsight?: boolean | User$industryInsightArgs<ExtArgs>
     assessments?: boolean | User$assessmentsArgs<ExtArgs>
@@ -2624,6 +2841,8 @@ export namespace Prisma {
     messages?: boolean | User$messagesArgs<ExtArgs>
     recommendations?: boolean | User$recommendationsArgs<ExtArgs>
     notifications?: boolean | User$notificationsArgs<ExtArgs>
+    interviewIqInterviews?: boolean | User$interviewIqInterviewsArgs<ExtArgs>
+    interviewIqPayments?: boolean | User$interviewIqPaymentsArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type UserIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -2646,6 +2865,11 @@ export namespace Prisma {
       messages: Prisma.$MentorMessagePayload<ExtArgs>[]
       recommendations: Prisma.$MentorRecommendationPayload<ExtArgs>[]
       notifications: Prisma.$NotificationPayload<ExtArgs>[]
+      /**
+       * interviewIQ origin: interviews + payments
+       */
+      interviewIqInterviews: Prisma.$InterviewIQInterviewPayload<ExtArgs>[]
+      interviewIqPayments: Prisma.$InterviewIQPaymentPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -2653,6 +2877,10 @@ export namespace Prisma {
       email: string
       name: string | null
       imageUrl: string | null
+      /**
+       * interviewIQ origin: user credits for interview runs / purchases
+       */
+      credits: number
       industry: string | null
       createdAt: Date
       updatedAt: Date
@@ -3066,6 +3294,8 @@ export namespace Prisma {
     messages<T extends User$messagesArgs<ExtArgs> = {}>(args?: Subset<T, User$messagesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MentorMessagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     recommendations<T extends User$recommendationsArgs<ExtArgs> = {}>(args?: Subset<T, User$recommendationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MentorRecommendationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     notifications<T extends User$notificationsArgs<ExtArgs> = {}>(args?: Subset<T, User$notificationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    interviewIqInterviews<T extends User$interviewIqInterviewsArgs<ExtArgs> = {}>(args?: Subset<T, User$interviewIqInterviewsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InterviewIQInterviewPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    interviewIqPayments<T extends User$interviewIqPaymentsArgs<ExtArgs> = {}>(args?: Subset<T, User$interviewIqPaymentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InterviewIQPaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3100,6 +3330,7 @@ export namespace Prisma {
     readonly email: FieldRef<"User", 'String'>
     readonly name: FieldRef<"User", 'String'>
     readonly imageUrl: FieldRef<"User", 'String'>
+    readonly credits: FieldRef<"User", 'Int'>
     readonly industry: FieldRef<"User", 'String'>
     readonly createdAt: FieldRef<"User", 'DateTime'>
     readonly updatedAt: FieldRef<"User", 'DateTime'>
@@ -3730,6 +3961,54 @@ export namespace Prisma {
   }
 
   /**
+   * User.interviewIqInterviews
+   */
+  export type User$interviewIqInterviewsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InterviewIQInterview
+     */
+    select?: InterviewIQInterviewSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the InterviewIQInterview
+     */
+    omit?: InterviewIQInterviewOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InterviewIQInterviewInclude<ExtArgs> | null
+    where?: InterviewIQInterviewWhereInput
+    orderBy?: InterviewIQInterviewOrderByWithRelationInput | InterviewIQInterviewOrderByWithRelationInput[]
+    cursor?: InterviewIQInterviewWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: InterviewIQInterviewScalarFieldEnum | InterviewIQInterviewScalarFieldEnum[]
+  }
+
+  /**
+   * User.interviewIqPayments
+   */
+  export type User$interviewIqPaymentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InterviewIQPayment
+     */
+    select?: InterviewIQPaymentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the InterviewIQPayment
+     */
+    omit?: InterviewIQPaymentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InterviewIQPaymentInclude<ExtArgs> | null
+    where?: InterviewIQPaymentWhereInput
+    orderBy?: InterviewIQPaymentOrderByWithRelationInput | InterviewIQPaymentOrderByWithRelationInput[]
+    cursor?: InterviewIQPaymentWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: InterviewIQPaymentScalarFieldEnum | InterviewIQPaymentScalarFieldEnum[]
+  }
+
+  /**
    * User without action
    */
   export type UserDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -3745,6 +4024,2336 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: UserInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model InterviewIQInterview
+   */
+
+  export type AggregateInterviewIQInterview = {
+    _count: InterviewIQInterviewCountAggregateOutputType | null
+    _avg: InterviewIQInterviewAvgAggregateOutputType | null
+    _sum: InterviewIQInterviewSumAggregateOutputType | null
+    _min: InterviewIQInterviewMinAggregateOutputType | null
+    _max: InterviewIQInterviewMaxAggregateOutputType | null
+  }
+
+  export type InterviewIQInterviewAvgAggregateOutputType = {
+    finalScore: number | null
+  }
+
+  export type InterviewIQInterviewSumAggregateOutputType = {
+    finalScore: number | null
+  }
+
+  export type InterviewIQInterviewMinAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    role: string | null
+    experience: string | null
+    mode: string | null
+    resumeText: string | null
+    finalScore: number | null
+    status: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type InterviewIQInterviewMaxAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    role: string | null
+    experience: string | null
+    mode: string | null
+    resumeText: string | null
+    finalScore: number | null
+    status: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type InterviewIQInterviewCountAggregateOutputType = {
+    id: number
+    userId: number
+    role: number
+    experience: number
+    mode: number
+    resumeText: number
+    questions: number
+    finalScore: number
+    status: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type InterviewIQInterviewAvgAggregateInputType = {
+    finalScore?: true
+  }
+
+  export type InterviewIQInterviewSumAggregateInputType = {
+    finalScore?: true
+  }
+
+  export type InterviewIQInterviewMinAggregateInputType = {
+    id?: true
+    userId?: true
+    role?: true
+    experience?: true
+    mode?: true
+    resumeText?: true
+    finalScore?: true
+    status?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type InterviewIQInterviewMaxAggregateInputType = {
+    id?: true
+    userId?: true
+    role?: true
+    experience?: true
+    mode?: true
+    resumeText?: true
+    finalScore?: true
+    status?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type InterviewIQInterviewCountAggregateInputType = {
+    id?: true
+    userId?: true
+    role?: true
+    experience?: true
+    mode?: true
+    resumeText?: true
+    questions?: true
+    finalScore?: true
+    status?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type InterviewIQInterviewAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which InterviewIQInterview to aggregate.
+     */
+    where?: InterviewIQInterviewWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of InterviewIQInterviews to fetch.
+     */
+    orderBy?: InterviewIQInterviewOrderByWithRelationInput | InterviewIQInterviewOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: InterviewIQInterviewWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` InterviewIQInterviews from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` InterviewIQInterviews.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned InterviewIQInterviews
+    **/
+    _count?: true | InterviewIQInterviewCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: InterviewIQInterviewAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: InterviewIQInterviewSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: InterviewIQInterviewMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: InterviewIQInterviewMaxAggregateInputType
+  }
+
+  export type GetInterviewIQInterviewAggregateType<T extends InterviewIQInterviewAggregateArgs> = {
+        [P in keyof T & keyof AggregateInterviewIQInterview]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateInterviewIQInterview[P]>
+      : GetScalarType<T[P], AggregateInterviewIQInterview[P]>
+  }
+
+
+
+
+  export type InterviewIQInterviewGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: InterviewIQInterviewWhereInput
+    orderBy?: InterviewIQInterviewOrderByWithAggregationInput | InterviewIQInterviewOrderByWithAggregationInput[]
+    by: InterviewIQInterviewScalarFieldEnum[] | InterviewIQInterviewScalarFieldEnum
+    having?: InterviewIQInterviewScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: InterviewIQInterviewCountAggregateInputType | true
+    _avg?: InterviewIQInterviewAvgAggregateInputType
+    _sum?: InterviewIQInterviewSumAggregateInputType
+    _min?: InterviewIQInterviewMinAggregateInputType
+    _max?: InterviewIQInterviewMaxAggregateInputType
+  }
+
+  export type InterviewIQInterviewGroupByOutputType = {
+    id: string
+    userId: string
+    role: string
+    experience: string
+    mode: string
+    resumeText: string | null
+    questions: JsonValue | null
+    finalScore: number
+    status: string
+    createdAt: Date
+    updatedAt: Date
+    _count: InterviewIQInterviewCountAggregateOutputType | null
+    _avg: InterviewIQInterviewAvgAggregateOutputType | null
+    _sum: InterviewIQInterviewSumAggregateOutputType | null
+    _min: InterviewIQInterviewMinAggregateOutputType | null
+    _max: InterviewIQInterviewMaxAggregateOutputType | null
+  }
+
+  type GetInterviewIQInterviewGroupByPayload<T extends InterviewIQInterviewGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<InterviewIQInterviewGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof InterviewIQInterviewGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], InterviewIQInterviewGroupByOutputType[P]>
+            : GetScalarType<T[P], InterviewIQInterviewGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type InterviewIQInterviewSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    role?: boolean
+    experience?: boolean
+    mode?: boolean
+    resumeText?: boolean
+    questions?: boolean
+    finalScore?: boolean
+    status?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["interviewIQInterview"]>
+
+  export type InterviewIQInterviewSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    role?: boolean
+    experience?: boolean
+    mode?: boolean
+    resumeText?: boolean
+    questions?: boolean
+    finalScore?: boolean
+    status?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["interviewIQInterview"]>
+
+  export type InterviewIQInterviewSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    role?: boolean
+    experience?: boolean
+    mode?: boolean
+    resumeText?: boolean
+    questions?: boolean
+    finalScore?: boolean
+    status?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["interviewIQInterview"]>
+
+  export type InterviewIQInterviewSelectScalar = {
+    id?: boolean
+    userId?: boolean
+    role?: boolean
+    experience?: boolean
+    mode?: boolean
+    resumeText?: boolean
+    questions?: boolean
+    finalScore?: boolean
+    status?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type InterviewIQInterviewOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "role" | "experience" | "mode" | "resumeText" | "questions" | "finalScore" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["interviewIQInterview"]>
+  export type InterviewIQInterviewInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type InterviewIQInterviewIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type InterviewIQInterviewIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $InterviewIQInterviewPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "InterviewIQInterview"
+    objects: {
+      user: Prisma.$UserPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      userId: string
+      role: string
+      experience: string
+      mode: string
+      resumeText: string | null
+      /**
+       * Array of question objects (question, difficulty, timeLimit, answer, feedback, score, confidence, communication, correctness)
+       */
+      questions: Prisma.JsonValue | null
+      finalScore: number
+      status: string
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["interviewIQInterview"]>
+    composites: {}
+  }
+
+  type InterviewIQInterviewGetPayload<S extends boolean | null | undefined | InterviewIQInterviewDefaultArgs> = $Result.GetResult<Prisma.$InterviewIQInterviewPayload, S>
+
+  type InterviewIQInterviewCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<InterviewIQInterviewFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: InterviewIQInterviewCountAggregateInputType | true
+    }
+
+  export interface InterviewIQInterviewDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['InterviewIQInterview'], meta: { name: 'InterviewIQInterview' } }
+    /**
+     * Find zero or one InterviewIQInterview that matches the filter.
+     * @param {InterviewIQInterviewFindUniqueArgs} args - Arguments to find a InterviewIQInterview
+     * @example
+     * // Get one InterviewIQInterview
+     * const interviewIQInterview = await prisma.interviewIQInterview.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends InterviewIQInterviewFindUniqueArgs>(args: SelectSubset<T, InterviewIQInterviewFindUniqueArgs<ExtArgs>>): Prisma__InterviewIQInterviewClient<$Result.GetResult<Prisma.$InterviewIQInterviewPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one InterviewIQInterview that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {InterviewIQInterviewFindUniqueOrThrowArgs} args - Arguments to find a InterviewIQInterview
+     * @example
+     * // Get one InterviewIQInterview
+     * const interviewIQInterview = await prisma.interviewIQInterview.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends InterviewIQInterviewFindUniqueOrThrowArgs>(args: SelectSubset<T, InterviewIQInterviewFindUniqueOrThrowArgs<ExtArgs>>): Prisma__InterviewIQInterviewClient<$Result.GetResult<Prisma.$InterviewIQInterviewPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first InterviewIQInterview that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InterviewIQInterviewFindFirstArgs} args - Arguments to find a InterviewIQInterview
+     * @example
+     * // Get one InterviewIQInterview
+     * const interviewIQInterview = await prisma.interviewIQInterview.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends InterviewIQInterviewFindFirstArgs>(args?: SelectSubset<T, InterviewIQInterviewFindFirstArgs<ExtArgs>>): Prisma__InterviewIQInterviewClient<$Result.GetResult<Prisma.$InterviewIQInterviewPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first InterviewIQInterview that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InterviewIQInterviewFindFirstOrThrowArgs} args - Arguments to find a InterviewIQInterview
+     * @example
+     * // Get one InterviewIQInterview
+     * const interviewIQInterview = await prisma.interviewIQInterview.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends InterviewIQInterviewFindFirstOrThrowArgs>(args?: SelectSubset<T, InterviewIQInterviewFindFirstOrThrowArgs<ExtArgs>>): Prisma__InterviewIQInterviewClient<$Result.GetResult<Prisma.$InterviewIQInterviewPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more InterviewIQInterviews that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InterviewIQInterviewFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all InterviewIQInterviews
+     * const interviewIQInterviews = await prisma.interviewIQInterview.findMany()
+     * 
+     * // Get first 10 InterviewIQInterviews
+     * const interviewIQInterviews = await prisma.interviewIQInterview.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const interviewIQInterviewWithIdOnly = await prisma.interviewIQInterview.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends InterviewIQInterviewFindManyArgs>(args?: SelectSubset<T, InterviewIQInterviewFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InterviewIQInterviewPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a InterviewIQInterview.
+     * @param {InterviewIQInterviewCreateArgs} args - Arguments to create a InterviewIQInterview.
+     * @example
+     * // Create one InterviewIQInterview
+     * const InterviewIQInterview = await prisma.interviewIQInterview.create({
+     *   data: {
+     *     // ... data to create a InterviewIQInterview
+     *   }
+     * })
+     * 
+     */
+    create<T extends InterviewIQInterviewCreateArgs>(args: SelectSubset<T, InterviewIQInterviewCreateArgs<ExtArgs>>): Prisma__InterviewIQInterviewClient<$Result.GetResult<Prisma.$InterviewIQInterviewPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many InterviewIQInterviews.
+     * @param {InterviewIQInterviewCreateManyArgs} args - Arguments to create many InterviewIQInterviews.
+     * @example
+     * // Create many InterviewIQInterviews
+     * const interviewIQInterview = await prisma.interviewIQInterview.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends InterviewIQInterviewCreateManyArgs>(args?: SelectSubset<T, InterviewIQInterviewCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many InterviewIQInterviews and returns the data saved in the database.
+     * @param {InterviewIQInterviewCreateManyAndReturnArgs} args - Arguments to create many InterviewIQInterviews.
+     * @example
+     * // Create many InterviewIQInterviews
+     * const interviewIQInterview = await prisma.interviewIQInterview.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many InterviewIQInterviews and only return the `id`
+     * const interviewIQInterviewWithIdOnly = await prisma.interviewIQInterview.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends InterviewIQInterviewCreateManyAndReturnArgs>(args?: SelectSubset<T, InterviewIQInterviewCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InterviewIQInterviewPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a InterviewIQInterview.
+     * @param {InterviewIQInterviewDeleteArgs} args - Arguments to delete one InterviewIQInterview.
+     * @example
+     * // Delete one InterviewIQInterview
+     * const InterviewIQInterview = await prisma.interviewIQInterview.delete({
+     *   where: {
+     *     // ... filter to delete one InterviewIQInterview
+     *   }
+     * })
+     * 
+     */
+    delete<T extends InterviewIQInterviewDeleteArgs>(args: SelectSubset<T, InterviewIQInterviewDeleteArgs<ExtArgs>>): Prisma__InterviewIQInterviewClient<$Result.GetResult<Prisma.$InterviewIQInterviewPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one InterviewIQInterview.
+     * @param {InterviewIQInterviewUpdateArgs} args - Arguments to update one InterviewIQInterview.
+     * @example
+     * // Update one InterviewIQInterview
+     * const interviewIQInterview = await prisma.interviewIQInterview.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends InterviewIQInterviewUpdateArgs>(args: SelectSubset<T, InterviewIQInterviewUpdateArgs<ExtArgs>>): Prisma__InterviewIQInterviewClient<$Result.GetResult<Prisma.$InterviewIQInterviewPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more InterviewIQInterviews.
+     * @param {InterviewIQInterviewDeleteManyArgs} args - Arguments to filter InterviewIQInterviews to delete.
+     * @example
+     * // Delete a few InterviewIQInterviews
+     * const { count } = await prisma.interviewIQInterview.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends InterviewIQInterviewDeleteManyArgs>(args?: SelectSubset<T, InterviewIQInterviewDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more InterviewIQInterviews.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InterviewIQInterviewUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many InterviewIQInterviews
+     * const interviewIQInterview = await prisma.interviewIQInterview.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends InterviewIQInterviewUpdateManyArgs>(args: SelectSubset<T, InterviewIQInterviewUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more InterviewIQInterviews and returns the data updated in the database.
+     * @param {InterviewIQInterviewUpdateManyAndReturnArgs} args - Arguments to update many InterviewIQInterviews.
+     * @example
+     * // Update many InterviewIQInterviews
+     * const interviewIQInterview = await prisma.interviewIQInterview.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more InterviewIQInterviews and only return the `id`
+     * const interviewIQInterviewWithIdOnly = await prisma.interviewIQInterview.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends InterviewIQInterviewUpdateManyAndReturnArgs>(args: SelectSubset<T, InterviewIQInterviewUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InterviewIQInterviewPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one InterviewIQInterview.
+     * @param {InterviewIQInterviewUpsertArgs} args - Arguments to update or create a InterviewIQInterview.
+     * @example
+     * // Update or create a InterviewIQInterview
+     * const interviewIQInterview = await prisma.interviewIQInterview.upsert({
+     *   create: {
+     *     // ... data to create a InterviewIQInterview
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the InterviewIQInterview we want to update
+     *   }
+     * })
+     */
+    upsert<T extends InterviewIQInterviewUpsertArgs>(args: SelectSubset<T, InterviewIQInterviewUpsertArgs<ExtArgs>>): Prisma__InterviewIQInterviewClient<$Result.GetResult<Prisma.$InterviewIQInterviewPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of InterviewIQInterviews.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InterviewIQInterviewCountArgs} args - Arguments to filter InterviewIQInterviews to count.
+     * @example
+     * // Count the number of InterviewIQInterviews
+     * const count = await prisma.interviewIQInterview.count({
+     *   where: {
+     *     // ... the filter for the InterviewIQInterviews we want to count
+     *   }
+     * })
+    **/
+    count<T extends InterviewIQInterviewCountArgs>(
+      args?: Subset<T, InterviewIQInterviewCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], InterviewIQInterviewCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a InterviewIQInterview.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InterviewIQInterviewAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends InterviewIQInterviewAggregateArgs>(args: Subset<T, InterviewIQInterviewAggregateArgs>): Prisma.PrismaPromise<GetInterviewIQInterviewAggregateType<T>>
+
+    /**
+     * Group by InterviewIQInterview.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InterviewIQInterviewGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends InterviewIQInterviewGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: InterviewIQInterviewGroupByArgs['orderBy'] }
+        : { orderBy?: InterviewIQInterviewGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, InterviewIQInterviewGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetInterviewIQInterviewGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the InterviewIQInterview model
+   */
+  readonly fields: InterviewIQInterviewFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for InterviewIQInterview.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__InterviewIQInterviewClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the InterviewIQInterview model
+   */
+  interface InterviewIQInterviewFieldRefs {
+    readonly id: FieldRef<"InterviewIQInterview", 'String'>
+    readonly userId: FieldRef<"InterviewIQInterview", 'String'>
+    readonly role: FieldRef<"InterviewIQInterview", 'String'>
+    readonly experience: FieldRef<"InterviewIQInterview", 'String'>
+    readonly mode: FieldRef<"InterviewIQInterview", 'String'>
+    readonly resumeText: FieldRef<"InterviewIQInterview", 'String'>
+    readonly questions: FieldRef<"InterviewIQInterview", 'Json'>
+    readonly finalScore: FieldRef<"InterviewIQInterview", 'Float'>
+    readonly status: FieldRef<"InterviewIQInterview", 'String'>
+    readonly createdAt: FieldRef<"InterviewIQInterview", 'DateTime'>
+    readonly updatedAt: FieldRef<"InterviewIQInterview", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * InterviewIQInterview findUnique
+   */
+  export type InterviewIQInterviewFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InterviewIQInterview
+     */
+    select?: InterviewIQInterviewSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the InterviewIQInterview
+     */
+    omit?: InterviewIQInterviewOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InterviewIQInterviewInclude<ExtArgs> | null
+    /**
+     * Filter, which InterviewIQInterview to fetch.
+     */
+    where: InterviewIQInterviewWhereUniqueInput
+  }
+
+  /**
+   * InterviewIQInterview findUniqueOrThrow
+   */
+  export type InterviewIQInterviewFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InterviewIQInterview
+     */
+    select?: InterviewIQInterviewSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the InterviewIQInterview
+     */
+    omit?: InterviewIQInterviewOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InterviewIQInterviewInclude<ExtArgs> | null
+    /**
+     * Filter, which InterviewIQInterview to fetch.
+     */
+    where: InterviewIQInterviewWhereUniqueInput
+  }
+
+  /**
+   * InterviewIQInterview findFirst
+   */
+  export type InterviewIQInterviewFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InterviewIQInterview
+     */
+    select?: InterviewIQInterviewSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the InterviewIQInterview
+     */
+    omit?: InterviewIQInterviewOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InterviewIQInterviewInclude<ExtArgs> | null
+    /**
+     * Filter, which InterviewIQInterview to fetch.
+     */
+    where?: InterviewIQInterviewWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of InterviewIQInterviews to fetch.
+     */
+    orderBy?: InterviewIQInterviewOrderByWithRelationInput | InterviewIQInterviewOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for InterviewIQInterviews.
+     */
+    cursor?: InterviewIQInterviewWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` InterviewIQInterviews from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` InterviewIQInterviews.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of InterviewIQInterviews.
+     */
+    distinct?: InterviewIQInterviewScalarFieldEnum | InterviewIQInterviewScalarFieldEnum[]
+  }
+
+  /**
+   * InterviewIQInterview findFirstOrThrow
+   */
+  export type InterviewIQInterviewFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InterviewIQInterview
+     */
+    select?: InterviewIQInterviewSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the InterviewIQInterview
+     */
+    omit?: InterviewIQInterviewOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InterviewIQInterviewInclude<ExtArgs> | null
+    /**
+     * Filter, which InterviewIQInterview to fetch.
+     */
+    where?: InterviewIQInterviewWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of InterviewIQInterviews to fetch.
+     */
+    orderBy?: InterviewIQInterviewOrderByWithRelationInput | InterviewIQInterviewOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for InterviewIQInterviews.
+     */
+    cursor?: InterviewIQInterviewWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` InterviewIQInterviews from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` InterviewIQInterviews.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of InterviewIQInterviews.
+     */
+    distinct?: InterviewIQInterviewScalarFieldEnum | InterviewIQInterviewScalarFieldEnum[]
+  }
+
+  /**
+   * InterviewIQInterview findMany
+   */
+  export type InterviewIQInterviewFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InterviewIQInterview
+     */
+    select?: InterviewIQInterviewSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the InterviewIQInterview
+     */
+    omit?: InterviewIQInterviewOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InterviewIQInterviewInclude<ExtArgs> | null
+    /**
+     * Filter, which InterviewIQInterviews to fetch.
+     */
+    where?: InterviewIQInterviewWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of InterviewIQInterviews to fetch.
+     */
+    orderBy?: InterviewIQInterviewOrderByWithRelationInput | InterviewIQInterviewOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing InterviewIQInterviews.
+     */
+    cursor?: InterviewIQInterviewWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` InterviewIQInterviews from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` InterviewIQInterviews.
+     */
+    skip?: number
+    distinct?: InterviewIQInterviewScalarFieldEnum | InterviewIQInterviewScalarFieldEnum[]
+  }
+
+  /**
+   * InterviewIQInterview create
+   */
+  export type InterviewIQInterviewCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InterviewIQInterview
+     */
+    select?: InterviewIQInterviewSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the InterviewIQInterview
+     */
+    omit?: InterviewIQInterviewOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InterviewIQInterviewInclude<ExtArgs> | null
+    /**
+     * The data needed to create a InterviewIQInterview.
+     */
+    data: XOR<InterviewIQInterviewCreateInput, InterviewIQInterviewUncheckedCreateInput>
+  }
+
+  /**
+   * InterviewIQInterview createMany
+   */
+  export type InterviewIQInterviewCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many InterviewIQInterviews.
+     */
+    data: InterviewIQInterviewCreateManyInput | InterviewIQInterviewCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * InterviewIQInterview createManyAndReturn
+   */
+  export type InterviewIQInterviewCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InterviewIQInterview
+     */
+    select?: InterviewIQInterviewSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the InterviewIQInterview
+     */
+    omit?: InterviewIQInterviewOmit<ExtArgs> | null
+    /**
+     * The data used to create many InterviewIQInterviews.
+     */
+    data: InterviewIQInterviewCreateManyInput | InterviewIQInterviewCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InterviewIQInterviewIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * InterviewIQInterview update
+   */
+  export type InterviewIQInterviewUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InterviewIQInterview
+     */
+    select?: InterviewIQInterviewSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the InterviewIQInterview
+     */
+    omit?: InterviewIQInterviewOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InterviewIQInterviewInclude<ExtArgs> | null
+    /**
+     * The data needed to update a InterviewIQInterview.
+     */
+    data: XOR<InterviewIQInterviewUpdateInput, InterviewIQInterviewUncheckedUpdateInput>
+    /**
+     * Choose, which InterviewIQInterview to update.
+     */
+    where: InterviewIQInterviewWhereUniqueInput
+  }
+
+  /**
+   * InterviewIQInterview updateMany
+   */
+  export type InterviewIQInterviewUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update InterviewIQInterviews.
+     */
+    data: XOR<InterviewIQInterviewUpdateManyMutationInput, InterviewIQInterviewUncheckedUpdateManyInput>
+    /**
+     * Filter which InterviewIQInterviews to update
+     */
+    where?: InterviewIQInterviewWhereInput
+    /**
+     * Limit how many InterviewIQInterviews to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * InterviewIQInterview updateManyAndReturn
+   */
+  export type InterviewIQInterviewUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InterviewIQInterview
+     */
+    select?: InterviewIQInterviewSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the InterviewIQInterview
+     */
+    omit?: InterviewIQInterviewOmit<ExtArgs> | null
+    /**
+     * The data used to update InterviewIQInterviews.
+     */
+    data: XOR<InterviewIQInterviewUpdateManyMutationInput, InterviewIQInterviewUncheckedUpdateManyInput>
+    /**
+     * Filter which InterviewIQInterviews to update
+     */
+    where?: InterviewIQInterviewWhereInput
+    /**
+     * Limit how many InterviewIQInterviews to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InterviewIQInterviewIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * InterviewIQInterview upsert
+   */
+  export type InterviewIQInterviewUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InterviewIQInterview
+     */
+    select?: InterviewIQInterviewSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the InterviewIQInterview
+     */
+    omit?: InterviewIQInterviewOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InterviewIQInterviewInclude<ExtArgs> | null
+    /**
+     * The filter to search for the InterviewIQInterview to update in case it exists.
+     */
+    where: InterviewIQInterviewWhereUniqueInput
+    /**
+     * In case the InterviewIQInterview found by the `where` argument doesn't exist, create a new InterviewIQInterview with this data.
+     */
+    create: XOR<InterviewIQInterviewCreateInput, InterviewIQInterviewUncheckedCreateInput>
+    /**
+     * In case the InterviewIQInterview was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<InterviewIQInterviewUpdateInput, InterviewIQInterviewUncheckedUpdateInput>
+  }
+
+  /**
+   * InterviewIQInterview delete
+   */
+  export type InterviewIQInterviewDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InterviewIQInterview
+     */
+    select?: InterviewIQInterviewSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the InterviewIQInterview
+     */
+    omit?: InterviewIQInterviewOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InterviewIQInterviewInclude<ExtArgs> | null
+    /**
+     * Filter which InterviewIQInterview to delete.
+     */
+    where: InterviewIQInterviewWhereUniqueInput
+  }
+
+  /**
+   * InterviewIQInterview deleteMany
+   */
+  export type InterviewIQInterviewDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which InterviewIQInterviews to delete
+     */
+    where?: InterviewIQInterviewWhereInput
+    /**
+     * Limit how many InterviewIQInterviews to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * InterviewIQInterview without action
+   */
+  export type InterviewIQInterviewDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InterviewIQInterview
+     */
+    select?: InterviewIQInterviewSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the InterviewIQInterview
+     */
+    omit?: InterviewIQInterviewOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InterviewIQInterviewInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model InterviewIQPayment
+   */
+
+  export type AggregateInterviewIQPayment = {
+    _count: InterviewIQPaymentCountAggregateOutputType | null
+    _avg: InterviewIQPaymentAvgAggregateOutputType | null
+    _sum: InterviewIQPaymentSumAggregateOutputType | null
+    _min: InterviewIQPaymentMinAggregateOutputType | null
+    _max: InterviewIQPaymentMaxAggregateOutputType | null
+  }
+
+  export type InterviewIQPaymentAvgAggregateOutputType = {
+    amount: number | null
+    credits: number | null
+  }
+
+  export type InterviewIQPaymentSumAggregateOutputType = {
+    amount: number | null
+    credits: number | null
+  }
+
+  export type InterviewIQPaymentMinAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    planId: string | null
+    amount: number | null
+    credits: number | null
+    razorpayOrderId: string | null
+    razorpayPaymentId: string | null
+    status: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type InterviewIQPaymentMaxAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    planId: string | null
+    amount: number | null
+    credits: number | null
+    razorpayOrderId: string | null
+    razorpayPaymentId: string | null
+    status: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type InterviewIQPaymentCountAggregateOutputType = {
+    id: number
+    userId: number
+    planId: number
+    amount: number
+    credits: number
+    razorpayOrderId: number
+    razorpayPaymentId: number
+    status: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type InterviewIQPaymentAvgAggregateInputType = {
+    amount?: true
+    credits?: true
+  }
+
+  export type InterviewIQPaymentSumAggregateInputType = {
+    amount?: true
+    credits?: true
+  }
+
+  export type InterviewIQPaymentMinAggregateInputType = {
+    id?: true
+    userId?: true
+    planId?: true
+    amount?: true
+    credits?: true
+    razorpayOrderId?: true
+    razorpayPaymentId?: true
+    status?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type InterviewIQPaymentMaxAggregateInputType = {
+    id?: true
+    userId?: true
+    planId?: true
+    amount?: true
+    credits?: true
+    razorpayOrderId?: true
+    razorpayPaymentId?: true
+    status?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type InterviewIQPaymentCountAggregateInputType = {
+    id?: true
+    userId?: true
+    planId?: true
+    amount?: true
+    credits?: true
+    razorpayOrderId?: true
+    razorpayPaymentId?: true
+    status?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type InterviewIQPaymentAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which InterviewIQPayment to aggregate.
+     */
+    where?: InterviewIQPaymentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of InterviewIQPayments to fetch.
+     */
+    orderBy?: InterviewIQPaymentOrderByWithRelationInput | InterviewIQPaymentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: InterviewIQPaymentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` InterviewIQPayments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` InterviewIQPayments.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned InterviewIQPayments
+    **/
+    _count?: true | InterviewIQPaymentCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: InterviewIQPaymentAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: InterviewIQPaymentSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: InterviewIQPaymentMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: InterviewIQPaymentMaxAggregateInputType
+  }
+
+  export type GetInterviewIQPaymentAggregateType<T extends InterviewIQPaymentAggregateArgs> = {
+        [P in keyof T & keyof AggregateInterviewIQPayment]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateInterviewIQPayment[P]>
+      : GetScalarType<T[P], AggregateInterviewIQPayment[P]>
+  }
+
+
+
+
+  export type InterviewIQPaymentGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: InterviewIQPaymentWhereInput
+    orderBy?: InterviewIQPaymentOrderByWithAggregationInput | InterviewIQPaymentOrderByWithAggregationInput[]
+    by: InterviewIQPaymentScalarFieldEnum[] | InterviewIQPaymentScalarFieldEnum
+    having?: InterviewIQPaymentScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: InterviewIQPaymentCountAggregateInputType | true
+    _avg?: InterviewIQPaymentAvgAggregateInputType
+    _sum?: InterviewIQPaymentSumAggregateInputType
+    _min?: InterviewIQPaymentMinAggregateInputType
+    _max?: InterviewIQPaymentMaxAggregateInputType
+  }
+
+  export type InterviewIQPaymentGroupByOutputType = {
+    id: string
+    userId: string
+    planId: string | null
+    amount: number | null
+    credits: number | null
+    razorpayOrderId: string | null
+    razorpayPaymentId: string | null
+    status: string
+    createdAt: Date
+    updatedAt: Date
+    _count: InterviewIQPaymentCountAggregateOutputType | null
+    _avg: InterviewIQPaymentAvgAggregateOutputType | null
+    _sum: InterviewIQPaymentSumAggregateOutputType | null
+    _min: InterviewIQPaymentMinAggregateOutputType | null
+    _max: InterviewIQPaymentMaxAggregateOutputType | null
+  }
+
+  type GetInterviewIQPaymentGroupByPayload<T extends InterviewIQPaymentGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<InterviewIQPaymentGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof InterviewIQPaymentGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], InterviewIQPaymentGroupByOutputType[P]>
+            : GetScalarType<T[P], InterviewIQPaymentGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type InterviewIQPaymentSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    planId?: boolean
+    amount?: boolean
+    credits?: boolean
+    razorpayOrderId?: boolean
+    razorpayPaymentId?: boolean
+    status?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["interviewIQPayment"]>
+
+  export type InterviewIQPaymentSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    planId?: boolean
+    amount?: boolean
+    credits?: boolean
+    razorpayOrderId?: boolean
+    razorpayPaymentId?: boolean
+    status?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["interviewIQPayment"]>
+
+  export type InterviewIQPaymentSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    planId?: boolean
+    amount?: boolean
+    credits?: boolean
+    razorpayOrderId?: boolean
+    razorpayPaymentId?: boolean
+    status?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["interviewIQPayment"]>
+
+  export type InterviewIQPaymentSelectScalar = {
+    id?: boolean
+    userId?: boolean
+    planId?: boolean
+    amount?: boolean
+    credits?: boolean
+    razorpayOrderId?: boolean
+    razorpayPaymentId?: boolean
+    status?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type InterviewIQPaymentOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "planId" | "amount" | "credits" | "razorpayOrderId" | "razorpayPaymentId" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["interviewIQPayment"]>
+  export type InterviewIQPaymentInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type InterviewIQPaymentIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type InterviewIQPaymentIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $InterviewIQPaymentPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "InterviewIQPayment"
+    objects: {
+      user: Prisma.$UserPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      userId: string
+      planId: string | null
+      amount: number | null
+      credits: number | null
+      razorpayOrderId: string | null
+      razorpayPaymentId: string | null
+      status: string
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["interviewIQPayment"]>
+    composites: {}
+  }
+
+  type InterviewIQPaymentGetPayload<S extends boolean | null | undefined | InterviewIQPaymentDefaultArgs> = $Result.GetResult<Prisma.$InterviewIQPaymentPayload, S>
+
+  type InterviewIQPaymentCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<InterviewIQPaymentFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: InterviewIQPaymentCountAggregateInputType | true
+    }
+
+  export interface InterviewIQPaymentDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['InterviewIQPayment'], meta: { name: 'InterviewIQPayment' } }
+    /**
+     * Find zero or one InterviewIQPayment that matches the filter.
+     * @param {InterviewIQPaymentFindUniqueArgs} args - Arguments to find a InterviewIQPayment
+     * @example
+     * // Get one InterviewIQPayment
+     * const interviewIQPayment = await prisma.interviewIQPayment.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends InterviewIQPaymentFindUniqueArgs>(args: SelectSubset<T, InterviewIQPaymentFindUniqueArgs<ExtArgs>>): Prisma__InterviewIQPaymentClient<$Result.GetResult<Prisma.$InterviewIQPaymentPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one InterviewIQPayment that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {InterviewIQPaymentFindUniqueOrThrowArgs} args - Arguments to find a InterviewIQPayment
+     * @example
+     * // Get one InterviewIQPayment
+     * const interviewIQPayment = await prisma.interviewIQPayment.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends InterviewIQPaymentFindUniqueOrThrowArgs>(args: SelectSubset<T, InterviewIQPaymentFindUniqueOrThrowArgs<ExtArgs>>): Prisma__InterviewIQPaymentClient<$Result.GetResult<Prisma.$InterviewIQPaymentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first InterviewIQPayment that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InterviewIQPaymentFindFirstArgs} args - Arguments to find a InterviewIQPayment
+     * @example
+     * // Get one InterviewIQPayment
+     * const interviewIQPayment = await prisma.interviewIQPayment.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends InterviewIQPaymentFindFirstArgs>(args?: SelectSubset<T, InterviewIQPaymentFindFirstArgs<ExtArgs>>): Prisma__InterviewIQPaymentClient<$Result.GetResult<Prisma.$InterviewIQPaymentPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first InterviewIQPayment that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InterviewIQPaymentFindFirstOrThrowArgs} args - Arguments to find a InterviewIQPayment
+     * @example
+     * // Get one InterviewIQPayment
+     * const interviewIQPayment = await prisma.interviewIQPayment.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends InterviewIQPaymentFindFirstOrThrowArgs>(args?: SelectSubset<T, InterviewIQPaymentFindFirstOrThrowArgs<ExtArgs>>): Prisma__InterviewIQPaymentClient<$Result.GetResult<Prisma.$InterviewIQPaymentPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more InterviewIQPayments that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InterviewIQPaymentFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all InterviewIQPayments
+     * const interviewIQPayments = await prisma.interviewIQPayment.findMany()
+     * 
+     * // Get first 10 InterviewIQPayments
+     * const interviewIQPayments = await prisma.interviewIQPayment.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const interviewIQPaymentWithIdOnly = await prisma.interviewIQPayment.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends InterviewIQPaymentFindManyArgs>(args?: SelectSubset<T, InterviewIQPaymentFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InterviewIQPaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a InterviewIQPayment.
+     * @param {InterviewIQPaymentCreateArgs} args - Arguments to create a InterviewIQPayment.
+     * @example
+     * // Create one InterviewIQPayment
+     * const InterviewIQPayment = await prisma.interviewIQPayment.create({
+     *   data: {
+     *     // ... data to create a InterviewIQPayment
+     *   }
+     * })
+     * 
+     */
+    create<T extends InterviewIQPaymentCreateArgs>(args: SelectSubset<T, InterviewIQPaymentCreateArgs<ExtArgs>>): Prisma__InterviewIQPaymentClient<$Result.GetResult<Prisma.$InterviewIQPaymentPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many InterviewIQPayments.
+     * @param {InterviewIQPaymentCreateManyArgs} args - Arguments to create many InterviewIQPayments.
+     * @example
+     * // Create many InterviewIQPayments
+     * const interviewIQPayment = await prisma.interviewIQPayment.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends InterviewIQPaymentCreateManyArgs>(args?: SelectSubset<T, InterviewIQPaymentCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many InterviewIQPayments and returns the data saved in the database.
+     * @param {InterviewIQPaymentCreateManyAndReturnArgs} args - Arguments to create many InterviewIQPayments.
+     * @example
+     * // Create many InterviewIQPayments
+     * const interviewIQPayment = await prisma.interviewIQPayment.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many InterviewIQPayments and only return the `id`
+     * const interviewIQPaymentWithIdOnly = await prisma.interviewIQPayment.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends InterviewIQPaymentCreateManyAndReturnArgs>(args?: SelectSubset<T, InterviewIQPaymentCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InterviewIQPaymentPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a InterviewIQPayment.
+     * @param {InterviewIQPaymentDeleteArgs} args - Arguments to delete one InterviewIQPayment.
+     * @example
+     * // Delete one InterviewIQPayment
+     * const InterviewIQPayment = await prisma.interviewIQPayment.delete({
+     *   where: {
+     *     // ... filter to delete one InterviewIQPayment
+     *   }
+     * })
+     * 
+     */
+    delete<T extends InterviewIQPaymentDeleteArgs>(args: SelectSubset<T, InterviewIQPaymentDeleteArgs<ExtArgs>>): Prisma__InterviewIQPaymentClient<$Result.GetResult<Prisma.$InterviewIQPaymentPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one InterviewIQPayment.
+     * @param {InterviewIQPaymentUpdateArgs} args - Arguments to update one InterviewIQPayment.
+     * @example
+     * // Update one InterviewIQPayment
+     * const interviewIQPayment = await prisma.interviewIQPayment.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends InterviewIQPaymentUpdateArgs>(args: SelectSubset<T, InterviewIQPaymentUpdateArgs<ExtArgs>>): Prisma__InterviewIQPaymentClient<$Result.GetResult<Prisma.$InterviewIQPaymentPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more InterviewIQPayments.
+     * @param {InterviewIQPaymentDeleteManyArgs} args - Arguments to filter InterviewIQPayments to delete.
+     * @example
+     * // Delete a few InterviewIQPayments
+     * const { count } = await prisma.interviewIQPayment.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends InterviewIQPaymentDeleteManyArgs>(args?: SelectSubset<T, InterviewIQPaymentDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more InterviewIQPayments.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InterviewIQPaymentUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many InterviewIQPayments
+     * const interviewIQPayment = await prisma.interviewIQPayment.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends InterviewIQPaymentUpdateManyArgs>(args: SelectSubset<T, InterviewIQPaymentUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more InterviewIQPayments and returns the data updated in the database.
+     * @param {InterviewIQPaymentUpdateManyAndReturnArgs} args - Arguments to update many InterviewIQPayments.
+     * @example
+     * // Update many InterviewIQPayments
+     * const interviewIQPayment = await prisma.interviewIQPayment.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more InterviewIQPayments and only return the `id`
+     * const interviewIQPaymentWithIdOnly = await prisma.interviewIQPayment.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends InterviewIQPaymentUpdateManyAndReturnArgs>(args: SelectSubset<T, InterviewIQPaymentUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InterviewIQPaymentPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one InterviewIQPayment.
+     * @param {InterviewIQPaymentUpsertArgs} args - Arguments to update or create a InterviewIQPayment.
+     * @example
+     * // Update or create a InterviewIQPayment
+     * const interviewIQPayment = await prisma.interviewIQPayment.upsert({
+     *   create: {
+     *     // ... data to create a InterviewIQPayment
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the InterviewIQPayment we want to update
+     *   }
+     * })
+     */
+    upsert<T extends InterviewIQPaymentUpsertArgs>(args: SelectSubset<T, InterviewIQPaymentUpsertArgs<ExtArgs>>): Prisma__InterviewIQPaymentClient<$Result.GetResult<Prisma.$InterviewIQPaymentPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of InterviewIQPayments.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InterviewIQPaymentCountArgs} args - Arguments to filter InterviewIQPayments to count.
+     * @example
+     * // Count the number of InterviewIQPayments
+     * const count = await prisma.interviewIQPayment.count({
+     *   where: {
+     *     // ... the filter for the InterviewIQPayments we want to count
+     *   }
+     * })
+    **/
+    count<T extends InterviewIQPaymentCountArgs>(
+      args?: Subset<T, InterviewIQPaymentCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], InterviewIQPaymentCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a InterviewIQPayment.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InterviewIQPaymentAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends InterviewIQPaymentAggregateArgs>(args: Subset<T, InterviewIQPaymentAggregateArgs>): Prisma.PrismaPromise<GetInterviewIQPaymentAggregateType<T>>
+
+    /**
+     * Group by InterviewIQPayment.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InterviewIQPaymentGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends InterviewIQPaymentGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: InterviewIQPaymentGroupByArgs['orderBy'] }
+        : { orderBy?: InterviewIQPaymentGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, InterviewIQPaymentGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetInterviewIQPaymentGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the InterviewIQPayment model
+   */
+  readonly fields: InterviewIQPaymentFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for InterviewIQPayment.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__InterviewIQPaymentClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the InterviewIQPayment model
+   */
+  interface InterviewIQPaymentFieldRefs {
+    readonly id: FieldRef<"InterviewIQPayment", 'String'>
+    readonly userId: FieldRef<"InterviewIQPayment", 'String'>
+    readonly planId: FieldRef<"InterviewIQPayment", 'String'>
+    readonly amount: FieldRef<"InterviewIQPayment", 'Int'>
+    readonly credits: FieldRef<"InterviewIQPayment", 'Int'>
+    readonly razorpayOrderId: FieldRef<"InterviewIQPayment", 'String'>
+    readonly razorpayPaymentId: FieldRef<"InterviewIQPayment", 'String'>
+    readonly status: FieldRef<"InterviewIQPayment", 'String'>
+    readonly createdAt: FieldRef<"InterviewIQPayment", 'DateTime'>
+    readonly updatedAt: FieldRef<"InterviewIQPayment", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * InterviewIQPayment findUnique
+   */
+  export type InterviewIQPaymentFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InterviewIQPayment
+     */
+    select?: InterviewIQPaymentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the InterviewIQPayment
+     */
+    omit?: InterviewIQPaymentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InterviewIQPaymentInclude<ExtArgs> | null
+    /**
+     * Filter, which InterviewIQPayment to fetch.
+     */
+    where: InterviewIQPaymentWhereUniqueInput
+  }
+
+  /**
+   * InterviewIQPayment findUniqueOrThrow
+   */
+  export type InterviewIQPaymentFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InterviewIQPayment
+     */
+    select?: InterviewIQPaymentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the InterviewIQPayment
+     */
+    omit?: InterviewIQPaymentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InterviewIQPaymentInclude<ExtArgs> | null
+    /**
+     * Filter, which InterviewIQPayment to fetch.
+     */
+    where: InterviewIQPaymentWhereUniqueInput
+  }
+
+  /**
+   * InterviewIQPayment findFirst
+   */
+  export type InterviewIQPaymentFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InterviewIQPayment
+     */
+    select?: InterviewIQPaymentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the InterviewIQPayment
+     */
+    omit?: InterviewIQPaymentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InterviewIQPaymentInclude<ExtArgs> | null
+    /**
+     * Filter, which InterviewIQPayment to fetch.
+     */
+    where?: InterviewIQPaymentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of InterviewIQPayments to fetch.
+     */
+    orderBy?: InterviewIQPaymentOrderByWithRelationInput | InterviewIQPaymentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for InterviewIQPayments.
+     */
+    cursor?: InterviewIQPaymentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` InterviewIQPayments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` InterviewIQPayments.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of InterviewIQPayments.
+     */
+    distinct?: InterviewIQPaymentScalarFieldEnum | InterviewIQPaymentScalarFieldEnum[]
+  }
+
+  /**
+   * InterviewIQPayment findFirstOrThrow
+   */
+  export type InterviewIQPaymentFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InterviewIQPayment
+     */
+    select?: InterviewIQPaymentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the InterviewIQPayment
+     */
+    omit?: InterviewIQPaymentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InterviewIQPaymentInclude<ExtArgs> | null
+    /**
+     * Filter, which InterviewIQPayment to fetch.
+     */
+    where?: InterviewIQPaymentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of InterviewIQPayments to fetch.
+     */
+    orderBy?: InterviewIQPaymentOrderByWithRelationInput | InterviewIQPaymentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for InterviewIQPayments.
+     */
+    cursor?: InterviewIQPaymentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` InterviewIQPayments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` InterviewIQPayments.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of InterviewIQPayments.
+     */
+    distinct?: InterviewIQPaymentScalarFieldEnum | InterviewIQPaymentScalarFieldEnum[]
+  }
+
+  /**
+   * InterviewIQPayment findMany
+   */
+  export type InterviewIQPaymentFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InterviewIQPayment
+     */
+    select?: InterviewIQPaymentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the InterviewIQPayment
+     */
+    omit?: InterviewIQPaymentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InterviewIQPaymentInclude<ExtArgs> | null
+    /**
+     * Filter, which InterviewIQPayments to fetch.
+     */
+    where?: InterviewIQPaymentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of InterviewIQPayments to fetch.
+     */
+    orderBy?: InterviewIQPaymentOrderByWithRelationInput | InterviewIQPaymentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing InterviewIQPayments.
+     */
+    cursor?: InterviewIQPaymentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` InterviewIQPayments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` InterviewIQPayments.
+     */
+    skip?: number
+    distinct?: InterviewIQPaymentScalarFieldEnum | InterviewIQPaymentScalarFieldEnum[]
+  }
+
+  /**
+   * InterviewIQPayment create
+   */
+  export type InterviewIQPaymentCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InterviewIQPayment
+     */
+    select?: InterviewIQPaymentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the InterviewIQPayment
+     */
+    omit?: InterviewIQPaymentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InterviewIQPaymentInclude<ExtArgs> | null
+    /**
+     * The data needed to create a InterviewIQPayment.
+     */
+    data: XOR<InterviewIQPaymentCreateInput, InterviewIQPaymentUncheckedCreateInput>
+  }
+
+  /**
+   * InterviewIQPayment createMany
+   */
+  export type InterviewIQPaymentCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many InterviewIQPayments.
+     */
+    data: InterviewIQPaymentCreateManyInput | InterviewIQPaymentCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * InterviewIQPayment createManyAndReturn
+   */
+  export type InterviewIQPaymentCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InterviewIQPayment
+     */
+    select?: InterviewIQPaymentSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the InterviewIQPayment
+     */
+    omit?: InterviewIQPaymentOmit<ExtArgs> | null
+    /**
+     * The data used to create many InterviewIQPayments.
+     */
+    data: InterviewIQPaymentCreateManyInput | InterviewIQPaymentCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InterviewIQPaymentIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * InterviewIQPayment update
+   */
+  export type InterviewIQPaymentUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InterviewIQPayment
+     */
+    select?: InterviewIQPaymentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the InterviewIQPayment
+     */
+    omit?: InterviewIQPaymentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InterviewIQPaymentInclude<ExtArgs> | null
+    /**
+     * The data needed to update a InterviewIQPayment.
+     */
+    data: XOR<InterviewIQPaymentUpdateInput, InterviewIQPaymentUncheckedUpdateInput>
+    /**
+     * Choose, which InterviewIQPayment to update.
+     */
+    where: InterviewIQPaymentWhereUniqueInput
+  }
+
+  /**
+   * InterviewIQPayment updateMany
+   */
+  export type InterviewIQPaymentUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update InterviewIQPayments.
+     */
+    data: XOR<InterviewIQPaymentUpdateManyMutationInput, InterviewIQPaymentUncheckedUpdateManyInput>
+    /**
+     * Filter which InterviewIQPayments to update
+     */
+    where?: InterviewIQPaymentWhereInput
+    /**
+     * Limit how many InterviewIQPayments to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * InterviewIQPayment updateManyAndReturn
+   */
+  export type InterviewIQPaymentUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InterviewIQPayment
+     */
+    select?: InterviewIQPaymentSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the InterviewIQPayment
+     */
+    omit?: InterviewIQPaymentOmit<ExtArgs> | null
+    /**
+     * The data used to update InterviewIQPayments.
+     */
+    data: XOR<InterviewIQPaymentUpdateManyMutationInput, InterviewIQPaymentUncheckedUpdateManyInput>
+    /**
+     * Filter which InterviewIQPayments to update
+     */
+    where?: InterviewIQPaymentWhereInput
+    /**
+     * Limit how many InterviewIQPayments to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InterviewIQPaymentIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * InterviewIQPayment upsert
+   */
+  export type InterviewIQPaymentUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InterviewIQPayment
+     */
+    select?: InterviewIQPaymentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the InterviewIQPayment
+     */
+    omit?: InterviewIQPaymentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InterviewIQPaymentInclude<ExtArgs> | null
+    /**
+     * The filter to search for the InterviewIQPayment to update in case it exists.
+     */
+    where: InterviewIQPaymentWhereUniqueInput
+    /**
+     * In case the InterviewIQPayment found by the `where` argument doesn't exist, create a new InterviewIQPayment with this data.
+     */
+    create: XOR<InterviewIQPaymentCreateInput, InterviewIQPaymentUncheckedCreateInput>
+    /**
+     * In case the InterviewIQPayment was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<InterviewIQPaymentUpdateInput, InterviewIQPaymentUncheckedUpdateInput>
+  }
+
+  /**
+   * InterviewIQPayment delete
+   */
+  export type InterviewIQPaymentDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InterviewIQPayment
+     */
+    select?: InterviewIQPaymentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the InterviewIQPayment
+     */
+    omit?: InterviewIQPaymentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InterviewIQPaymentInclude<ExtArgs> | null
+    /**
+     * Filter which InterviewIQPayment to delete.
+     */
+    where: InterviewIQPaymentWhereUniqueInput
+  }
+
+  /**
+   * InterviewIQPayment deleteMany
+   */
+  export type InterviewIQPaymentDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which InterviewIQPayments to delete
+     */
+    where?: InterviewIQPaymentWhereInput
+    /**
+     * Limit how many InterviewIQPayments to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * InterviewIQPayment without action
+   */
+  export type InterviewIQPaymentDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InterviewIQPayment
+     */
+    select?: InterviewIQPaymentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the InterviewIQPayment
+     */
+    omit?: InterviewIQPaymentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InterviewIQPaymentInclude<ExtArgs> | null
   }
 
 
@@ -17609,6 +20218,7 @@ export namespace Prisma {
     email: 'email',
     name: 'name',
     imageUrl: 'imageUrl',
+    credits: 'credits',
     industry: 'industry',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt',
@@ -17621,6 +20231,39 @@ export namespace Prisma {
   };
 
   export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
+
+
+  export const InterviewIQInterviewScalarFieldEnum: {
+    id: 'id',
+    userId: 'userId',
+    role: 'role',
+    experience: 'experience',
+    mode: 'mode',
+    resumeText: 'resumeText',
+    questions: 'questions',
+    finalScore: 'finalScore',
+    status: 'status',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type InterviewIQInterviewScalarFieldEnum = (typeof InterviewIQInterviewScalarFieldEnum)[keyof typeof InterviewIQInterviewScalarFieldEnum]
+
+
+  export const InterviewIQPaymentScalarFieldEnum: {
+    id: 'id',
+    userId: 'userId',
+    planId: 'planId',
+    amount: 'amount',
+    credits: 'credits',
+    razorpayOrderId: 'razorpayOrderId',
+    razorpayPaymentId: 'razorpayPaymentId',
+    status: 'status',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type InterviewIQPaymentScalarFieldEnum = (typeof InterviewIQPaymentScalarFieldEnum)[keyof typeof InterviewIQPaymentScalarFieldEnum]
 
 
   export const AssessmentScalarFieldEnum: {
@@ -17871,20 +20514,6 @@ export namespace Prisma {
 
 
   /**
-   * Reference to a field of type 'DateTime'
-   */
-  export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime'>
-    
-
-
-  /**
-   * Reference to a field of type 'DateTime[]'
-   */
-  export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime[]'>
-    
-
-
-  /**
    * Reference to a field of type 'Int'
    */
   export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
@@ -17899,6 +20528,20 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'DateTime'
+   */
+  export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime'>
+    
+
+
+  /**
+   * Reference to a field of type 'DateTime[]'
+   */
+  export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime[]'>
+    
+
+
+  /**
    * Reference to a field of type 'MentorStatus'
    */
   export type EnumMentorStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MentorStatus'>
@@ -17909,6 +20552,20 @@ export namespace Prisma {
    * Reference to a field of type 'MentorStatus[]'
    */
   export type ListEnumMentorStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MentorStatus[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'Json'
+   */
+  export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
+    
+
+
+  /**
+   * Reference to a field of type 'QueryMode'
+   */
+  export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
     
 
 
@@ -17934,13 +20591,6 @@ export namespace Prisma {
 
 
   /**
-   * Reference to a field of type 'Json'
-   */
-  export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
-    
-
-
-  /**
    * Reference to a field of type 'Decimal'
    */
   export type DecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal'>
@@ -17951,13 +20601,6 @@ export namespace Prisma {
    * Reference to a field of type 'Decimal[]'
    */
   export type ListDecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal[]'>
-    
-
-
-  /**
-   * Reference to a field of type 'QueryMode'
-   */
-  export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
     
 
 
@@ -18029,6 +20672,7 @@ export namespace Prisma {
     email?: StringFilter<"User"> | string
     name?: StringNullableFilter<"User"> | string | null
     imageUrl?: StringNullableFilter<"User"> | string | null
+    credits?: IntFilter<"User"> | number
     industry?: StringNullableFilter<"User"> | string | null
     createdAt?: DateTimeFilter<"User"> | Date | string
     updatedAt?: DateTimeFilter<"User"> | Date | string
@@ -18048,6 +20692,8 @@ export namespace Prisma {
     messages?: MentorMessageListRelationFilter
     recommendations?: MentorRecommendationListRelationFilter
     notifications?: NotificationListRelationFilter
+    interviewIqInterviews?: InterviewIQInterviewListRelationFilter
+    interviewIqPayments?: InterviewIQPaymentListRelationFilter
   }
 
   export type UserOrderByWithRelationInput = {
@@ -18056,6 +20702,7 @@ export namespace Prisma {
     email?: SortOrder
     name?: SortOrderInput | SortOrder
     imageUrl?: SortOrderInput | SortOrder
+    credits?: SortOrder
     industry?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -18075,6 +20722,8 @@ export namespace Prisma {
     messages?: MentorMessageOrderByRelationAggregateInput
     recommendations?: MentorRecommendationOrderByRelationAggregateInput
     notifications?: NotificationOrderByRelationAggregateInput
+    interviewIqInterviews?: InterviewIQInterviewOrderByRelationAggregateInput
+    interviewIqPayments?: InterviewIQPaymentOrderByRelationAggregateInput
   }
 
   export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -18086,6 +20735,7 @@ export namespace Prisma {
     NOT?: UserWhereInput | UserWhereInput[]
     name?: StringNullableFilter<"User"> | string | null
     imageUrl?: StringNullableFilter<"User"> | string | null
+    credits?: IntFilter<"User"> | number
     industry?: StringNullableFilter<"User"> | string | null
     createdAt?: DateTimeFilter<"User"> | Date | string
     updatedAt?: DateTimeFilter<"User"> | Date | string
@@ -18105,6 +20755,8 @@ export namespace Prisma {
     messages?: MentorMessageListRelationFilter
     recommendations?: MentorRecommendationListRelationFilter
     notifications?: NotificationListRelationFilter
+    interviewIqInterviews?: InterviewIQInterviewListRelationFilter
+    interviewIqPayments?: InterviewIQPaymentListRelationFilter
   }, "id" | "clerkUserId" | "email">
 
   export type UserOrderByWithAggregationInput = {
@@ -18113,6 +20765,7 @@ export namespace Prisma {
     email?: SortOrder
     name?: SortOrderInput | SortOrder
     imageUrl?: SortOrderInput | SortOrder
+    credits?: SortOrder
     industry?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -18138,6 +20791,7 @@ export namespace Prisma {
     email?: StringWithAggregatesFilter<"User"> | string
     name?: StringNullableWithAggregatesFilter<"User"> | string | null
     imageUrl?: StringNullableWithAggregatesFilter<"User"> | string | null
+    credits?: IntWithAggregatesFilter<"User"> | number
     industry?: StringNullableWithAggregatesFilter<"User"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"User"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"User"> | Date | string
@@ -18147,6 +20801,175 @@ export namespace Prisma {
     mentorStatus?: EnumMentorStatusWithAggregatesFilter<"User"> | $Enums.MentorStatus
     mentorStatusReason?: StringNullableWithAggregatesFilter<"User"> | string | null
     mentorStatusUpdatedAt?: DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
+  }
+
+  export type InterviewIQInterviewWhereInput = {
+    AND?: InterviewIQInterviewWhereInput | InterviewIQInterviewWhereInput[]
+    OR?: InterviewIQInterviewWhereInput[]
+    NOT?: InterviewIQInterviewWhereInput | InterviewIQInterviewWhereInput[]
+    id?: StringFilter<"InterviewIQInterview"> | string
+    userId?: StringFilter<"InterviewIQInterview"> | string
+    role?: StringFilter<"InterviewIQInterview"> | string
+    experience?: StringFilter<"InterviewIQInterview"> | string
+    mode?: StringFilter<"InterviewIQInterview"> | string
+    resumeText?: StringNullableFilter<"InterviewIQInterview"> | string | null
+    questions?: JsonNullableFilter<"InterviewIQInterview">
+    finalScore?: FloatFilter<"InterviewIQInterview"> | number
+    status?: StringFilter<"InterviewIQInterview"> | string
+    createdAt?: DateTimeFilter<"InterviewIQInterview"> | Date | string
+    updatedAt?: DateTimeFilter<"InterviewIQInterview"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }
+
+  export type InterviewIQInterviewOrderByWithRelationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    role?: SortOrder
+    experience?: SortOrder
+    mode?: SortOrder
+    resumeText?: SortOrderInput | SortOrder
+    questions?: SortOrderInput | SortOrder
+    finalScore?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    user?: UserOrderByWithRelationInput
+  }
+
+  export type InterviewIQInterviewWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: InterviewIQInterviewWhereInput | InterviewIQInterviewWhereInput[]
+    OR?: InterviewIQInterviewWhereInput[]
+    NOT?: InterviewIQInterviewWhereInput | InterviewIQInterviewWhereInput[]
+    userId?: StringFilter<"InterviewIQInterview"> | string
+    role?: StringFilter<"InterviewIQInterview"> | string
+    experience?: StringFilter<"InterviewIQInterview"> | string
+    mode?: StringFilter<"InterviewIQInterview"> | string
+    resumeText?: StringNullableFilter<"InterviewIQInterview"> | string | null
+    questions?: JsonNullableFilter<"InterviewIQInterview">
+    finalScore?: FloatFilter<"InterviewIQInterview"> | number
+    status?: StringFilter<"InterviewIQInterview"> | string
+    createdAt?: DateTimeFilter<"InterviewIQInterview"> | Date | string
+    updatedAt?: DateTimeFilter<"InterviewIQInterview"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }, "id">
+
+  export type InterviewIQInterviewOrderByWithAggregationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    role?: SortOrder
+    experience?: SortOrder
+    mode?: SortOrder
+    resumeText?: SortOrderInput | SortOrder
+    questions?: SortOrderInput | SortOrder
+    finalScore?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: InterviewIQInterviewCountOrderByAggregateInput
+    _avg?: InterviewIQInterviewAvgOrderByAggregateInput
+    _max?: InterviewIQInterviewMaxOrderByAggregateInput
+    _min?: InterviewIQInterviewMinOrderByAggregateInput
+    _sum?: InterviewIQInterviewSumOrderByAggregateInput
+  }
+
+  export type InterviewIQInterviewScalarWhereWithAggregatesInput = {
+    AND?: InterviewIQInterviewScalarWhereWithAggregatesInput | InterviewIQInterviewScalarWhereWithAggregatesInput[]
+    OR?: InterviewIQInterviewScalarWhereWithAggregatesInput[]
+    NOT?: InterviewIQInterviewScalarWhereWithAggregatesInput | InterviewIQInterviewScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"InterviewIQInterview"> | string
+    userId?: StringWithAggregatesFilter<"InterviewIQInterview"> | string
+    role?: StringWithAggregatesFilter<"InterviewIQInterview"> | string
+    experience?: StringWithAggregatesFilter<"InterviewIQInterview"> | string
+    mode?: StringWithAggregatesFilter<"InterviewIQInterview"> | string
+    resumeText?: StringNullableWithAggregatesFilter<"InterviewIQInterview"> | string | null
+    questions?: JsonNullableWithAggregatesFilter<"InterviewIQInterview">
+    finalScore?: FloatWithAggregatesFilter<"InterviewIQInterview"> | number
+    status?: StringWithAggregatesFilter<"InterviewIQInterview"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"InterviewIQInterview"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"InterviewIQInterview"> | Date | string
+  }
+
+  export type InterviewIQPaymentWhereInput = {
+    AND?: InterviewIQPaymentWhereInput | InterviewIQPaymentWhereInput[]
+    OR?: InterviewIQPaymentWhereInput[]
+    NOT?: InterviewIQPaymentWhereInput | InterviewIQPaymentWhereInput[]
+    id?: StringFilter<"InterviewIQPayment"> | string
+    userId?: StringFilter<"InterviewIQPayment"> | string
+    planId?: StringNullableFilter<"InterviewIQPayment"> | string | null
+    amount?: IntNullableFilter<"InterviewIQPayment"> | number | null
+    credits?: IntNullableFilter<"InterviewIQPayment"> | number | null
+    razorpayOrderId?: StringNullableFilter<"InterviewIQPayment"> | string | null
+    razorpayPaymentId?: StringNullableFilter<"InterviewIQPayment"> | string | null
+    status?: StringFilter<"InterviewIQPayment"> | string
+    createdAt?: DateTimeFilter<"InterviewIQPayment"> | Date | string
+    updatedAt?: DateTimeFilter<"InterviewIQPayment"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }
+
+  export type InterviewIQPaymentOrderByWithRelationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    planId?: SortOrderInput | SortOrder
+    amount?: SortOrderInput | SortOrder
+    credits?: SortOrderInput | SortOrder
+    razorpayOrderId?: SortOrderInput | SortOrder
+    razorpayPaymentId?: SortOrderInput | SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    user?: UserOrderByWithRelationInput
+  }
+
+  export type InterviewIQPaymentWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: InterviewIQPaymentWhereInput | InterviewIQPaymentWhereInput[]
+    OR?: InterviewIQPaymentWhereInput[]
+    NOT?: InterviewIQPaymentWhereInput | InterviewIQPaymentWhereInput[]
+    userId?: StringFilter<"InterviewIQPayment"> | string
+    planId?: StringNullableFilter<"InterviewIQPayment"> | string | null
+    amount?: IntNullableFilter<"InterviewIQPayment"> | number | null
+    credits?: IntNullableFilter<"InterviewIQPayment"> | number | null
+    razorpayOrderId?: StringNullableFilter<"InterviewIQPayment"> | string | null
+    razorpayPaymentId?: StringNullableFilter<"InterviewIQPayment"> | string | null
+    status?: StringFilter<"InterviewIQPayment"> | string
+    createdAt?: DateTimeFilter<"InterviewIQPayment"> | Date | string
+    updatedAt?: DateTimeFilter<"InterviewIQPayment"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }, "id">
+
+  export type InterviewIQPaymentOrderByWithAggregationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    planId?: SortOrderInput | SortOrder
+    amount?: SortOrderInput | SortOrder
+    credits?: SortOrderInput | SortOrder
+    razorpayOrderId?: SortOrderInput | SortOrder
+    razorpayPaymentId?: SortOrderInput | SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: InterviewIQPaymentCountOrderByAggregateInput
+    _avg?: InterviewIQPaymentAvgOrderByAggregateInput
+    _max?: InterviewIQPaymentMaxOrderByAggregateInput
+    _min?: InterviewIQPaymentMinOrderByAggregateInput
+    _sum?: InterviewIQPaymentSumOrderByAggregateInput
+  }
+
+  export type InterviewIQPaymentScalarWhereWithAggregatesInput = {
+    AND?: InterviewIQPaymentScalarWhereWithAggregatesInput | InterviewIQPaymentScalarWhereWithAggregatesInput[]
+    OR?: InterviewIQPaymentScalarWhereWithAggregatesInput[]
+    NOT?: InterviewIQPaymentScalarWhereWithAggregatesInput | InterviewIQPaymentScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"InterviewIQPayment"> | string
+    userId?: StringWithAggregatesFilter<"InterviewIQPayment"> | string
+    planId?: StringNullableWithAggregatesFilter<"InterviewIQPayment"> | string | null
+    amount?: IntNullableWithAggregatesFilter<"InterviewIQPayment"> | number | null
+    credits?: IntNullableWithAggregatesFilter<"InterviewIQPayment"> | number | null
+    razorpayOrderId?: StringNullableWithAggregatesFilter<"InterviewIQPayment"> | string | null
+    razorpayPaymentId?: StringNullableWithAggregatesFilter<"InterviewIQPayment"> | string | null
+    status?: StringWithAggregatesFilter<"InterviewIQPayment"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"InterviewIQPayment"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"InterviewIQPayment"> | Date | string
   }
 
   export type AssessmentWhereInput = {
@@ -19137,6 +21960,7 @@ export namespace Prisma {
     email: string
     name?: string | null
     imageUrl?: string | null
+    credits?: number
     createdAt?: Date | string
     updatedAt?: Date | string
     bio?: string | null
@@ -19155,6 +21979,8 @@ export namespace Prisma {
     messages?: MentorMessageCreateNestedManyWithoutSenderInput
     recommendations?: MentorRecommendationCreateNestedManyWithoutMenteeInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
+    interviewIqInterviews?: InterviewIQInterviewCreateNestedManyWithoutUserInput
+    interviewIqPayments?: InterviewIQPaymentCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateInput = {
@@ -19163,6 +21989,7 @@ export namespace Prisma {
     email: string
     name?: string | null
     imageUrl?: string | null
+    credits?: number
     industry?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -19181,6 +22008,8 @@ export namespace Prisma {
     messages?: MentorMessageUncheckedCreateNestedManyWithoutSenderInput
     recommendations?: MentorRecommendationUncheckedCreateNestedManyWithoutMenteeInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    interviewIqInterviews?: InterviewIQInterviewUncheckedCreateNestedManyWithoutUserInput
+    interviewIqPayments?: InterviewIQPaymentUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserUpdateInput = {
@@ -19189,6 +22018,7 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     name?: NullableStringFieldUpdateOperationsInput | string | null
     imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    credits?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     bio?: NullableStringFieldUpdateOperationsInput | string | null
@@ -19207,6 +22037,8 @@ export namespace Prisma {
     messages?: MentorMessageUpdateManyWithoutSenderNestedInput
     recommendations?: MentorRecommendationUpdateManyWithoutMenteeNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
+    interviewIqInterviews?: InterviewIQInterviewUpdateManyWithoutUserNestedInput
+    interviewIqPayments?: InterviewIQPaymentUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateInput = {
@@ -19215,6 +22047,7 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     name?: NullableStringFieldUpdateOperationsInput | string | null
     imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    credits?: IntFieldUpdateOperationsInput | number
     industry?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -19233,6 +22066,8 @@ export namespace Prisma {
     messages?: MentorMessageUncheckedUpdateManyWithoutSenderNestedInput
     recommendations?: MentorRecommendationUncheckedUpdateManyWithoutMenteeNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    interviewIqInterviews?: InterviewIQInterviewUncheckedUpdateManyWithoutUserNestedInput
+    interviewIqPayments?: InterviewIQPaymentUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateManyInput = {
@@ -19241,6 +22076,7 @@ export namespace Prisma {
     email: string
     name?: string | null
     imageUrl?: string | null
+    credits?: number
     industry?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -19258,6 +22094,7 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     name?: NullableStringFieldUpdateOperationsInput | string | null
     imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    credits?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     bio?: NullableStringFieldUpdateOperationsInput | string | null
@@ -19274,6 +22111,7 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     name?: NullableStringFieldUpdateOperationsInput | string | null
     imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    credits?: IntFieldUpdateOperationsInput | number
     industry?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -19283,6 +22121,193 @@ export namespace Prisma {
     mentorStatus?: EnumMentorStatusFieldUpdateOperationsInput | $Enums.MentorStatus
     mentorStatusReason?: NullableStringFieldUpdateOperationsInput | string | null
     mentorStatusUpdatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type InterviewIQInterviewCreateInput = {
+    id?: string
+    role: string
+    experience: string
+    mode: string
+    resumeText?: string | null
+    questions?: NullableJsonNullValueInput | InputJsonValue
+    finalScore?: number
+    status?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutInterviewIqInterviewsInput
+  }
+
+  export type InterviewIQInterviewUncheckedCreateInput = {
+    id?: string
+    userId: string
+    role: string
+    experience: string
+    mode: string
+    resumeText?: string | null
+    questions?: NullableJsonNullValueInput | InputJsonValue
+    finalScore?: number
+    status?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type InterviewIQInterviewUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    experience?: StringFieldUpdateOperationsInput | string
+    mode?: StringFieldUpdateOperationsInput | string
+    resumeText?: NullableStringFieldUpdateOperationsInput | string | null
+    questions?: NullableJsonNullValueInput | InputJsonValue
+    finalScore?: FloatFieldUpdateOperationsInput | number
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutInterviewIqInterviewsNestedInput
+  }
+
+  export type InterviewIQInterviewUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    experience?: StringFieldUpdateOperationsInput | string
+    mode?: StringFieldUpdateOperationsInput | string
+    resumeText?: NullableStringFieldUpdateOperationsInput | string | null
+    questions?: NullableJsonNullValueInput | InputJsonValue
+    finalScore?: FloatFieldUpdateOperationsInput | number
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type InterviewIQInterviewCreateManyInput = {
+    id?: string
+    userId: string
+    role: string
+    experience: string
+    mode: string
+    resumeText?: string | null
+    questions?: NullableJsonNullValueInput | InputJsonValue
+    finalScore?: number
+    status?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type InterviewIQInterviewUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    experience?: StringFieldUpdateOperationsInput | string
+    mode?: StringFieldUpdateOperationsInput | string
+    resumeText?: NullableStringFieldUpdateOperationsInput | string | null
+    questions?: NullableJsonNullValueInput | InputJsonValue
+    finalScore?: FloatFieldUpdateOperationsInput | number
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type InterviewIQInterviewUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    experience?: StringFieldUpdateOperationsInput | string
+    mode?: StringFieldUpdateOperationsInput | string
+    resumeText?: NullableStringFieldUpdateOperationsInput | string | null
+    questions?: NullableJsonNullValueInput | InputJsonValue
+    finalScore?: FloatFieldUpdateOperationsInput | number
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type InterviewIQPaymentCreateInput = {
+    id?: string
+    planId?: string | null
+    amount?: number | null
+    credits?: number | null
+    razorpayOrderId?: string | null
+    razorpayPaymentId?: string | null
+    status?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutInterviewIqPaymentsInput
+  }
+
+  export type InterviewIQPaymentUncheckedCreateInput = {
+    id?: string
+    userId: string
+    planId?: string | null
+    amount?: number | null
+    credits?: number | null
+    razorpayOrderId?: string | null
+    razorpayPaymentId?: string | null
+    status?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type InterviewIQPaymentUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    planId?: NullableStringFieldUpdateOperationsInput | string | null
+    amount?: NullableIntFieldUpdateOperationsInput | number | null
+    credits?: NullableIntFieldUpdateOperationsInput | number | null
+    razorpayOrderId?: NullableStringFieldUpdateOperationsInput | string | null
+    razorpayPaymentId?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutInterviewIqPaymentsNestedInput
+  }
+
+  export type InterviewIQPaymentUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    planId?: NullableStringFieldUpdateOperationsInput | string | null
+    amount?: NullableIntFieldUpdateOperationsInput | number | null
+    credits?: NullableIntFieldUpdateOperationsInput | number | null
+    razorpayOrderId?: NullableStringFieldUpdateOperationsInput | string | null
+    razorpayPaymentId?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type InterviewIQPaymentCreateManyInput = {
+    id?: string
+    userId: string
+    planId?: string | null
+    amount?: number | null
+    credits?: number | null
+    razorpayOrderId?: string | null
+    razorpayPaymentId?: string | null
+    status?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type InterviewIQPaymentUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    planId?: NullableStringFieldUpdateOperationsInput | string | null
+    amount?: NullableIntFieldUpdateOperationsInput | number | null
+    credits?: NullableIntFieldUpdateOperationsInput | number | null
+    razorpayOrderId?: NullableStringFieldUpdateOperationsInput | string | null
+    razorpayPaymentId?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type InterviewIQPaymentUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    planId?: NullableStringFieldUpdateOperationsInput | string | null
+    amount?: NullableIntFieldUpdateOperationsInput | number | null
+    credits?: NullableIntFieldUpdateOperationsInput | number | null
+    razorpayOrderId?: NullableStringFieldUpdateOperationsInput | string | null
+    razorpayPaymentId?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type AssessmentCreateInput = {
@@ -20388,6 +23413,17 @@ export namespace Prisma {
     not?: NestedStringNullableFilter<$PrismaModel> | string | null
   }
 
+  export type IntFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel>
+    in?: number[] | ListIntFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntFilter<$PrismaModel> | number
+  }
+
   export type DateTimeFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
@@ -20493,6 +23529,18 @@ export namespace Prisma {
     none?: NotificationWhereInput
   }
 
+  export type InterviewIQInterviewListRelationFilter = {
+    every?: InterviewIQInterviewWhereInput
+    some?: InterviewIQInterviewWhereInput
+    none?: InterviewIQInterviewWhereInput
+  }
+
+  export type InterviewIQPaymentListRelationFilter = {
+    every?: InterviewIQPaymentWhereInput
+    some?: InterviewIQPaymentWhereInput
+    none?: InterviewIQPaymentWhereInput
+  }
+
   export type SortOrderInput = {
     sort: SortOrder
     nulls?: NullsOrder
@@ -20526,12 +23574,21 @@ export namespace Prisma {
     _count?: SortOrder
   }
 
+  export type InterviewIQInterviewOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type InterviewIQPaymentOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
   export type UserCountOrderByAggregateInput = {
     id?: SortOrder
     clerkUserId?: SortOrder
     email?: SortOrder
     name?: SortOrder
     imageUrl?: SortOrder
+    credits?: SortOrder
     industry?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -20544,6 +23601,7 @@ export namespace Prisma {
   }
 
   export type UserAvgOrderByAggregateInput = {
+    credits?: SortOrder
     experience?: SortOrder
   }
 
@@ -20553,6 +23611,7 @@ export namespace Prisma {
     email?: SortOrder
     name?: SortOrder
     imageUrl?: SortOrder
+    credits?: SortOrder
     industry?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -20569,6 +23628,7 @@ export namespace Prisma {
     email?: SortOrder
     name?: SortOrder
     imageUrl?: SortOrder
+    credits?: SortOrder
     industry?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -20580,6 +23640,7 @@ export namespace Prisma {
   }
 
   export type UserSumOrderByAggregateInput = {
+    credits?: SortOrder
     experience?: SortOrder
   }
 
@@ -20617,6 +23678,22 @@ export namespace Prisma {
     _count?: NestedIntNullableFilter<$PrismaModel>
     _min?: NestedStringNullableFilter<$PrismaModel>
     _max?: NestedStringNullableFilter<$PrismaModel>
+  }
+
+  export type IntWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel>
+    in?: number[] | ListIntFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntWithAggregatesFilter<$PrismaModel> | number
+    _count?: NestedIntFilter<$PrismaModel>
+    _avg?: NestedFloatFilter<$PrismaModel>
+    _sum?: NestedIntFilter<$PrismaModel>
+    _min?: NestedIntFilter<$PrismaModel>
+    _max?: NestedIntFilter<$PrismaModel>
   }
 
   export type DateTimeWithAggregatesFilter<$PrismaModel = never> = {
@@ -20672,6 +23749,29 @@ export namespace Prisma {
     _min?: NestedDateTimeNullableFilter<$PrismaModel>
     _max?: NestedDateTimeNullableFilter<$PrismaModel>
   }
+  export type JsonNullableFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<JsonNullableFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonNullableFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonNullableFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonNullableFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+  }
 
   export type FloatFilter<$PrismaModel = never> = {
     equals?: number | FloatFieldRefInput<$PrismaModel>
@@ -20682,6 +23782,150 @@ export namespace Prisma {
     gt?: number | FloatFieldRefInput<$PrismaModel>
     gte?: number | FloatFieldRefInput<$PrismaModel>
     not?: NestedFloatFilter<$PrismaModel> | number
+  }
+
+  export type UserScalarRelationFilter = {
+    is?: UserWhereInput
+    isNot?: UserWhereInput
+  }
+
+  export type InterviewIQInterviewCountOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    role?: SortOrder
+    experience?: SortOrder
+    mode?: SortOrder
+    resumeText?: SortOrder
+    questions?: SortOrder
+    finalScore?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type InterviewIQInterviewAvgOrderByAggregateInput = {
+    finalScore?: SortOrder
+  }
+
+  export type InterviewIQInterviewMaxOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    role?: SortOrder
+    experience?: SortOrder
+    mode?: SortOrder
+    resumeText?: SortOrder
+    finalScore?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type InterviewIQInterviewMinOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    role?: SortOrder
+    experience?: SortOrder
+    mode?: SortOrder
+    resumeText?: SortOrder
+    finalScore?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type InterviewIQInterviewSumOrderByAggregateInput = {
+    finalScore?: SortOrder
+  }
+  export type JsonNullableWithAggregatesFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonNullableWithAggregatesFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedJsonNullableFilter<$PrismaModel>
+    _max?: NestedJsonNullableFilter<$PrismaModel>
+  }
+
+  export type FloatWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel>
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatWithAggregatesFilter<$PrismaModel> | number
+    _count?: NestedIntFilter<$PrismaModel>
+    _avg?: NestedFloatFilter<$PrismaModel>
+    _sum?: NestedFloatFilter<$PrismaModel>
+    _min?: NestedFloatFilter<$PrismaModel>
+    _max?: NestedFloatFilter<$PrismaModel>
+  }
+
+  export type InterviewIQPaymentCountOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    planId?: SortOrder
+    amount?: SortOrder
+    credits?: SortOrder
+    razorpayOrderId?: SortOrder
+    razorpayPaymentId?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type InterviewIQPaymentAvgOrderByAggregateInput = {
+    amount?: SortOrder
+    credits?: SortOrder
+  }
+
+  export type InterviewIQPaymentMaxOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    planId?: SortOrder
+    amount?: SortOrder
+    credits?: SortOrder
+    razorpayOrderId?: SortOrder
+    razorpayPaymentId?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type InterviewIQPaymentMinOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    planId?: SortOrder
+    amount?: SortOrder
+    credits?: SortOrder
+    razorpayOrderId?: SortOrder
+    razorpayPaymentId?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type InterviewIQPaymentSumOrderByAggregateInput = {
+    amount?: SortOrder
+    credits?: SortOrder
   }
   export type JsonNullableListFilter<$PrismaModel = never> =
     | PatchUndefined<
@@ -20696,11 +23940,6 @@ export namespace Prisma {
     hasEvery?: InputJsonValue[] | ListJsonFieldRefInput<$PrismaModel>
     hasSome?: InputJsonValue[] | ListJsonFieldRefInput<$PrismaModel>
     isEmpty?: boolean
-  }
-
-  export type UserScalarRelationFilter = {
-    is?: UserWhereInput
-    isNot?: UserWhereInput
   }
 
   export type AssessmentCountOrderByAggregateInput = {
@@ -20740,22 +23979,6 @@ export namespace Prisma {
 
   export type AssessmentSumOrderByAggregateInput = {
     quizScore?: SortOrder
-  }
-
-  export type FloatWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: number | FloatFieldRefInput<$PrismaModel>
-    in?: number[] | ListFloatFieldRefInput<$PrismaModel>
-    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel>
-    lt?: number | FloatFieldRefInput<$PrismaModel>
-    lte?: number | FloatFieldRefInput<$PrismaModel>
-    gt?: number | FloatFieldRefInput<$PrismaModel>
-    gte?: number | FloatFieldRefInput<$PrismaModel>
-    not?: NestedFloatWithAggregatesFilter<$PrismaModel> | number
-    _count?: NestedIntFilter<$PrismaModel>
-    _avg?: NestedFloatFilter<$PrismaModel>
-    _sum?: NestedFloatFilter<$PrismaModel>
-    _min?: NestedFloatFilter<$PrismaModel>
-    _max?: NestedFloatFilter<$PrismaModel>
   }
 
   export type FloatNullableFilter<$PrismaModel = never> = {
@@ -20921,29 +24144,6 @@ export namespace Prisma {
     gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
     not?: NestedDecimalNullableFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string | null
   }
-  export type JsonNullableFilter<$PrismaModel = never> =
-    | PatchUndefined<
-        Either<Required<JsonNullableFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableFilterBase<$PrismaModel>>, 'path'>>,
-        Required<JsonNullableFilterBase<$PrismaModel>>
-      >
-    | OptionalFlat<Omit<Required<JsonNullableFilterBase<$PrismaModel>>, 'path'>>
-
-  export type JsonNullableFilterBase<$PrismaModel = never> = {
-    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-    path?: string[]
-    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
-    string_contains?: string | StringFieldRefInput<$PrismaModel>
-    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
-    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
-    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-  }
 
   export type MentorDocumentListRelationFilter = {
     every?: MentorDocumentWhereInput
@@ -21052,32 +24252,6 @@ export namespace Prisma {
     _min?: NestedDecimalNullableFilter<$PrismaModel>
     _max?: NestedDecimalNullableFilter<$PrismaModel>
   }
-  export type JsonNullableWithAggregatesFilter<$PrismaModel = never> =
-    | PatchUndefined<
-        Either<Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, 'path'>>,
-        Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>
-      >
-    | OptionalFlat<Omit<Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, 'path'>>
-
-  export type JsonNullableWithAggregatesFilterBase<$PrismaModel = never> = {
-    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-    path?: string[]
-    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
-    string_contains?: string | StringFieldRefInput<$PrismaModel>
-    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
-    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
-    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedJsonNullableFilter<$PrismaModel>
-    _max?: NestedJsonNullableFilter<$PrismaModel>
-  }
 
   export type EnumMentorDocumentStatusFilter<$PrismaModel = never> = {
     equals?: $Enums.MentorDocumentStatus | EnumMentorDocumentStatusFieldRefInput<$PrismaModel>
@@ -21145,17 +24319,6 @@ export namespace Prisma {
     in?: $Enums.MentorSessionStatus[] | ListEnumMentorSessionStatusFieldRefInput<$PrismaModel>
     notIn?: $Enums.MentorSessionStatus[] | ListEnumMentorSessionStatusFieldRefInput<$PrismaModel>
     not?: NestedEnumMentorSessionStatusFilter<$PrismaModel> | $Enums.MentorSessionStatus
-  }
-
-  export type IntFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel>
-    in?: number[] | ListIntFieldRefInput<$PrismaModel>
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntFilter<$PrismaModel> | number
   }
 
   export type MentorSessionCountOrderByAggregateInput = {
@@ -21227,22 +24390,6 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumMentorSessionStatusFilter<$PrismaModel>
     _max?: NestedEnumMentorSessionStatusFilter<$PrismaModel>
-  }
-
-  export type IntWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel>
-    in?: number[] | ListIntFieldRefInput<$PrismaModel>
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntWithAggregatesFilter<$PrismaModel> | number
-    _count?: NestedIntFilter<$PrismaModel>
-    _avg?: NestedFloatFilter<$PrismaModel>
-    _sum?: NestedIntFilter<$PrismaModel>
-    _min?: NestedIntFilter<$PrismaModel>
-    _max?: NestedIntFilter<$PrismaModel>
   }
 
   export type MentorConversationMentorIdMenteeIdCompoundUniqueInput = {
@@ -21515,6 +24662,20 @@ export namespace Prisma {
     connect?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
   }
 
+  export type InterviewIQInterviewCreateNestedManyWithoutUserInput = {
+    create?: XOR<InterviewIQInterviewCreateWithoutUserInput, InterviewIQInterviewUncheckedCreateWithoutUserInput> | InterviewIQInterviewCreateWithoutUserInput[] | InterviewIQInterviewUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: InterviewIQInterviewCreateOrConnectWithoutUserInput | InterviewIQInterviewCreateOrConnectWithoutUserInput[]
+    createMany?: InterviewIQInterviewCreateManyUserInputEnvelope
+    connect?: InterviewIQInterviewWhereUniqueInput | InterviewIQInterviewWhereUniqueInput[]
+  }
+
+  export type InterviewIQPaymentCreateNestedManyWithoutUserInput = {
+    create?: XOR<InterviewIQPaymentCreateWithoutUserInput, InterviewIQPaymentUncheckedCreateWithoutUserInput> | InterviewIQPaymentCreateWithoutUserInput[] | InterviewIQPaymentUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: InterviewIQPaymentCreateOrConnectWithoutUserInput | InterviewIQPaymentCreateOrConnectWithoutUserInput[]
+    createMany?: InterviewIQPaymentCreateManyUserInputEnvelope
+    connect?: InterviewIQPaymentWhereUniqueInput | InterviewIQPaymentWhereUniqueInput[]
+  }
+
   export type AssessmentUncheckedCreateNestedManyWithoutUserInput = {
     create?: XOR<AssessmentCreateWithoutUserInput, AssessmentUncheckedCreateWithoutUserInput> | AssessmentCreateWithoutUserInput[] | AssessmentUncheckedCreateWithoutUserInput[]
     connectOrCreate?: AssessmentCreateOrConnectWithoutUserInput | AssessmentCreateOrConnectWithoutUserInput[]
@@ -21576,12 +24737,34 @@ export namespace Prisma {
     connect?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
   }
 
+  export type InterviewIQInterviewUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<InterviewIQInterviewCreateWithoutUserInput, InterviewIQInterviewUncheckedCreateWithoutUserInput> | InterviewIQInterviewCreateWithoutUserInput[] | InterviewIQInterviewUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: InterviewIQInterviewCreateOrConnectWithoutUserInput | InterviewIQInterviewCreateOrConnectWithoutUserInput[]
+    createMany?: InterviewIQInterviewCreateManyUserInputEnvelope
+    connect?: InterviewIQInterviewWhereUniqueInput | InterviewIQInterviewWhereUniqueInput[]
+  }
+
+  export type InterviewIQPaymentUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<InterviewIQPaymentCreateWithoutUserInput, InterviewIQPaymentUncheckedCreateWithoutUserInput> | InterviewIQPaymentCreateWithoutUserInput[] | InterviewIQPaymentUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: InterviewIQPaymentCreateOrConnectWithoutUserInput | InterviewIQPaymentCreateOrConnectWithoutUserInput[]
+    createMany?: InterviewIQPaymentCreateManyUserInputEnvelope
+    connect?: InterviewIQPaymentWhereUniqueInput | InterviewIQPaymentWhereUniqueInput[]
+  }
+
   export type StringFieldUpdateOperationsInput = {
     set?: string
   }
 
   export type NullableStringFieldUpdateOperationsInput = {
     set?: string | null
+  }
+
+  export type IntFieldUpdateOperationsInput = {
+    set?: number
+    increment?: number
+    decrement?: number
+    multiply?: number
+    divide?: number
   }
 
   export type DateTimeFieldUpdateOperationsInput = {
@@ -21737,6 +24920,34 @@ export namespace Prisma {
     deleteMany?: NotificationScalarWhereInput | NotificationScalarWhereInput[]
   }
 
+  export type InterviewIQInterviewUpdateManyWithoutUserNestedInput = {
+    create?: XOR<InterviewIQInterviewCreateWithoutUserInput, InterviewIQInterviewUncheckedCreateWithoutUserInput> | InterviewIQInterviewCreateWithoutUserInput[] | InterviewIQInterviewUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: InterviewIQInterviewCreateOrConnectWithoutUserInput | InterviewIQInterviewCreateOrConnectWithoutUserInput[]
+    upsert?: InterviewIQInterviewUpsertWithWhereUniqueWithoutUserInput | InterviewIQInterviewUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: InterviewIQInterviewCreateManyUserInputEnvelope
+    set?: InterviewIQInterviewWhereUniqueInput | InterviewIQInterviewWhereUniqueInput[]
+    disconnect?: InterviewIQInterviewWhereUniqueInput | InterviewIQInterviewWhereUniqueInput[]
+    delete?: InterviewIQInterviewWhereUniqueInput | InterviewIQInterviewWhereUniqueInput[]
+    connect?: InterviewIQInterviewWhereUniqueInput | InterviewIQInterviewWhereUniqueInput[]
+    update?: InterviewIQInterviewUpdateWithWhereUniqueWithoutUserInput | InterviewIQInterviewUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: InterviewIQInterviewUpdateManyWithWhereWithoutUserInput | InterviewIQInterviewUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: InterviewIQInterviewScalarWhereInput | InterviewIQInterviewScalarWhereInput[]
+  }
+
+  export type InterviewIQPaymentUpdateManyWithoutUserNestedInput = {
+    create?: XOR<InterviewIQPaymentCreateWithoutUserInput, InterviewIQPaymentUncheckedCreateWithoutUserInput> | InterviewIQPaymentCreateWithoutUserInput[] | InterviewIQPaymentUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: InterviewIQPaymentCreateOrConnectWithoutUserInput | InterviewIQPaymentCreateOrConnectWithoutUserInput[]
+    upsert?: InterviewIQPaymentUpsertWithWhereUniqueWithoutUserInput | InterviewIQPaymentUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: InterviewIQPaymentCreateManyUserInputEnvelope
+    set?: InterviewIQPaymentWhereUniqueInput | InterviewIQPaymentWhereUniqueInput[]
+    disconnect?: InterviewIQPaymentWhereUniqueInput | InterviewIQPaymentWhereUniqueInput[]
+    delete?: InterviewIQPaymentWhereUniqueInput | InterviewIQPaymentWhereUniqueInput[]
+    connect?: InterviewIQPaymentWhereUniqueInput | InterviewIQPaymentWhereUniqueInput[]
+    update?: InterviewIQPaymentUpdateWithWhereUniqueWithoutUserInput | InterviewIQPaymentUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: InterviewIQPaymentUpdateManyWithWhereWithoutUserInput | InterviewIQPaymentUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: InterviewIQPaymentScalarWhereInput | InterviewIQPaymentScalarWhereInput[]
+  }
+
   export type AssessmentUncheckedUpdateManyWithoutUserNestedInput = {
     create?: XOR<AssessmentCreateWithoutUserInput, AssessmentUncheckedCreateWithoutUserInput> | AssessmentCreateWithoutUserInput[] | AssessmentUncheckedCreateWithoutUserInput[]
     connectOrCreate?: AssessmentCreateOrConnectWithoutUserInput | AssessmentCreateOrConnectWithoutUserInput[]
@@ -21855,13 +25066,37 @@ export namespace Prisma {
     deleteMany?: NotificationScalarWhereInput | NotificationScalarWhereInput[]
   }
 
-  export type AssessmentCreatequestionsInput = {
-    set: InputJsonValue[]
+  export type InterviewIQInterviewUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<InterviewIQInterviewCreateWithoutUserInput, InterviewIQInterviewUncheckedCreateWithoutUserInput> | InterviewIQInterviewCreateWithoutUserInput[] | InterviewIQInterviewUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: InterviewIQInterviewCreateOrConnectWithoutUserInput | InterviewIQInterviewCreateOrConnectWithoutUserInput[]
+    upsert?: InterviewIQInterviewUpsertWithWhereUniqueWithoutUserInput | InterviewIQInterviewUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: InterviewIQInterviewCreateManyUserInputEnvelope
+    set?: InterviewIQInterviewWhereUniqueInput | InterviewIQInterviewWhereUniqueInput[]
+    disconnect?: InterviewIQInterviewWhereUniqueInput | InterviewIQInterviewWhereUniqueInput[]
+    delete?: InterviewIQInterviewWhereUniqueInput | InterviewIQInterviewWhereUniqueInput[]
+    connect?: InterviewIQInterviewWhereUniqueInput | InterviewIQInterviewWhereUniqueInput[]
+    update?: InterviewIQInterviewUpdateWithWhereUniqueWithoutUserInput | InterviewIQInterviewUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: InterviewIQInterviewUpdateManyWithWhereWithoutUserInput | InterviewIQInterviewUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: InterviewIQInterviewScalarWhereInput | InterviewIQInterviewScalarWhereInput[]
   }
 
-  export type UserCreateNestedOneWithoutAssessmentsInput = {
-    create?: XOR<UserCreateWithoutAssessmentsInput, UserUncheckedCreateWithoutAssessmentsInput>
-    connectOrCreate?: UserCreateOrConnectWithoutAssessmentsInput
+  export type InterviewIQPaymentUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<InterviewIQPaymentCreateWithoutUserInput, InterviewIQPaymentUncheckedCreateWithoutUserInput> | InterviewIQPaymentCreateWithoutUserInput[] | InterviewIQPaymentUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: InterviewIQPaymentCreateOrConnectWithoutUserInput | InterviewIQPaymentCreateOrConnectWithoutUserInput[]
+    upsert?: InterviewIQPaymentUpsertWithWhereUniqueWithoutUserInput | InterviewIQPaymentUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: InterviewIQPaymentCreateManyUserInputEnvelope
+    set?: InterviewIQPaymentWhereUniqueInput | InterviewIQPaymentWhereUniqueInput[]
+    disconnect?: InterviewIQPaymentWhereUniqueInput | InterviewIQPaymentWhereUniqueInput[]
+    delete?: InterviewIQPaymentWhereUniqueInput | InterviewIQPaymentWhereUniqueInput[]
+    connect?: InterviewIQPaymentWhereUniqueInput | InterviewIQPaymentWhereUniqueInput[]
+    update?: InterviewIQPaymentUpdateWithWhereUniqueWithoutUserInput | InterviewIQPaymentUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: InterviewIQPaymentUpdateManyWithWhereWithoutUserInput | InterviewIQPaymentUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: InterviewIQPaymentScalarWhereInput | InterviewIQPaymentScalarWhereInput[]
+  }
+
+  export type UserCreateNestedOneWithoutInterviewIqInterviewsInput = {
+    create?: XOR<UserCreateWithoutInterviewIqInterviewsInput, UserUncheckedCreateWithoutInterviewIqInterviewsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutInterviewIqInterviewsInput
     connect?: UserWhereUniqueInput
   }
 
@@ -21871,6 +25106,38 @@ export namespace Prisma {
     decrement?: number
     multiply?: number
     divide?: number
+  }
+
+  export type UserUpdateOneRequiredWithoutInterviewIqInterviewsNestedInput = {
+    create?: XOR<UserCreateWithoutInterviewIqInterviewsInput, UserUncheckedCreateWithoutInterviewIqInterviewsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutInterviewIqInterviewsInput
+    upsert?: UserUpsertWithoutInterviewIqInterviewsInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutInterviewIqInterviewsInput, UserUpdateWithoutInterviewIqInterviewsInput>, UserUncheckedUpdateWithoutInterviewIqInterviewsInput>
+  }
+
+  export type UserCreateNestedOneWithoutInterviewIqPaymentsInput = {
+    create?: XOR<UserCreateWithoutInterviewIqPaymentsInput, UserUncheckedCreateWithoutInterviewIqPaymentsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutInterviewIqPaymentsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type UserUpdateOneRequiredWithoutInterviewIqPaymentsNestedInput = {
+    create?: XOR<UserCreateWithoutInterviewIqPaymentsInput, UserUncheckedCreateWithoutInterviewIqPaymentsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutInterviewIqPaymentsInput
+    upsert?: UserUpsertWithoutInterviewIqPaymentsInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutInterviewIqPaymentsInput, UserUpdateWithoutInterviewIqPaymentsInput>, UserUncheckedUpdateWithoutInterviewIqPaymentsInput>
+  }
+
+  export type AssessmentCreatequestionsInput = {
+    set: InputJsonValue[]
+  }
+
+  export type UserCreateNestedOneWithoutAssessmentsInput = {
+    create?: XOR<UserCreateWithoutAssessmentsInput, UserUncheckedCreateWithoutAssessmentsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutAssessmentsInput
+    connect?: UserWhereUniqueInput
   }
 
   export type AssessmentUpdatequestionsInput = {
@@ -22298,14 +25565,6 @@ export namespace Prisma {
     set?: $Enums.MentorSessionStatus
   }
 
-  export type IntFieldUpdateOperationsInput = {
-    set?: number
-    increment?: number
-    decrement?: number
-    multiply?: number
-    divide?: number
-  }
-
   export type MentorProfileUpdateOneRequiredWithoutSessionsNestedInput = {
     create?: XOR<MentorProfileCreateWithoutSessionsInput, MentorProfileUncheckedCreateWithoutSessionsInput>
     connectOrCreate?: MentorProfileCreateOrConnectWithoutSessionsInput
@@ -22558,6 +25817,17 @@ export namespace Prisma {
     not?: NestedStringNullableFilter<$PrismaModel> | string | null
   }
 
+  export type NestedIntFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel>
+    in?: number[] | ListIntFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntFilter<$PrismaModel> | number
+  }
+
   export type NestedDateTimeFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
@@ -22615,17 +25885,6 @@ export namespace Prisma {
     _max?: NestedStringFilter<$PrismaModel>
   }
 
-  export type NestedIntFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel>
-    in?: number[] | ListIntFieldRefInput<$PrismaModel>
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntFilter<$PrismaModel> | number
-  }
-
   export type NestedStringNullableWithAggregatesFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel> | null
     in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
@@ -22641,6 +25900,33 @@ export namespace Prisma {
     _count?: NestedIntNullableFilter<$PrismaModel>
     _min?: NestedStringNullableFilter<$PrismaModel>
     _max?: NestedStringNullableFilter<$PrismaModel>
+  }
+
+  export type NestedIntWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel>
+    in?: number[] | ListIntFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntWithAggregatesFilter<$PrismaModel> | number
+    _count?: NestedIntFilter<$PrismaModel>
+    _avg?: NestedFloatFilter<$PrismaModel>
+    _sum?: NestedIntFilter<$PrismaModel>
+    _min?: NestedIntFilter<$PrismaModel>
+    _max?: NestedIntFilter<$PrismaModel>
+  }
+
+  export type NestedFloatFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel>
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatFilter<$PrismaModel> | number
   }
 
   export type NestedDateTimeWithAggregatesFilter<$PrismaModel = never> = {
@@ -22707,16 +25993,28 @@ export namespace Prisma {
     _min?: NestedDateTimeNullableFilter<$PrismaModel>
     _max?: NestedDateTimeNullableFilter<$PrismaModel>
   }
+  export type NestedJsonNullableFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<NestedJsonNullableFilterBase<$PrismaModel>>, Exclude<keyof Required<NestedJsonNullableFilterBase<$PrismaModel>>, 'path'>>,
+        Required<NestedJsonNullableFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<NestedJsonNullableFilterBase<$PrismaModel>>, 'path'>>
 
-  export type NestedFloatFilter<$PrismaModel = never> = {
-    equals?: number | FloatFieldRefInput<$PrismaModel>
-    in?: number[] | ListFloatFieldRefInput<$PrismaModel>
-    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel>
-    lt?: number | FloatFieldRefInput<$PrismaModel>
-    lte?: number | FloatFieldRefInput<$PrismaModel>
-    gt?: number | FloatFieldRefInput<$PrismaModel>
-    gte?: number | FloatFieldRefInput<$PrismaModel>
-    not?: NestedFloatFilter<$PrismaModel> | number
+  export type NestedJsonNullableFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
   }
 
   export type NestedFloatWithAggregatesFilter<$PrismaModel = never> = {
@@ -22777,29 +26075,6 @@ export namespace Prisma {
     _min?: NestedDecimalNullableFilter<$PrismaModel>
     _max?: NestedDecimalNullableFilter<$PrismaModel>
   }
-  export type NestedJsonNullableFilter<$PrismaModel = never> =
-    | PatchUndefined<
-        Either<Required<NestedJsonNullableFilterBase<$PrismaModel>>, Exclude<keyof Required<NestedJsonNullableFilterBase<$PrismaModel>>, 'path'>>,
-        Required<NestedJsonNullableFilterBase<$PrismaModel>>
-      >
-    | OptionalFlat<Omit<Required<NestedJsonNullableFilterBase<$PrismaModel>>, 'path'>>
-
-  export type NestedJsonNullableFilterBase<$PrismaModel = never> = {
-    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-    path?: string[]
-    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
-    string_contains?: string | StringFieldRefInput<$PrismaModel>
-    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
-    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
-    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-  }
 
   export type NestedEnumMentorDocumentStatusFilter<$PrismaModel = never> = {
     equals?: $Enums.MentorDocumentStatus | EnumMentorDocumentStatusFieldRefInput<$PrismaModel>
@@ -22833,22 +26108,6 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumMentorSessionStatusFilter<$PrismaModel>
     _max?: NestedEnumMentorSessionStatusFilter<$PrismaModel>
-  }
-
-  export type NestedIntWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel>
-    in?: number[] | ListIntFieldRefInput<$PrismaModel>
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntWithAggregatesFilter<$PrismaModel> | number
-    _count?: NestedIntFilter<$PrismaModel>
-    _avg?: NestedFloatFilter<$PrismaModel>
-    _sum?: NestedIntFilter<$PrismaModel>
-    _min?: NestedIntFilter<$PrismaModel>
-    _max?: NestedIntFilter<$PrismaModel>
   }
 
   export type NestedEnumRecommendationVisibilityFilter<$PrismaModel = never> = {
@@ -23226,6 +26485,76 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type InterviewIQInterviewCreateWithoutUserInput = {
+    id?: string
+    role: string
+    experience: string
+    mode: string
+    resumeText?: string | null
+    questions?: NullableJsonNullValueInput | InputJsonValue
+    finalScore?: number
+    status?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type InterviewIQInterviewUncheckedCreateWithoutUserInput = {
+    id?: string
+    role: string
+    experience: string
+    mode: string
+    resumeText?: string | null
+    questions?: NullableJsonNullValueInput | InputJsonValue
+    finalScore?: number
+    status?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type InterviewIQInterviewCreateOrConnectWithoutUserInput = {
+    where: InterviewIQInterviewWhereUniqueInput
+    create: XOR<InterviewIQInterviewCreateWithoutUserInput, InterviewIQInterviewUncheckedCreateWithoutUserInput>
+  }
+
+  export type InterviewIQInterviewCreateManyUserInputEnvelope = {
+    data: InterviewIQInterviewCreateManyUserInput | InterviewIQInterviewCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type InterviewIQPaymentCreateWithoutUserInput = {
+    id?: string
+    planId?: string | null
+    amount?: number | null
+    credits?: number | null
+    razorpayOrderId?: string | null
+    razorpayPaymentId?: string | null
+    status?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type InterviewIQPaymentUncheckedCreateWithoutUserInput = {
+    id?: string
+    planId?: string | null
+    amount?: number | null
+    credits?: number | null
+    razorpayOrderId?: string | null
+    razorpayPaymentId?: string | null
+    status?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type InterviewIQPaymentCreateOrConnectWithoutUserInput = {
+    where: InterviewIQPaymentWhereUniqueInput
+    create: XOR<InterviewIQPaymentCreateWithoutUserInput, InterviewIQPaymentUncheckedCreateWithoutUserInput>
+  }
+
+  export type InterviewIQPaymentCreateManyUserInputEnvelope = {
+    data: InterviewIQPaymentCreateManyUserInput | InterviewIQPaymentCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
   export type IndustryInsightUpsertWithoutUsersInput = {
     update: XOR<IndustryInsightUpdateWithoutUsersInput, IndustryInsightUncheckedUpdateWithoutUsersInput>
     create: XOR<IndustryInsightCreateWithoutUsersInput, IndustryInsightUncheckedCreateWithoutUsersInput>
@@ -23574,12 +26903,334 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"Notification"> | Date | string
   }
 
+  export type InterviewIQInterviewUpsertWithWhereUniqueWithoutUserInput = {
+    where: InterviewIQInterviewWhereUniqueInput
+    update: XOR<InterviewIQInterviewUpdateWithoutUserInput, InterviewIQInterviewUncheckedUpdateWithoutUserInput>
+    create: XOR<InterviewIQInterviewCreateWithoutUserInput, InterviewIQInterviewUncheckedCreateWithoutUserInput>
+  }
+
+  export type InterviewIQInterviewUpdateWithWhereUniqueWithoutUserInput = {
+    where: InterviewIQInterviewWhereUniqueInput
+    data: XOR<InterviewIQInterviewUpdateWithoutUserInput, InterviewIQInterviewUncheckedUpdateWithoutUserInput>
+  }
+
+  export type InterviewIQInterviewUpdateManyWithWhereWithoutUserInput = {
+    where: InterviewIQInterviewScalarWhereInput
+    data: XOR<InterviewIQInterviewUpdateManyMutationInput, InterviewIQInterviewUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type InterviewIQInterviewScalarWhereInput = {
+    AND?: InterviewIQInterviewScalarWhereInput | InterviewIQInterviewScalarWhereInput[]
+    OR?: InterviewIQInterviewScalarWhereInput[]
+    NOT?: InterviewIQInterviewScalarWhereInput | InterviewIQInterviewScalarWhereInput[]
+    id?: StringFilter<"InterviewIQInterview"> | string
+    userId?: StringFilter<"InterviewIQInterview"> | string
+    role?: StringFilter<"InterviewIQInterview"> | string
+    experience?: StringFilter<"InterviewIQInterview"> | string
+    mode?: StringFilter<"InterviewIQInterview"> | string
+    resumeText?: StringNullableFilter<"InterviewIQInterview"> | string | null
+    questions?: JsonNullableFilter<"InterviewIQInterview">
+    finalScore?: FloatFilter<"InterviewIQInterview"> | number
+    status?: StringFilter<"InterviewIQInterview"> | string
+    createdAt?: DateTimeFilter<"InterviewIQInterview"> | Date | string
+    updatedAt?: DateTimeFilter<"InterviewIQInterview"> | Date | string
+  }
+
+  export type InterviewIQPaymentUpsertWithWhereUniqueWithoutUserInput = {
+    where: InterviewIQPaymentWhereUniqueInput
+    update: XOR<InterviewIQPaymentUpdateWithoutUserInput, InterviewIQPaymentUncheckedUpdateWithoutUserInput>
+    create: XOR<InterviewIQPaymentCreateWithoutUserInput, InterviewIQPaymentUncheckedCreateWithoutUserInput>
+  }
+
+  export type InterviewIQPaymentUpdateWithWhereUniqueWithoutUserInput = {
+    where: InterviewIQPaymentWhereUniqueInput
+    data: XOR<InterviewIQPaymentUpdateWithoutUserInput, InterviewIQPaymentUncheckedUpdateWithoutUserInput>
+  }
+
+  export type InterviewIQPaymentUpdateManyWithWhereWithoutUserInput = {
+    where: InterviewIQPaymentScalarWhereInput
+    data: XOR<InterviewIQPaymentUpdateManyMutationInput, InterviewIQPaymentUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type InterviewIQPaymentScalarWhereInput = {
+    AND?: InterviewIQPaymentScalarWhereInput | InterviewIQPaymentScalarWhereInput[]
+    OR?: InterviewIQPaymentScalarWhereInput[]
+    NOT?: InterviewIQPaymentScalarWhereInput | InterviewIQPaymentScalarWhereInput[]
+    id?: StringFilter<"InterviewIQPayment"> | string
+    userId?: StringFilter<"InterviewIQPayment"> | string
+    planId?: StringNullableFilter<"InterviewIQPayment"> | string | null
+    amount?: IntNullableFilter<"InterviewIQPayment"> | number | null
+    credits?: IntNullableFilter<"InterviewIQPayment"> | number | null
+    razorpayOrderId?: StringNullableFilter<"InterviewIQPayment"> | string | null
+    razorpayPaymentId?: StringNullableFilter<"InterviewIQPayment"> | string | null
+    status?: StringFilter<"InterviewIQPayment"> | string
+    createdAt?: DateTimeFilter<"InterviewIQPayment"> | Date | string
+    updatedAt?: DateTimeFilter<"InterviewIQPayment"> | Date | string
+  }
+
+  export type UserCreateWithoutInterviewIqInterviewsInput = {
+    id?: string
+    clerkUserId: string
+    email: string
+    name?: string | null
+    imageUrl?: string | null
+    credits?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    bio?: string | null
+    experience?: number | null
+    skills?: UserCreateskillsInput | string[]
+    mentorStatus?: $Enums.MentorStatus
+    mentorStatusReason?: string | null
+    mentorStatusUpdatedAt?: Date | string | null
+    industryInsight?: IndustryInsightCreateNestedOneWithoutUsersInput
+    assessments?: AssessmentCreateNestedManyWithoutUserInput
+    resume?: ResumeCreateNestedOneWithoutUserInput
+    coverLetter?: CoverLetterCreateNestedManyWithoutUserInput
+    mentorProfile?: MentorProfileCreateNestedOneWithoutUserInput
+    mentorSessions?: MentorSessionCreateNestedManyWithoutMenteeInput
+    conversations?: MentorConversationCreateNestedManyWithoutMenteeInput
+    messages?: MentorMessageCreateNestedManyWithoutSenderInput
+    recommendations?: MentorRecommendationCreateNestedManyWithoutMenteeInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    interviewIqPayments?: InterviewIQPaymentCreateNestedManyWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutInterviewIqInterviewsInput = {
+    id?: string
+    clerkUserId: string
+    email: string
+    name?: string | null
+    imageUrl?: string | null
+    credits?: number
+    industry?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    bio?: string | null
+    experience?: number | null
+    skills?: UserCreateskillsInput | string[]
+    mentorStatus?: $Enums.MentorStatus
+    mentorStatusReason?: string | null
+    mentorStatusUpdatedAt?: Date | string | null
+    assessments?: AssessmentUncheckedCreateNestedManyWithoutUserInput
+    resume?: ResumeUncheckedCreateNestedOneWithoutUserInput
+    coverLetter?: CoverLetterUncheckedCreateNestedManyWithoutUserInput
+    mentorProfile?: MentorProfileUncheckedCreateNestedOneWithoutUserInput
+    mentorSessions?: MentorSessionUncheckedCreateNestedManyWithoutMenteeInput
+    conversations?: MentorConversationUncheckedCreateNestedManyWithoutMenteeInput
+    messages?: MentorMessageUncheckedCreateNestedManyWithoutSenderInput
+    recommendations?: MentorRecommendationUncheckedCreateNestedManyWithoutMenteeInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    interviewIqPayments?: InterviewIQPaymentUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutInterviewIqInterviewsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutInterviewIqInterviewsInput, UserUncheckedCreateWithoutInterviewIqInterviewsInput>
+  }
+
+  export type UserUpsertWithoutInterviewIqInterviewsInput = {
+    update: XOR<UserUpdateWithoutInterviewIqInterviewsInput, UserUncheckedUpdateWithoutInterviewIqInterviewsInput>
+    create: XOR<UserCreateWithoutInterviewIqInterviewsInput, UserUncheckedCreateWithoutInterviewIqInterviewsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutInterviewIqInterviewsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutInterviewIqInterviewsInput, UserUncheckedUpdateWithoutInterviewIqInterviewsInput>
+  }
+
+  export type UserUpdateWithoutInterviewIqInterviewsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clerkUserId?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    credits?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    bio?: NullableStringFieldUpdateOperationsInput | string | null
+    experience?: NullableIntFieldUpdateOperationsInput | number | null
+    skills?: UserUpdateskillsInput | string[]
+    mentorStatus?: EnumMentorStatusFieldUpdateOperationsInput | $Enums.MentorStatus
+    mentorStatusReason?: NullableStringFieldUpdateOperationsInput | string | null
+    mentorStatusUpdatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    industryInsight?: IndustryInsightUpdateOneWithoutUsersNestedInput
+    assessments?: AssessmentUpdateManyWithoutUserNestedInput
+    resume?: ResumeUpdateOneWithoutUserNestedInput
+    coverLetter?: CoverLetterUpdateManyWithoutUserNestedInput
+    mentorProfile?: MentorProfileUpdateOneWithoutUserNestedInput
+    mentorSessions?: MentorSessionUpdateManyWithoutMenteeNestedInput
+    conversations?: MentorConversationUpdateManyWithoutMenteeNestedInput
+    messages?: MentorMessageUpdateManyWithoutSenderNestedInput
+    recommendations?: MentorRecommendationUpdateManyWithoutMenteeNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    interviewIqPayments?: InterviewIQPaymentUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutInterviewIqInterviewsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clerkUserId?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    credits?: IntFieldUpdateOperationsInput | number
+    industry?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    bio?: NullableStringFieldUpdateOperationsInput | string | null
+    experience?: NullableIntFieldUpdateOperationsInput | number | null
+    skills?: UserUpdateskillsInput | string[]
+    mentorStatus?: EnumMentorStatusFieldUpdateOperationsInput | $Enums.MentorStatus
+    mentorStatusReason?: NullableStringFieldUpdateOperationsInput | string | null
+    mentorStatusUpdatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    assessments?: AssessmentUncheckedUpdateManyWithoutUserNestedInput
+    resume?: ResumeUncheckedUpdateOneWithoutUserNestedInput
+    coverLetter?: CoverLetterUncheckedUpdateManyWithoutUserNestedInput
+    mentorProfile?: MentorProfileUncheckedUpdateOneWithoutUserNestedInput
+    mentorSessions?: MentorSessionUncheckedUpdateManyWithoutMenteeNestedInput
+    conversations?: MentorConversationUncheckedUpdateManyWithoutMenteeNestedInput
+    messages?: MentorMessageUncheckedUpdateManyWithoutSenderNestedInput
+    recommendations?: MentorRecommendationUncheckedUpdateManyWithoutMenteeNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    interviewIqPayments?: InterviewIQPaymentUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserCreateWithoutInterviewIqPaymentsInput = {
+    id?: string
+    clerkUserId: string
+    email: string
+    name?: string | null
+    imageUrl?: string | null
+    credits?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    bio?: string | null
+    experience?: number | null
+    skills?: UserCreateskillsInput | string[]
+    mentorStatus?: $Enums.MentorStatus
+    mentorStatusReason?: string | null
+    mentorStatusUpdatedAt?: Date | string | null
+    industryInsight?: IndustryInsightCreateNestedOneWithoutUsersInput
+    assessments?: AssessmentCreateNestedManyWithoutUserInput
+    resume?: ResumeCreateNestedOneWithoutUserInput
+    coverLetter?: CoverLetterCreateNestedManyWithoutUserInput
+    mentorProfile?: MentorProfileCreateNestedOneWithoutUserInput
+    mentorSessions?: MentorSessionCreateNestedManyWithoutMenteeInput
+    conversations?: MentorConversationCreateNestedManyWithoutMenteeInput
+    messages?: MentorMessageCreateNestedManyWithoutSenderInput
+    recommendations?: MentorRecommendationCreateNestedManyWithoutMenteeInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    interviewIqInterviews?: InterviewIQInterviewCreateNestedManyWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutInterviewIqPaymentsInput = {
+    id?: string
+    clerkUserId: string
+    email: string
+    name?: string | null
+    imageUrl?: string | null
+    credits?: number
+    industry?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    bio?: string | null
+    experience?: number | null
+    skills?: UserCreateskillsInput | string[]
+    mentorStatus?: $Enums.MentorStatus
+    mentorStatusReason?: string | null
+    mentorStatusUpdatedAt?: Date | string | null
+    assessments?: AssessmentUncheckedCreateNestedManyWithoutUserInput
+    resume?: ResumeUncheckedCreateNestedOneWithoutUserInput
+    coverLetter?: CoverLetterUncheckedCreateNestedManyWithoutUserInput
+    mentorProfile?: MentorProfileUncheckedCreateNestedOneWithoutUserInput
+    mentorSessions?: MentorSessionUncheckedCreateNestedManyWithoutMenteeInput
+    conversations?: MentorConversationUncheckedCreateNestedManyWithoutMenteeInput
+    messages?: MentorMessageUncheckedCreateNestedManyWithoutSenderInput
+    recommendations?: MentorRecommendationUncheckedCreateNestedManyWithoutMenteeInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    interviewIqInterviews?: InterviewIQInterviewUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutInterviewIqPaymentsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutInterviewIqPaymentsInput, UserUncheckedCreateWithoutInterviewIqPaymentsInput>
+  }
+
+  export type UserUpsertWithoutInterviewIqPaymentsInput = {
+    update: XOR<UserUpdateWithoutInterviewIqPaymentsInput, UserUncheckedUpdateWithoutInterviewIqPaymentsInput>
+    create: XOR<UserCreateWithoutInterviewIqPaymentsInput, UserUncheckedCreateWithoutInterviewIqPaymentsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutInterviewIqPaymentsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutInterviewIqPaymentsInput, UserUncheckedUpdateWithoutInterviewIqPaymentsInput>
+  }
+
+  export type UserUpdateWithoutInterviewIqPaymentsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clerkUserId?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    credits?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    bio?: NullableStringFieldUpdateOperationsInput | string | null
+    experience?: NullableIntFieldUpdateOperationsInput | number | null
+    skills?: UserUpdateskillsInput | string[]
+    mentorStatus?: EnumMentorStatusFieldUpdateOperationsInput | $Enums.MentorStatus
+    mentorStatusReason?: NullableStringFieldUpdateOperationsInput | string | null
+    mentorStatusUpdatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    industryInsight?: IndustryInsightUpdateOneWithoutUsersNestedInput
+    assessments?: AssessmentUpdateManyWithoutUserNestedInput
+    resume?: ResumeUpdateOneWithoutUserNestedInput
+    coverLetter?: CoverLetterUpdateManyWithoutUserNestedInput
+    mentorProfile?: MentorProfileUpdateOneWithoutUserNestedInput
+    mentorSessions?: MentorSessionUpdateManyWithoutMenteeNestedInput
+    conversations?: MentorConversationUpdateManyWithoutMenteeNestedInput
+    messages?: MentorMessageUpdateManyWithoutSenderNestedInput
+    recommendations?: MentorRecommendationUpdateManyWithoutMenteeNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    interviewIqInterviews?: InterviewIQInterviewUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutInterviewIqPaymentsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clerkUserId?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    credits?: IntFieldUpdateOperationsInput | number
+    industry?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    bio?: NullableStringFieldUpdateOperationsInput | string | null
+    experience?: NullableIntFieldUpdateOperationsInput | number | null
+    skills?: UserUpdateskillsInput | string[]
+    mentorStatus?: EnumMentorStatusFieldUpdateOperationsInput | $Enums.MentorStatus
+    mentorStatusReason?: NullableStringFieldUpdateOperationsInput | string | null
+    mentorStatusUpdatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    assessments?: AssessmentUncheckedUpdateManyWithoutUserNestedInput
+    resume?: ResumeUncheckedUpdateOneWithoutUserNestedInput
+    coverLetter?: CoverLetterUncheckedUpdateManyWithoutUserNestedInput
+    mentorProfile?: MentorProfileUncheckedUpdateOneWithoutUserNestedInput
+    mentorSessions?: MentorSessionUncheckedUpdateManyWithoutMenteeNestedInput
+    conversations?: MentorConversationUncheckedUpdateManyWithoutMenteeNestedInput
+    messages?: MentorMessageUncheckedUpdateManyWithoutSenderNestedInput
+    recommendations?: MentorRecommendationUncheckedUpdateManyWithoutMenteeNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    interviewIqInterviews?: InterviewIQInterviewUncheckedUpdateManyWithoutUserNestedInput
+  }
+
   export type UserCreateWithoutAssessmentsInput = {
     id?: string
     clerkUserId: string
     email: string
     name?: string | null
     imageUrl?: string | null
+    credits?: number
     createdAt?: Date | string
     updatedAt?: Date | string
     bio?: string | null
@@ -23597,6 +27248,8 @@ export namespace Prisma {
     messages?: MentorMessageCreateNestedManyWithoutSenderInput
     recommendations?: MentorRecommendationCreateNestedManyWithoutMenteeInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
+    interviewIqInterviews?: InterviewIQInterviewCreateNestedManyWithoutUserInput
+    interviewIqPayments?: InterviewIQPaymentCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutAssessmentsInput = {
@@ -23605,6 +27258,7 @@ export namespace Prisma {
     email: string
     name?: string | null
     imageUrl?: string | null
+    credits?: number
     industry?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -23622,6 +27276,8 @@ export namespace Prisma {
     messages?: MentorMessageUncheckedCreateNestedManyWithoutSenderInput
     recommendations?: MentorRecommendationUncheckedCreateNestedManyWithoutMenteeInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    interviewIqInterviews?: InterviewIQInterviewUncheckedCreateNestedManyWithoutUserInput
+    interviewIqPayments?: InterviewIQPaymentUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutAssessmentsInput = {
@@ -23646,6 +27302,7 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     name?: NullableStringFieldUpdateOperationsInput | string | null
     imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    credits?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     bio?: NullableStringFieldUpdateOperationsInput | string | null
@@ -23663,6 +27320,8 @@ export namespace Prisma {
     messages?: MentorMessageUpdateManyWithoutSenderNestedInput
     recommendations?: MentorRecommendationUpdateManyWithoutMenteeNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
+    interviewIqInterviews?: InterviewIQInterviewUpdateManyWithoutUserNestedInput
+    interviewIqPayments?: InterviewIQPaymentUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAssessmentsInput = {
@@ -23671,6 +27330,7 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     name?: NullableStringFieldUpdateOperationsInput | string | null
     imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    credits?: IntFieldUpdateOperationsInput | number
     industry?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -23688,6 +27348,8 @@ export namespace Prisma {
     messages?: MentorMessageUncheckedUpdateManyWithoutSenderNestedInput
     recommendations?: MentorRecommendationUncheckedUpdateManyWithoutMenteeNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    interviewIqInterviews?: InterviewIQInterviewUncheckedUpdateManyWithoutUserNestedInput
+    interviewIqPayments?: InterviewIQPaymentUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutResumeInput = {
@@ -23696,6 +27358,7 @@ export namespace Prisma {
     email: string
     name?: string | null
     imageUrl?: string | null
+    credits?: number
     createdAt?: Date | string
     updatedAt?: Date | string
     bio?: string | null
@@ -23713,6 +27376,8 @@ export namespace Prisma {
     messages?: MentorMessageCreateNestedManyWithoutSenderInput
     recommendations?: MentorRecommendationCreateNestedManyWithoutMenteeInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
+    interviewIqInterviews?: InterviewIQInterviewCreateNestedManyWithoutUserInput
+    interviewIqPayments?: InterviewIQPaymentCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutResumeInput = {
@@ -23721,6 +27386,7 @@ export namespace Prisma {
     email: string
     name?: string | null
     imageUrl?: string | null
+    credits?: number
     industry?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -23738,6 +27404,8 @@ export namespace Prisma {
     messages?: MentorMessageUncheckedCreateNestedManyWithoutSenderInput
     recommendations?: MentorRecommendationUncheckedCreateNestedManyWithoutMenteeInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    interviewIqInterviews?: InterviewIQInterviewUncheckedCreateNestedManyWithoutUserInput
+    interviewIqPayments?: InterviewIQPaymentUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutResumeInput = {
@@ -23762,6 +27430,7 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     name?: NullableStringFieldUpdateOperationsInput | string | null
     imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    credits?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     bio?: NullableStringFieldUpdateOperationsInput | string | null
@@ -23779,6 +27448,8 @@ export namespace Prisma {
     messages?: MentorMessageUpdateManyWithoutSenderNestedInput
     recommendations?: MentorRecommendationUpdateManyWithoutMenteeNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
+    interviewIqInterviews?: InterviewIQInterviewUpdateManyWithoutUserNestedInput
+    interviewIqPayments?: InterviewIQPaymentUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutResumeInput = {
@@ -23787,6 +27458,7 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     name?: NullableStringFieldUpdateOperationsInput | string | null
     imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    credits?: IntFieldUpdateOperationsInput | number
     industry?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -23804,6 +27476,8 @@ export namespace Prisma {
     messages?: MentorMessageUncheckedUpdateManyWithoutSenderNestedInput
     recommendations?: MentorRecommendationUncheckedUpdateManyWithoutMenteeNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    interviewIqInterviews?: InterviewIQInterviewUncheckedUpdateManyWithoutUserNestedInput
+    interviewIqPayments?: InterviewIQPaymentUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutCoverLetterInput = {
@@ -23812,6 +27486,7 @@ export namespace Prisma {
     email: string
     name?: string | null
     imageUrl?: string | null
+    credits?: number
     createdAt?: Date | string
     updatedAt?: Date | string
     bio?: string | null
@@ -23829,6 +27504,8 @@ export namespace Prisma {
     messages?: MentorMessageCreateNestedManyWithoutSenderInput
     recommendations?: MentorRecommendationCreateNestedManyWithoutMenteeInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
+    interviewIqInterviews?: InterviewIQInterviewCreateNestedManyWithoutUserInput
+    interviewIqPayments?: InterviewIQPaymentCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutCoverLetterInput = {
@@ -23837,6 +27514,7 @@ export namespace Prisma {
     email: string
     name?: string | null
     imageUrl?: string | null
+    credits?: number
     industry?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -23854,6 +27532,8 @@ export namespace Prisma {
     messages?: MentorMessageUncheckedCreateNestedManyWithoutSenderInput
     recommendations?: MentorRecommendationUncheckedCreateNestedManyWithoutMenteeInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    interviewIqInterviews?: InterviewIQInterviewUncheckedCreateNestedManyWithoutUserInput
+    interviewIqPayments?: InterviewIQPaymentUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutCoverLetterInput = {
@@ -23878,6 +27558,7 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     name?: NullableStringFieldUpdateOperationsInput | string | null
     imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    credits?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     bio?: NullableStringFieldUpdateOperationsInput | string | null
@@ -23895,6 +27576,8 @@ export namespace Prisma {
     messages?: MentorMessageUpdateManyWithoutSenderNestedInput
     recommendations?: MentorRecommendationUpdateManyWithoutMenteeNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
+    interviewIqInterviews?: InterviewIQInterviewUpdateManyWithoutUserNestedInput
+    interviewIqPayments?: InterviewIQPaymentUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutCoverLetterInput = {
@@ -23903,6 +27586,7 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     name?: NullableStringFieldUpdateOperationsInput | string | null
     imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    credits?: IntFieldUpdateOperationsInput | number
     industry?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -23920,6 +27604,8 @@ export namespace Prisma {
     messages?: MentorMessageUncheckedUpdateManyWithoutSenderNestedInput
     recommendations?: MentorRecommendationUncheckedUpdateManyWithoutMenteeNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    interviewIqInterviews?: InterviewIQInterviewUncheckedUpdateManyWithoutUserNestedInput
+    interviewIqPayments?: InterviewIQPaymentUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutIndustryInsightInput = {
@@ -23928,6 +27614,7 @@ export namespace Prisma {
     email: string
     name?: string | null
     imageUrl?: string | null
+    credits?: number
     createdAt?: Date | string
     updatedAt?: Date | string
     bio?: string | null
@@ -23945,6 +27632,8 @@ export namespace Prisma {
     messages?: MentorMessageCreateNestedManyWithoutSenderInput
     recommendations?: MentorRecommendationCreateNestedManyWithoutMenteeInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
+    interviewIqInterviews?: InterviewIQInterviewCreateNestedManyWithoutUserInput
+    interviewIqPayments?: InterviewIQPaymentCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutIndustryInsightInput = {
@@ -23953,6 +27642,7 @@ export namespace Prisma {
     email: string
     name?: string | null
     imageUrl?: string | null
+    credits?: number
     createdAt?: Date | string
     updatedAt?: Date | string
     bio?: string | null
@@ -23970,6 +27660,8 @@ export namespace Prisma {
     messages?: MentorMessageUncheckedCreateNestedManyWithoutSenderInput
     recommendations?: MentorRecommendationUncheckedCreateNestedManyWithoutMenteeInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    interviewIqInterviews?: InterviewIQInterviewUncheckedCreateNestedManyWithoutUserInput
+    interviewIqPayments?: InterviewIQPaymentUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutIndustryInsightInput = {
@@ -24007,6 +27699,7 @@ export namespace Prisma {
     email?: StringFilter<"User"> | string
     name?: StringNullableFilter<"User"> | string | null
     imageUrl?: StringNullableFilter<"User"> | string | null
+    credits?: IntFilter<"User"> | number
     industry?: StringNullableFilter<"User"> | string | null
     createdAt?: DateTimeFilter<"User"> | Date | string
     updatedAt?: DateTimeFilter<"User"> | Date | string
@@ -24024,6 +27717,7 @@ export namespace Prisma {
     email: string
     name?: string | null
     imageUrl?: string | null
+    credits?: number
     createdAt?: Date | string
     updatedAt?: Date | string
     bio?: string | null
@@ -24041,6 +27735,8 @@ export namespace Prisma {
     messages?: MentorMessageCreateNestedManyWithoutSenderInput
     recommendations?: MentorRecommendationCreateNestedManyWithoutMenteeInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
+    interviewIqInterviews?: InterviewIQInterviewCreateNestedManyWithoutUserInput
+    interviewIqPayments?: InterviewIQPaymentCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutMentorProfileInput = {
@@ -24049,6 +27745,7 @@ export namespace Prisma {
     email: string
     name?: string | null
     imageUrl?: string | null
+    credits?: number
     industry?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -24066,6 +27763,8 @@ export namespace Prisma {
     messages?: MentorMessageUncheckedCreateNestedManyWithoutSenderInput
     recommendations?: MentorRecommendationUncheckedCreateNestedManyWithoutMenteeInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    interviewIqInterviews?: InterviewIQInterviewUncheckedCreateNestedManyWithoutUserInput
+    interviewIqPayments?: InterviewIQPaymentUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutMentorProfileInput = {
@@ -24254,6 +27953,7 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     name?: NullableStringFieldUpdateOperationsInput | string | null
     imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    credits?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     bio?: NullableStringFieldUpdateOperationsInput | string | null
@@ -24271,6 +27971,8 @@ export namespace Prisma {
     messages?: MentorMessageUpdateManyWithoutSenderNestedInput
     recommendations?: MentorRecommendationUpdateManyWithoutMenteeNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
+    interviewIqInterviews?: InterviewIQInterviewUpdateManyWithoutUserNestedInput
+    interviewIqPayments?: InterviewIQPaymentUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutMentorProfileInput = {
@@ -24279,6 +27981,7 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     name?: NullableStringFieldUpdateOperationsInput | string | null
     imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    credits?: IntFieldUpdateOperationsInput | number
     industry?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -24296,6 +27999,8 @@ export namespace Prisma {
     messages?: MentorMessageUncheckedUpdateManyWithoutSenderNestedInput
     recommendations?: MentorRecommendationUncheckedUpdateManyWithoutMenteeNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    interviewIqInterviews?: InterviewIQInterviewUncheckedUpdateManyWithoutUserNestedInput
+    interviewIqPayments?: InterviewIQPaymentUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type MentorDocumentUpsertWithWhereUniqueWithoutMentorInput = {
@@ -24588,6 +28293,7 @@ export namespace Prisma {
     email: string
     name?: string | null
     imageUrl?: string | null
+    credits?: number
     createdAt?: Date | string
     updatedAt?: Date | string
     bio?: string | null
@@ -24605,6 +28311,8 @@ export namespace Prisma {
     messages?: MentorMessageCreateNestedManyWithoutSenderInput
     recommendations?: MentorRecommendationCreateNestedManyWithoutMenteeInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
+    interviewIqInterviews?: InterviewIQInterviewCreateNestedManyWithoutUserInput
+    interviewIqPayments?: InterviewIQPaymentCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutMentorSessionsInput = {
@@ -24613,6 +28321,7 @@ export namespace Prisma {
     email: string
     name?: string | null
     imageUrl?: string | null
+    credits?: number
     industry?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -24630,6 +28339,8 @@ export namespace Prisma {
     messages?: MentorMessageUncheckedCreateNestedManyWithoutSenderInput
     recommendations?: MentorRecommendationUncheckedCreateNestedManyWithoutMenteeInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    interviewIqInterviews?: InterviewIQInterviewUncheckedCreateNestedManyWithoutUserInput
+    interviewIqPayments?: InterviewIQPaymentUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutMentorSessionsInput = {
@@ -24751,6 +28462,7 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     name?: NullableStringFieldUpdateOperationsInput | string | null
     imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    credits?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     bio?: NullableStringFieldUpdateOperationsInput | string | null
@@ -24768,6 +28480,8 @@ export namespace Prisma {
     messages?: MentorMessageUpdateManyWithoutSenderNestedInput
     recommendations?: MentorRecommendationUpdateManyWithoutMenteeNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
+    interviewIqInterviews?: InterviewIQInterviewUpdateManyWithoutUserNestedInput
+    interviewIqPayments?: InterviewIQPaymentUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutMentorSessionsInput = {
@@ -24776,6 +28490,7 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     name?: NullableStringFieldUpdateOperationsInput | string | null
     imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    credits?: IntFieldUpdateOperationsInput | number
     industry?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -24793,6 +28508,8 @@ export namespace Prisma {
     messages?: MentorMessageUncheckedUpdateManyWithoutSenderNestedInput
     recommendations?: MentorRecommendationUncheckedUpdateManyWithoutMenteeNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    interviewIqInterviews?: InterviewIQInterviewUncheckedUpdateManyWithoutUserNestedInput
+    interviewIqPayments?: InterviewIQPaymentUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type MentorRecommendationUpsertWithWhereUniqueWithoutSessionInput = {
@@ -24874,6 +28591,7 @@ export namespace Prisma {
     email: string
     name?: string | null
     imageUrl?: string | null
+    credits?: number
     createdAt?: Date | string
     updatedAt?: Date | string
     bio?: string | null
@@ -24891,6 +28609,8 @@ export namespace Prisma {
     messages?: MentorMessageCreateNestedManyWithoutSenderInput
     recommendations?: MentorRecommendationCreateNestedManyWithoutMenteeInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
+    interviewIqInterviews?: InterviewIQInterviewCreateNestedManyWithoutUserInput
+    interviewIqPayments?: InterviewIQPaymentCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutConversationsInput = {
@@ -24899,6 +28619,7 @@ export namespace Prisma {
     email: string
     name?: string | null
     imageUrl?: string | null
+    credits?: number
     industry?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -24916,6 +28637,8 @@ export namespace Prisma {
     messages?: MentorMessageUncheckedCreateNestedManyWithoutSenderInput
     recommendations?: MentorRecommendationUncheckedCreateNestedManyWithoutMenteeInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    interviewIqInterviews?: InterviewIQInterviewUncheckedCreateNestedManyWithoutUserInput
+    interviewIqPayments?: InterviewIQPaymentUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutConversationsInput = {
@@ -25031,6 +28754,7 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     name?: NullableStringFieldUpdateOperationsInput | string | null
     imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    credits?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     bio?: NullableStringFieldUpdateOperationsInput | string | null
@@ -25048,6 +28772,8 @@ export namespace Prisma {
     messages?: MentorMessageUpdateManyWithoutSenderNestedInput
     recommendations?: MentorRecommendationUpdateManyWithoutMenteeNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
+    interviewIqInterviews?: InterviewIQInterviewUpdateManyWithoutUserNestedInput
+    interviewIqPayments?: InterviewIQPaymentUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutConversationsInput = {
@@ -25056,6 +28782,7 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     name?: NullableStringFieldUpdateOperationsInput | string | null
     imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    credits?: IntFieldUpdateOperationsInput | number
     industry?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -25073,6 +28800,8 @@ export namespace Prisma {
     messages?: MentorMessageUncheckedUpdateManyWithoutSenderNestedInput
     recommendations?: MentorRecommendationUncheckedUpdateManyWithoutMenteeNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    interviewIqInterviews?: InterviewIQInterviewUncheckedUpdateManyWithoutUserNestedInput
+    interviewIqPayments?: InterviewIQPaymentUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type MentorMessageUpsertWithWhereUniqueWithoutConversationInput = {
@@ -25120,6 +28849,7 @@ export namespace Prisma {
     email: string
     name?: string | null
     imageUrl?: string | null
+    credits?: number
     createdAt?: Date | string
     updatedAt?: Date | string
     bio?: string | null
@@ -25137,6 +28867,8 @@ export namespace Prisma {
     conversations?: MentorConversationCreateNestedManyWithoutMenteeInput
     recommendations?: MentorRecommendationCreateNestedManyWithoutMenteeInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
+    interviewIqInterviews?: InterviewIQInterviewCreateNestedManyWithoutUserInput
+    interviewIqPayments?: InterviewIQPaymentCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutMessagesInput = {
@@ -25145,6 +28877,7 @@ export namespace Prisma {
     email: string
     name?: string | null
     imageUrl?: string | null
+    credits?: number
     industry?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -25162,6 +28895,8 @@ export namespace Prisma {
     conversations?: MentorConversationUncheckedCreateNestedManyWithoutMenteeInput
     recommendations?: MentorRecommendationUncheckedCreateNestedManyWithoutMenteeInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    interviewIqInterviews?: InterviewIQInterviewUncheckedCreateNestedManyWithoutUserInput
+    interviewIqPayments?: InterviewIQPaymentUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutMessagesInput = {
@@ -25215,6 +28950,7 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     name?: NullableStringFieldUpdateOperationsInput | string | null
     imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    credits?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     bio?: NullableStringFieldUpdateOperationsInput | string | null
@@ -25232,6 +28968,8 @@ export namespace Prisma {
     conversations?: MentorConversationUpdateManyWithoutMenteeNestedInput
     recommendations?: MentorRecommendationUpdateManyWithoutMenteeNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
+    interviewIqInterviews?: InterviewIQInterviewUpdateManyWithoutUserNestedInput
+    interviewIqPayments?: InterviewIQPaymentUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutMessagesInput = {
@@ -25240,6 +28978,7 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     name?: NullableStringFieldUpdateOperationsInput | string | null
     imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    credits?: IntFieldUpdateOperationsInput | number
     industry?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -25257,6 +28996,8 @@ export namespace Prisma {
     conversations?: MentorConversationUncheckedUpdateManyWithoutMenteeNestedInput
     recommendations?: MentorRecommendationUncheckedUpdateManyWithoutMenteeNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    interviewIqInterviews?: InterviewIQInterviewUncheckedUpdateManyWithoutUserNestedInput
+    interviewIqPayments?: InterviewIQPaymentUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type MentorProfileCreateWithoutRecommendationsInput = {
@@ -25322,6 +29063,7 @@ export namespace Prisma {
     email: string
     name?: string | null
     imageUrl?: string | null
+    credits?: number
     createdAt?: Date | string
     updatedAt?: Date | string
     bio?: string | null
@@ -25339,6 +29081,8 @@ export namespace Prisma {
     conversations?: MentorConversationCreateNestedManyWithoutMenteeInput
     messages?: MentorMessageCreateNestedManyWithoutSenderInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
+    interviewIqInterviews?: InterviewIQInterviewCreateNestedManyWithoutUserInput
+    interviewIqPayments?: InterviewIQPaymentCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutRecommendationsInput = {
@@ -25347,6 +29091,7 @@ export namespace Prisma {
     email: string
     name?: string | null
     imageUrl?: string | null
+    credits?: number
     industry?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -25364,6 +29109,8 @@ export namespace Prisma {
     conversations?: MentorConversationUncheckedCreateNestedManyWithoutMenteeInput
     messages?: MentorMessageUncheckedCreateNestedManyWithoutSenderInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    interviewIqInterviews?: InterviewIQInterviewUncheckedCreateNestedManyWithoutUserInput
+    interviewIqPayments?: InterviewIQPaymentUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutRecommendationsInput = {
@@ -25490,6 +29237,7 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     name?: NullableStringFieldUpdateOperationsInput | string | null
     imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    credits?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     bio?: NullableStringFieldUpdateOperationsInput | string | null
@@ -25507,6 +29255,8 @@ export namespace Prisma {
     conversations?: MentorConversationUpdateManyWithoutMenteeNestedInput
     messages?: MentorMessageUpdateManyWithoutSenderNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
+    interviewIqInterviews?: InterviewIQInterviewUpdateManyWithoutUserNestedInput
+    interviewIqPayments?: InterviewIQPaymentUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutRecommendationsInput = {
@@ -25515,6 +29265,7 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     name?: NullableStringFieldUpdateOperationsInput | string | null
     imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    credits?: IntFieldUpdateOperationsInput | number
     industry?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -25532,6 +29283,8 @@ export namespace Prisma {
     conversations?: MentorConversationUncheckedUpdateManyWithoutMenteeNestedInput
     messages?: MentorMessageUncheckedUpdateManyWithoutSenderNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    interviewIqInterviews?: InterviewIQInterviewUncheckedUpdateManyWithoutUserNestedInput
+    interviewIqPayments?: InterviewIQPaymentUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type MentorSessionUpsertWithoutRecommendationsInput = {
@@ -25585,6 +29338,7 @@ export namespace Prisma {
     email: string
     name?: string | null
     imageUrl?: string | null
+    credits?: number
     createdAt?: Date | string
     updatedAt?: Date | string
     bio?: string | null
@@ -25602,6 +29356,8 @@ export namespace Prisma {
     conversations?: MentorConversationCreateNestedManyWithoutMenteeInput
     messages?: MentorMessageCreateNestedManyWithoutSenderInput
     recommendations?: MentorRecommendationCreateNestedManyWithoutMenteeInput
+    interviewIqInterviews?: InterviewIQInterviewCreateNestedManyWithoutUserInput
+    interviewIqPayments?: InterviewIQPaymentCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutNotificationsInput = {
@@ -25610,6 +29366,7 @@ export namespace Prisma {
     email: string
     name?: string | null
     imageUrl?: string | null
+    credits?: number
     industry?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -25627,6 +29384,8 @@ export namespace Prisma {
     conversations?: MentorConversationUncheckedCreateNestedManyWithoutMenteeInput
     messages?: MentorMessageUncheckedCreateNestedManyWithoutSenderInput
     recommendations?: MentorRecommendationUncheckedCreateNestedManyWithoutMenteeInput
+    interviewIqInterviews?: InterviewIQInterviewUncheckedCreateNestedManyWithoutUserInput
+    interviewIqPayments?: InterviewIQPaymentUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutNotificationsInput = {
@@ -25651,6 +29410,7 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     name?: NullableStringFieldUpdateOperationsInput | string | null
     imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    credits?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     bio?: NullableStringFieldUpdateOperationsInput | string | null
@@ -25668,6 +29428,8 @@ export namespace Prisma {
     conversations?: MentorConversationUpdateManyWithoutMenteeNestedInput
     messages?: MentorMessageUpdateManyWithoutSenderNestedInput
     recommendations?: MentorRecommendationUpdateManyWithoutMenteeNestedInput
+    interviewIqInterviews?: InterviewIQInterviewUpdateManyWithoutUserNestedInput
+    interviewIqPayments?: InterviewIQPaymentUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutNotificationsInput = {
@@ -25676,6 +29438,7 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     name?: NullableStringFieldUpdateOperationsInput | string | null
     imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    credits?: IntFieldUpdateOperationsInput | number
     industry?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -25693,6 +29456,8 @@ export namespace Prisma {
     conversations?: MentorConversationUncheckedUpdateManyWithoutMenteeNestedInput
     messages?: MentorMessageUncheckedUpdateManyWithoutSenderNestedInput
     recommendations?: MentorRecommendationUncheckedUpdateManyWithoutMenteeNestedInput
+    interviewIqInterviews?: InterviewIQInterviewUncheckedUpdateManyWithoutUserNestedInput
+    interviewIqPayments?: InterviewIQPaymentUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type MentorProfileCreateWithoutRealtimeEventsInput = {
@@ -25888,6 +29653,31 @@ export namespace Prisma {
     body?: string | null
     metadata?: NullableJsonNullValueInput | InputJsonValue
     readAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type InterviewIQInterviewCreateManyUserInput = {
+    id?: string
+    role: string
+    experience: string
+    mode: string
+    resumeText?: string | null
+    questions?: NullableJsonNullValueInput | InputJsonValue
+    finalScore?: number
+    status?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type InterviewIQPaymentCreateManyUserInput = {
+    id?: string
+    planId?: string | null
+    amount?: number | null
+    credits?: number | null
+    razorpayOrderId?: string | null
+    razorpayPaymentId?: string | null
+    status?: string
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -26127,12 +29917,88 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type InterviewIQInterviewUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    experience?: StringFieldUpdateOperationsInput | string
+    mode?: StringFieldUpdateOperationsInput | string
+    resumeText?: NullableStringFieldUpdateOperationsInput | string | null
+    questions?: NullableJsonNullValueInput | InputJsonValue
+    finalScore?: FloatFieldUpdateOperationsInput | number
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type InterviewIQInterviewUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    experience?: StringFieldUpdateOperationsInput | string
+    mode?: StringFieldUpdateOperationsInput | string
+    resumeText?: NullableStringFieldUpdateOperationsInput | string | null
+    questions?: NullableJsonNullValueInput | InputJsonValue
+    finalScore?: FloatFieldUpdateOperationsInput | number
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type InterviewIQInterviewUncheckedUpdateManyWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    experience?: StringFieldUpdateOperationsInput | string
+    mode?: StringFieldUpdateOperationsInput | string
+    resumeText?: NullableStringFieldUpdateOperationsInput | string | null
+    questions?: NullableJsonNullValueInput | InputJsonValue
+    finalScore?: FloatFieldUpdateOperationsInput | number
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type InterviewIQPaymentUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    planId?: NullableStringFieldUpdateOperationsInput | string | null
+    amount?: NullableIntFieldUpdateOperationsInput | number | null
+    credits?: NullableIntFieldUpdateOperationsInput | number | null
+    razorpayOrderId?: NullableStringFieldUpdateOperationsInput | string | null
+    razorpayPaymentId?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type InterviewIQPaymentUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    planId?: NullableStringFieldUpdateOperationsInput | string | null
+    amount?: NullableIntFieldUpdateOperationsInput | number | null
+    credits?: NullableIntFieldUpdateOperationsInput | number | null
+    razorpayOrderId?: NullableStringFieldUpdateOperationsInput | string | null
+    razorpayPaymentId?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type InterviewIQPaymentUncheckedUpdateManyWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    planId?: NullableStringFieldUpdateOperationsInput | string | null
+    amount?: NullableIntFieldUpdateOperationsInput | number | null
+    credits?: NullableIntFieldUpdateOperationsInput | number | null
+    razorpayOrderId?: NullableStringFieldUpdateOperationsInput | string | null
+    razorpayPaymentId?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type UserCreateManyIndustryInsightInput = {
     id?: string
     clerkUserId: string
     email: string
     name?: string | null
     imageUrl?: string | null
+    credits?: number
     createdAt?: Date | string
     updatedAt?: Date | string
     bio?: string | null
@@ -26149,6 +30015,7 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     name?: NullableStringFieldUpdateOperationsInput | string | null
     imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    credits?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     bio?: NullableStringFieldUpdateOperationsInput | string | null
@@ -26166,6 +30033,8 @@ export namespace Prisma {
     messages?: MentorMessageUpdateManyWithoutSenderNestedInput
     recommendations?: MentorRecommendationUpdateManyWithoutMenteeNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
+    interviewIqInterviews?: InterviewIQInterviewUpdateManyWithoutUserNestedInput
+    interviewIqPayments?: InterviewIQPaymentUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutIndustryInsightInput = {
@@ -26174,6 +30043,7 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     name?: NullableStringFieldUpdateOperationsInput | string | null
     imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    credits?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     bio?: NullableStringFieldUpdateOperationsInput | string | null
@@ -26191,6 +30061,8 @@ export namespace Prisma {
     messages?: MentorMessageUncheckedUpdateManyWithoutSenderNestedInput
     recommendations?: MentorRecommendationUncheckedUpdateManyWithoutMenteeNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    interviewIqInterviews?: InterviewIQInterviewUncheckedUpdateManyWithoutUserNestedInput
+    interviewIqPayments?: InterviewIQPaymentUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateManyWithoutIndustryInsightInput = {
@@ -26199,6 +30071,7 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     name?: NullableStringFieldUpdateOperationsInput | string | null
     imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    credits?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     bio?: NullableStringFieldUpdateOperationsInput | string | null
