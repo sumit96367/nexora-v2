@@ -1,27 +1,25 @@
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import CoverLetterGenerator from "../_components/cover-letter-generator";
+import { SectionHeading } from "@/components/ui/section-heading";
+import { OutlineButton } from "@/components/ui/outline-button";
 
 export default function NewCoverLetterPage() {
   return (
-    <div className="container mx-auto py-6">
-      <div className="flex flex-col space-y-2">
-        <Link href="/ai-cover-letter">
-          <Button variant="link" className="gap-2 pl-0">
+    <div className="py-6">
+      <div className="flex flex-col space-y-8 mb-10">
+        <Link href="/ai-cover-letter" className="w-fit">
+          <button className="flex items-center gap-2 text-sm text-[#7A7A8C] hover:text-[#C9A84C] transition-colors">
             <ArrowLeft className="h-4 w-4" />
-            Back to Cover Letters
-          </Button>
+            Back to Vault
+          </button>
         </Link>
 
-        <div className="pb-6">
-          <h1 className="text-6xl font-bold gradient-title">
-            Create Cover Letter
-          </h1>
-          <p className="text-muted-foreground">
-            Generate a tailored cover letter for your job application
-          </p>
-        </div>
+        <SectionHeading 
+           title="Create Cover Letter" 
+           subtitle="Generate a tailored, high-impact cover letter using AI"
+           center={false}
+        />
       </div>
 
       <CoverLetterGenerator />

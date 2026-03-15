@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import { auth } from "@clerk/nextjs/server";
 import { db } from "@/lib/prisma";
 import MentorApplicationForm from "../_components/mentor-application-form";
+import { SectionHeading } from "@/components/ui/section-heading";
 
 export default async function MentorApplyPage() {
   const { userId } = await auth();
@@ -50,17 +51,22 @@ export default async function MentorApplyPage() {
     : null;
 
   return (
-    <section className="mx-auto max-w-3xl space-y-10">
-      <header className="space-y-4 text-center md:text-left">
-        <h1 className="text-4xl font-bold tracking-tight">Become a Mentor</h1>
-        <p className="text-muted-foreground">
-          Share your expertise with learners, host 1:1 sessions, and provide
-          tailored recommendations. Tell us about your experience so we can
-          review your application.
-        </p>
+    <section className="mx-auto max-w-4xl space-y-12 py-10 pb-24 min-h-screen">
+      <header className="space-y-6">
+         <SectionHeading 
+           badge="Mentor Registration"
+           title="Become a Mentor"
+           subtitle="Share your expertise with learners, host 1:1 sessions, and provide tailored recommendations. Tell us about your experience."
+           center={false}
+         />
       </header>
-      <MentorApplicationForm initialData={initialData} />
+      
+      <div className="bg-[#111119] border border-[rgba(255,255,255,0.06)] rounded-[2.5rem] p-8 md:p-12 shadow-2xl relative overflow-hidden">
+        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#C9A84C]/5 blur-[120px] rounded-full pointer-events-none -mr-40 -mt-40" />
+        <div className="relative z-10">
+           <MentorApplicationForm initialData={initialData} />
+        </div>
+      </div>
     </section>
   );
 }
-

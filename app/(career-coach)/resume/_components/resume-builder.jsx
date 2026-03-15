@@ -14,7 +14,6 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import MDEditor from "@uiw/react-md-editor";
-import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import { Input } from "@/components/ui/input";
@@ -26,6 +25,10 @@ import { entriesToMarkdown } from "@/app/lib/helper";
 import { resumeSchema } from "@/app/lib/schema";
 import html2pdf from "html2pdf.js/dist/html2pdf.min.js";
 import { motion } from "motion/react";
+import { GlassCard } from "@/components/ui/glass-card";
+import { GoldButton } from "@/components/ui/gold-button";
+import { OutlineButton } from "@/components/ui/outline-button";
+import { GoldBadge } from "@/components/ui/gold-badge";
 
 export default function ResumeBuilder({ initialContent }) {
   const [activeTab, setActiveTab] = useState("edit");
@@ -58,14 +61,12 @@ export default function ResumeBuilder({ initialContent }) {
     error: saveError,
   } = useFetch(saveResume);
 
-  // Watch form fields for preview updates
   const formValues = watch();
 
   useEffect(() => {
     if (initialContent) setActiveTab("preview");
   }, [initialContent]);
 
-  // Update preview content when form values change
   useEffect(() => {
     if (activeTab === "edit") {
       const newContent = getCombinedContent();
@@ -73,7 +74,6 @@ export default function ResumeBuilder({ initialContent }) {
     }
   }, [formValues, activeTab]);
 
-  // Handle save result
   useEffect(() => {
     if (saveResult && !isSaving) {
       toast.success("Resume saved successfully!");
@@ -93,8 +93,7 @@ export default function ResumeBuilder({ initialContent }) {
     if (contactInfo.github) parts.push(`[GitHub](${contactInfo.github})`);
 
     return parts.length > 0
-      ? `## <div align="center">${user.fullName}</div>
-        \n\n<div align="center">\n\n${parts.join(" | ")}\n\n</div>`
+      ? `## <div align="center">${user?.fullName || "Name"}</div>\n\n<div align="center">\n\n${parts.join(" | ")}\n\n</div>`
       : "";
   };
 
@@ -120,7 +119,7 @@ export default function ResumeBuilder({ initialContent }) {
       const element = document.getElementById("resume-pdf");
       const opt = {
         margin: [15, 15],
-        filename: `${user.fullName.replace(/\s+/g, '_')}_Resume.pdf`,
+        filename: `${user?.fullName?.replace(/\s+/g, '_') || "User"}_Resume.pdf`,
         image: { type: "jpeg", quality: 0.98 },
         html2canvas: { scale: 2 },
         jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
@@ -137,11 +136,9 @@ export default function ResumeBuilder({ initialContent }) {
   const onSubmit = async (data) => {
     try {
       const formattedContent = previewContent
-        .replace(/\n/g, "\n") // Normalize newlines
-        .replace(/\n\s*\n/g, "\n\n") // Normalize multiple newlines to double newlines
+        .replace(/\n/g, "\n")
+        .replace(/\n\s*\n/g, "\n\n")
         .trim();
-
-      console.log(previewContent, formattedContent);
       await saveResumeFn(previewContent);
     } catch (error) {
       console.error("Save error:", error);
@@ -149,293 +146,249 @@ export default function ResumeBuilder({ initialContent }) {
   };
 
   return (
-    <div data-color-mode="dark" className="space-y-10 pb-20">
-      <div className="flex flex-col xl:flex-row justify-between items-start xl:items-center gap-6">
-        <div>
-           <motion.div 
-             initial={{ opacity: 0, x: -20 }}
-             animate={{ opacity: 1, x: 0 }}
-             className="flex items-center gap-3 text-emerald-500 mb-2"
-           >
-              <Sparkles className="w-5 h-5 animate-pulse" />
-              <span className="text-xs font-black uppercase tracking-[4px]">Elite Resume Engine</span>
-           </motion.div>
-           <h1 className="text-5xl md:text-7xl font-black text-white tracking-tighter leading-none">
-             High-Impact <span className="text-emerald-500">Resume</span>
-           </h1>
-        </div>
-        
-        <div className="flex items-center gap-4">
-          <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-            <Button
-              variant="outline"
-              onClick={handleSubmit(onSubmit)}
-              disabled={isSaving}
-              className="bg-card/40 border-white/10 hover:bg-emerald-500 hover:text-white transition-all rounded-2xl h-14 px-8 font-black flex items-center gap-2"
-            >
-              {isSaving ? (
-                <>
-                  <Loader2 className="h-4 w-4 animate-spin" />
-                  Syncing...
-                </>
-              ) : (
-                <>
-                  <Save className="h-4 w-4" />
-                  Save Draft
-                </>
-              )}
-            </Button>
-          </motion.div>
+    <div data-color-mode="dark" className="h-[calc(100vh-140px)] flex flex-col xl:flex-row gap-8">
+      
+      {/* LEFT PANEL - EDITOR (60%) */}
+      <div className="w-full xl:w-[55%] flex flex-col h-full bg-[#111119] rounded-2xl border border-[rgba(255,255,255,0.07)] overflow-hidden">
+         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between p-6 border-b border-[rgba(255,255,255,0.07)] bg-[#1A1A26]/50">
+            <div>
+              <GoldBadge className="mb-3">Resume Builder</GoldBadge>
+              <h1 className="font-display text-2xl font-bold text-[#F0EFE9]">Smart Resume Creation</h1>
+            </div>
+            
+            <div className="flex items-center gap-3 mt-4 sm:mt-0">
+               <OutlineButton onClick={handleSubmit(onSubmit)} disabled={isSaving} className="h-10 px-5 text-sm">
+                  {isSaving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}
+                  <span>Save</span>
+               </OutlineButton>
+               <GoldButton onClick={generatePDF} disabled={isGenerating} className="h-10 px-5 text-sm py-0">
+                  {isGenerating ? <Loader2 className="h-4 w-4 animate-spin" /> : <Download className="h-4 w-4" />}
+                  <span>Export</span>
+               </GoldButton>
+            </div>
+         </div>
 
-          <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-            <Button 
-              onClick={generatePDF} 
-              disabled={isGenerating}
-              className="bg-emerald-600 hover:bg-emerald-500 text-white rounded-2xl h-14 px-8 font-black flex items-center gap-2 shadow-2xl shadow-emerald-900/20 transition-all border-none"
-            >
-              {isGenerating ? (
-                <>
-                  <Loader2 className="h-4 w-4 animate-spin" />
-                  Compiling...
-                </>
-              ) : (
-                <>
-                  <Download className="h-4 w-4" />
-                  Export PDF
-                </>
-              )}
-            </Button>
-          </motion.div>
-        </div>
+         <div className="flex-1 overflow-y-auto p-6 lg:p-8 styled-scroll">
+           <form onSubmit={handleSubmit(onSubmit)} className="space-y-12">
+              
+              {/* Contact Information */}
+              <GlassCard hover={false} className="p-8">
+                <h3 className="font-display text-xl font-bold text-[#F0EFE9] mb-6 flex items-center gap-3">
+                   <div className="w-1.5 h-6 bg-[#C9A84C] rounded-full" />
+                   Personal Information
+                </h3>
+                
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 relative z-10">
+                  <div className="space-y-2">
+                    <label className="text-label-caps text-[#7A7A8C]">Email Address</label>
+                    <Input
+                      {...register("contactInfo.email")}
+                      type="email"
+                      placeholder="name@domain.com"
+                      className="bg-[#1A1A26] border-[rgba(255,255,255,0.07)] rounded-xl h-12 focus:ring-[#C9A84C] focus:border-[#C9A84C] text-[#F0EFE9] transition-all"
+                    />
+                    {errors.contactInfo?.email && (
+                      <p className="text-xs text-[#F87171]">{errors.contactInfo.email.message}</p>
+                    )}
+                  </div>
+                  <div className="space-y-2">
+                    <label className="text-label-caps text-[#7A7A8C]">Phone Number</label>
+                    <Input
+                      {...register("contactInfo.mobile")}
+                      type="tel"
+                      placeholder="+1 (555) 000-0000"
+                      className="bg-[#1A1A26] border-[rgba(255,255,255,0.07)] rounded-xl h-12 focus:ring-[#C9A84C] focus:border-[#C9A84C] text-[#F0EFE9] transition-all"
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <label className="text-label-caps text-[#7A7A8C]">LinkedIn Profile</label>
+                    <Input
+                      {...register("contactInfo.linkedin")}
+                      type="url"
+                      placeholder="linkedin.com/in/your-profile"
+                      className="bg-[#1A1A26] border-[rgba(255,255,255,0.07)] rounded-xl h-12 focus:ring-[#C9A84C] focus:border-[#C9A84C] text-[#F0EFE9] transition-all"
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <label className="text-label-caps text-[#7A7A8C]">GitHub / Portfolio</label>
+                    <Input
+                      {...register("contactInfo.github")}
+                      type="url"
+                      placeholder="github.com/your-username"
+                      className="bg-[#1A1A26] border-[rgba(255,255,255,0.07)] rounded-xl h-12 focus:ring-[#C9A84C] focus:border-[#C9A84C] text-[#F0EFE9] transition-all"
+                    />
+                  </div>
+                </div>
+              </GlassCard>
+
+              {/* Summary */}
+              <GlassCard hover={false} className="p-8">
+                <h3 className="font-display text-xl font-bold text-[#F0EFE9] mb-6 flex items-center gap-3">
+                   <div className="w-1.5 h-6 bg-[#C9A84C] rounded-full" />
+                   Professional Summary
+                </h3>
+                <Controller
+                  name="summary"
+                  control={control}
+                  render={({ field }) => (
+                    <Textarea
+                      {...field}
+                      className="min-h-[160px] bg-[#1A1A26] border-[rgba(255,255,255,0.07)] rounded-xl p-4 focus:ring-[#C9A84C] focus:border-[#C9A84C] text-[#F0EFE9] resize-none transition-all"
+                      placeholder="Craft a high-level strategic overview of your career trajectory..."
+                    />
+                  )}
+                />
+                {errors.summary && (
+                  <p className="text-xs text-[#F87171] mt-2">{errors.summary.message}</p>
+                )}
+              </GlassCard>
+
+              {/* Skills */}
+              <GlassCard hover={false} className="p-8">
+                <h3 className="font-display text-xl font-bold text-[#F0EFE9] mb-6 flex items-center gap-3">
+                   <div className="w-1.5 h-6 bg-[#C9A84C] rounded-full" />
+                   Core Competencies
+                </h3>
+                <Controller
+                  name="skills"
+                  control={control}
+                  render={({ field }) => (
+                    <Textarea
+                      {...field}
+                      className="min-h-[120px] bg-[#1A1A26] border-[rgba(255,255,255,0.07)] rounded-xl p-4 focus:ring-[#C9A84C] focus:border-[#C9A84C] text-[#F0EFE9] resize-none transition-all"
+                      placeholder="React, TypeScript, UI/UX Design, Product Management..."
+                    />
+                  )}
+                />
+              </GlassCard>
+
+              {/* Experience */}
+              <GlassCard hover={false} className="p-8">
+                <h3 className="font-display text-xl font-bold text-[#F0EFE9] mb-6 flex items-center gap-3">
+                   <div className="w-1.5 h-6 bg-[#C9A84C] rounded-full" />
+                   Work Experience
+                </h3>
+                <Controller
+                  name="experience"
+                  control={control}
+                  render={({ field }) => (
+                    <EntryForm
+                      type="Experience"
+                      entries={field.value}
+                      onChange={field.onChange}
+                    />
+                  )}
+                />
+              </GlassCard>
+
+              {/* Education */}
+              <GlassCard hover={false} className="p-8">
+                <h3 className="font-display text-xl font-bold text-[#F0EFE9] mb-6 flex items-center gap-3">
+                   <div className="w-1.5 h-6 bg-[#C9A84C] rounded-full" />
+                   Education
+                </h3>
+                <Controller
+                  name="education"
+                  control={control}
+                  render={({ field }) => (
+                    <EntryForm
+                      type="Education"
+                      entries={field.value}
+                      onChange={field.onChange}
+                    />
+                  )}
+                />
+              </GlassCard>
+
+              {/* Projects */}
+              <GlassCard hover={false} className="p-8">
+                <h3 className="font-display text-xl font-bold text-[#F0EFE9] mb-6 flex items-center gap-3">
+                   <div className="w-1.5 h-6 bg-[#C9A84C] rounded-full" />
+                   Projects
+                </h3>
+                <Controller
+                  name="projects"
+                  control={control}
+                  render={({ field }) => (
+                    <EntryForm
+                      type="Project"
+                      entries={field.value}
+                      onChange={field.onChange}
+                    />
+                  )}
+                />
+              </GlassCard>
+           </form>
+         </div>
       </div>
 
-      <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-8">
-        <TabsList className="bg-slate-900/50 p-1.5 rounded-2xl border border-white/5 h-16 w-fit backdrop-blur-xl">
-          <TabsTrigger value="edit" className="rounded-xl px-10 font-bold data-[state=active]:bg-emerald-500 data-[state=active]:text-white h-full transition-all tracking-tight">
-            Strategic Input
-          </TabsTrigger>
-          <TabsTrigger value="preview" className="rounded-xl px-10 font-bold data-[state=active]:bg-emerald-500 data-[state=active]:text-white h-full transition-all tracking-tight">
-            Design Preview
-          </TabsTrigger>
-        </TabsList>
-
-        <TabsContent value="edit" className="space-y-10">
-          <form onSubmit={handleSubmit(onSubmit)} className="space-y-12 animate-in fade-in slide-in-from-bottom-4 duration-700">
-            {/* Contact Information */}
-            <div className="bg-card/40 backdrop-blur-3xl p-10 rounded-[40px] border border-white/5 shadow-2xl relative overflow-hidden group">
-              <div className="absolute top-0 right-0 w-64 h-64 bg-emerald-500/5 rounded-full blur-[100px] -mr-32 -mt-32" />
-              <h3 className="text-sm font-black text-emerald-500 uppercase tracking-[3px] mb-8 flex items-center gap-3">
-                 <div className="w-8 h-px bg-emerald-500/30" /> Contact Foundation
-              </h3>
-              
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8 relative z-10">
-                <div className="space-y-3">
-                  <label className="text-xs font-black text-slate-500 uppercase tracking-widest ml-1">Professional Email</label>
-                  <Input
-                    {...register("contactInfo.email")}
-                    type="email"
-                    placeholder="name@domain.com"
-                    className="bg-slate-900/80 border-white/5 rounded-2xl h-14 focus:ring-emerald-500/20 focus:border-emerald-500/50 transition-all font-medium text-white"
-                  />
-                  {errors.contactInfo?.email && (
-                    <p className="text-xs text-red-500 font-bold ml-1 uppercase tracking-tighter">
-                      {errors.contactInfo.email.message}
-                    </p>
-                  )}
-                </div>
-                <div className="space-y-3">
-                  <label className="text-xs font-black text-slate-500 uppercase tracking-widest ml-1">Mobile Interface</label>
-                  <Input
-                    {...register("contactInfo.mobile")}
-                    type="tel"
-                    placeholder="+x xxx xxx xxxx"
-                    className="bg-slate-900/80 border-white/5 rounded-2xl h-14 focus:ring-emerald-500/20 focus:border-emerald-500/50 transition-all font-medium text-white"
-                  />
-                </div>
-                <div className="space-y-3">
-                  <label className="text-xs font-black text-slate-500 uppercase tracking-widest ml-1">LinkedIn Profile</label>
-                  <Input
-                    {...register("contactInfo.linkedin")}
-                    type="url"
-                    placeholder="linkedin.com/in/your-profile"
-                    className="bg-slate-900/80 border-white/5 rounded-2xl h-14 focus:ring-emerald-500/20 focus:border-emerald-500/50 transition-all font-medium text-white"
-                  />
-                </div>
-                <div className="space-y-3">
-                  <label className="text-xs font-black text-slate-500 uppercase tracking-widest ml-1">Network Repository (GitHub)</label>
-                  <Input
-                    {...register("contactInfo.github")}
-                    type="url"
-                    className="bg-slate-900/80 border-white/5 rounded-2xl h-14 focus:ring-emerald-500/20 focus:border-emerald-500/50 transition-all font-medium text-white"
-                  />
-                </div>
-              </div>
-            </div>
-
-            {/* Summary */}
-            <div className="bg-card/40 backdrop-blur-3xl p-10 rounded-[40px] border border-white/5 shadow-2xl relative overflow-hidden group">
-               <h3 className="text-sm font-black text-emerald-500 uppercase tracking-[3px] mb-8 flex items-center gap-3">
-                 <div className="w-8 h-px bg-emerald-500/30" /> Executive Narrative
-              </h3>
-              <Controller
-                name="summary"
-                control={control}
-                render={({ field }) => (
-                  <Textarea
-                    {...field}
-                    className="min-h-[160px] bg-slate-900/80 border-white/5 rounded-3xl p-6 focus:ring-emerald-500/20 focus:border-emerald-500/50 transition-all text-lg font-medium tracking-tight text-white leading-relaxed resize-none"
-                    placeholder="Craft a high-level strategic overview of your career trajectory..."
-                  />
-                )}
-              />
-              {errors.summary && (
-                <p className="text-xs text-red-500 font-bold mt-3 uppercase tracking-tighter">{errors.summary.message}</p>
+      {/* RIGHT PANEL - LIVE PREVIEW (45%) */}
+      <div className="w-full xl:w-[45%] flex flex-col h-full bg-[#111119] rounded-2xl border border-[rgba(255,255,255,0.07)] overflow-hidden">
+        
+        <div className="flex items-center justify-between p-6 border-b border-[rgba(255,255,255,0.07)] bg-[#1A1A26]/50 shrink-0">
+           <div className="flex items-center gap-2 text-[#7A7A8C]">
+              <Monitor className="w-4 h-4 text-[#C9A84C]" />
+              <span className="text-sm font-semibold text-[#F0EFE9]">Live Preview</span>
+           </div>
+           
+           <button
+              type="button"
+              className="text-[#7A7A8C] hover:text-[#C9A84C] transition-colors text-sm flex items-center gap-2"
+              onClick={() => setResumeMode(resumeMode === "preview" ? "edit" : "preview")}
+            >
+              {resumeMode === "preview" ? (
+                <><Edit className="h-4 w-4" /> Markdown Mode</>
+              ) : (
+                <><Monitor className="h-4 w-4" /> Visual Preview</>
               )}
-            </div>
+            </button>
+        </div>
 
-            {/* Skills */}
-            <div className="bg-card/40 backdrop-blur-3xl p-10 rounded-[40px] border border-white/5 shadow-2xl">
-               <h3 className="text-sm font-black text-emerald-500 uppercase tracking-[3px] mb-8 flex items-center gap-3">
-                 <div className="w-8 h-px bg-emerald-500/30" /> Core Competencies
-              </h3>
-              <Controller
-                name="skills"
-                control={control}
-                render={({ field }) => (
-                  <Textarea
-                    {...field}
-                    className="min-h-[120px] bg-slate-900/80 border-white/5 rounded-3xl p-6 focus:ring-emerald-500/20 focus:border-emerald-500/50 transition-all text-lg font-medium text-white leading-relaxed"
-                    placeholder="System Architect, Python, AWS, Neural Networks..."
-                  />
-                )}
-              />
-            </div>
-
-            {/* Experience */}
-            <div className="bg-card/40 backdrop-blur-3xl p-10 rounded-[40px] border border-white/5 shadow-2xl">
-               <h3 className="text-sm font-black text-emerald-500 uppercase tracking-[3px] mb-8 flex items-center gap-3">
-                 <div className="w-8 h-px bg-emerald-500/30" /> Professional Trajectory
-              </h3>
-              <Controller
-                name="experience"
-                control={control}
-                render={({ field }) => (
-                  <EntryForm
-                    type="Experience"
-                    entries={field.value}
-                    onChange={field.onChange}
-                  />
-                )}
-              />
-            </div>
-
-            {/* Education */}
-            <div className="bg-card/40 backdrop-blur-3xl p-10 rounded-[40px] border border-white/5 shadow-2xl">
-               <h3 className="text-sm font-black text-emerald-500 uppercase tracking-[3px] mb-8 flex items-center gap-3">
-                 <div className="w-8 h-px bg-emerald-500/30" /> Academic Foundation
-              </h3>
-              <Controller
-                name="education"
-                control={control}
-                render={({ field }) => (
-                  <EntryForm
-                    type="Education"
-                    entries={field.value}
-                    onChange={field.onChange}
-                  />
-                )}
-              />
-            </div>
-
-            {/* Projects */}
-            <div className="bg-card/40 backdrop-blur-3xl p-10 rounded-[40px] border border-white/5 shadow-2xl">
-               <h3 className="text-sm font-black text-emerald-500 uppercase tracking-[3px] mb-8 flex items-center gap-3">
-                 <div className="w-8 h-px bg-emerald-500/30" /> Strategic Initiatives
-              </h3>
-              <Controller
-                name="projects"
-                control={control}
-                render={({ field }) => (
-                  <EntryForm
-                    type="Project"
-                    entries={field.value}
-                    onChange={field.onChange}
-                  />
-                )}
-              />
-            </div>
-          </form>
-        </TabsContent>
-
-        <TabsContent value="preview" className="space-y-6 animate-in fade-in zoom-in-95 duration-700">
-          <div className="flex items-center justify-between px-4">
-             <div className="flex items-center gap-2 text-slate-500">
-                <Monitor className="w-4 h-4" />
-                <span className="text-xs font-black uppercase tracking-widest">Real-time Visualization</span>
-             </div>
-             
-             <Button
-                variant="link"
-                type="button"
-                className="text-emerald-500 font-black hover:text-emerald-400 p-0 h-auto"
-                onClick={() =>
-                  setResumeMode(resumeMode === "preview" ? "edit" : "preview")
-                }
-              >
-                {resumeMode === "preview" ? (
-                  <span className="flex items-center gap-2">
-                    <Edit className="h-4 w-4" /> Switch to Source Markdown
-                  </span>
-                ) : (
-                  <span className="flex items-center gap-2">
-                    <Monitor className="h-4 w-4" /> Switch to Interactive Preview
-                  </span>
-                )}
-              </Button>
-          </div>
-
+        <div className="flex-1 overflow-y-auto p-4 sm:p-8 bg-[#09090E] styled-scroll">
           {resumeMode !== "preview" && (
             <motion.div 
                initial={{ opacity: 0, y: -10 }}
                animate={{ opacity: 1, y: 0 }}
-               className="flex p-5 gap-3 items-center bg-amber-500/10 border border-amber-500/20 text-amber-500 rounded-2xl mx-4 mb-4"
+               className="flex p-4 gap-3 items-center bg-[rgba(251,191,36,0.1)] border border-[rgba(251,191,36,0.2)] text-[#FBBF24] rounded-xl mb-6"
             >
               <AlertTriangle className="h-5 w-5 shrink-0" />
-              <span className="text-xs font-bold font-black uppercase tracking-tighter">
-                Manual overrides in Markdown mode will bypass the Strategic Input form. Use with precision.
+              <span className="text-xs font-semibold uppercase tracking-wider">
+                Manual overrides in Markdown mode bypass the builder form inputs.
               </span>
             </motion.div>
           )}
 
-          <div className="bg-card/40 backdrop-blur-3xl rounded-[48px] border border-white/5 overflow-hidden shadow-[0_50px_100px_-20px_rgba(0,0,0,0.5)]">
+          <div className="bg-white rounded-xl overflow-hidden shadow-2xl min-h-[800px]">
             <MDEditor
               value={previewContent}
               onChange={setPreviewContent}
               height={800}
               preview={resumeMode}
-              className="bg-transparent"
+              className="!bg-white text-black resume-md-editor"
               style={{
-                backgroundColor: 'transparent',
-                border: 'none'
+                backgroundColor: 'white',
+                border: 'none',
+                color: 'black'
               }}
             />
           </div>
 
           <div className="hidden">
-            <div id="resume-pdf" className="p-10">
+            <div id="resume-pdf" className="p-10 bg-white">
               <MDEditor.Markdown
                 source={previewContent}
                 style={{
                   background: "white",
                   color: "black",
                   padding: "10mm",
-                  fontFamily: "Arial, sans-serif"
+                  fontFamily: "var(--font-body), sans-serif",
+                  lineHeight: "1.6"
                 }}
               />
             </div>
           </div>
-        </TabsContent>
-      </Tabs>
+        </div>
+      </div>
     </div>
   );
 }

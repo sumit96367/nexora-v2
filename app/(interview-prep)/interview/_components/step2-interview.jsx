@@ -6,6 +6,9 @@ import { FaMicrophone, FaMicrophoneSlash } from "react-icons/fa";
 import { BsArrowRight, BsBroadcast, BsCpu } from "react-icons/bs";
 import axios from "axios";
 import Timer from "./timer";
+import { GlassCard } from "@/components/ui/glass-card";
+import { GoldButton } from "@/components/ui/gold-button";
+import { GoldBadge } from "@/components/ui/gold-badge";
 
 const maleVideo = "/male-ai.mp4";
 const femaleVideo = "/female-ai.mp4";
@@ -268,80 +271,76 @@ function Step2Interview({ interviewData, onFinish }) {
   }, []);
 
   return (
-    <div className="flex items-center justify-center bg-transparent py-4 relative z-10 w-full px-4">
-      <div className="w-full max-w-7xl min-h-[85vh] bg-card/40 backdrop-blur-3xl rounded-[48px] border border-white/5 shadow-[0_50px_100px_-20px_rgba(0,0,0,0.5)] flex flex-col lg:flex-row overflow-hidden">
+    <div className="flex items-center justify-center min-h-[85vh] p-4 w-full">
+      <GlassCard hover={false} className="w-full max-w-7xl h-auto overflow-hidden flex flex-col lg:flex-row p-0">
         
         {/* Left Sidebar: AI Visualization */}
-        <div className="w-full lg:w-[40%] bg-slate-900/50 backdrop-blur-md flex flex-col items-center p-8 space-y-8 border-r border-white/5">
+        <div className="w-full lg:w-5/12 bg-[#1A1A26]/50 flex flex-col items-center p-8 space-y-6 border-b lg:border-b-0 lg:border-r border-[rgba(255,255,255,0.06)]">
           <div className="w-full relative group">
-            <div className="absolute inset-0 bg-emerald-500/20 blur-[60px] opacity-0 group-hover:opacity-100 transition-opacity" />
-            <div className="relative rounded-[32px] overflow-hidden border-2 border-white/10 shadow-2xl bg-black">
+            <div className="relative rounded-[2rem] overflow-hidden border border-[rgba(201,168,76,0.2)] shadow-2xl bg-black/50 aspect-square md:aspect-auto md:h-[350px]">
+              <div className="absolute inset-0 bg-transparent mix-blend-color-burn pointer-events-none" style={{ backgroundImage: 'var(--grain-pattern)', opacity: 0.2 }} />
               <video
                 src={videoSource}
                 ref={videoRef}
                 muted
                 playsInline
                 preload="auto"
-                className="w-full h-auto object-cover opacity-90"
+                className="w-full h-full object-cover opacity-90 sepia-[20%] hue-rotate-[-10deg]"
               />
-              <div className="absolute top-6 left-6 flex items-center gap-2 bg-black/40 backdrop-blur-xl px-4 py-2 rounded-full border border-white/10">
-                 <div className="w-2 h-2 bg-red-500 rounded-full animate-pulse" />
-                 <span className="text-[10px] font-black uppercase tracking-widest text-white/80">AI Interaction Active</span>
+              <div className="absolute top-5 left-5 flex items-center gap-2 bg-[#09090E]/60 backdrop-blur-md px-3 py-1.5 rounded-full border border-[rgba(255,255,255,0.1)]">
+                 <div className="w-1.5 h-1.5 bg-[#4ADE80] rounded-full animate-pulse" />
+                 <span className="text-[10px] font-bold uppercase tracking-wider text-[#F0EFE9]">AI Active</span>
               </div>
             </div>
           </div>
 
           {subtitle && (
-            <motion.div 
-               initial={{ opacity: 0, y: 10 }}
-               animate={{ opacity: 1, y: 0 }}
-               className="w-full bg-emerald-500/5 border border-emerald-500/10 rounded-3xl p-6 shadow-inner"
-            >
-              <p className="text-emerald-400 text-sm md:text-md italic font-bold text-center leading-relaxed">
-                &quot;{subtitle}&quot;
+            <div className="w-full bg-[rgba(255,255,255,0.02)] border border-[rgba(255,255,255,0.05)] rounded-2xl p-5 fade-in">
+              <p className="text-[#F0EFE9] text-sm md:text-base italic font-serif leading-relaxed text-center opacity-90">
+                &ldquo;{subtitle}&rdquo;
               </p>
-            </motion.div>
+            </div>
           )}
 
-          <div className="w-full bg-slate-900/80 border border-white/5 rounded-[32px] shadow-2xl p-8 space-y-6">
+          <div className="w-full bg-[#111119] border border-[rgba(255,255,255,0.06)] rounded-[2rem] p-6 space-y-6 flex-1 flex flex-col justify-between">
             <div className="flex justify-between items-center">
-              <span className="text-xs font-black uppercase tracking-widest text-slate-500">System Priority</span>
+              <span className="text-label-caps text-[#7A7A8C]">System Status</span>
               {isAIPlaying ? (
-                <div className="flex items-center gap-2 text-emerald-400">
-                    <BsCpu className="animate-spin-slow" />
-                    <span className="text-xs font-black uppercase">Thinking...</span>
+                <div className="flex items-center gap-2 text-[#C9A84C]">
+                    <BsCpu className="animate-spin-slow w-4 h-4" />
+                    <span className="text-xs font-bold uppercase tracking-wider">Processing...</span>
                 </div>
               ) : (
-                <div className="flex items-center gap-2 text-sky-400">
-                    <BsBroadcast className="animate-pulse" />
-                    <span className="text-xs font-black uppercase">Listening...</span>
+                <div className="flex items-center gap-2 text-[#4ADE80]">
+                    <BsBroadcast className="animate-pulse w-4 h-4" />
+                    <span className="text-xs font-bold uppercase tracking-wider">Listening...</span>
                 </div>
               )}
             </div>
 
-            <div className="h-px bg-white/5" />
+            <div className="h-px bg-[rgba(255,255,255,0.06)]" />
 
             <div className="flex justify-center py-2">
               <Timer timeLeft={timeLeft} totalTime={currentQuestion?.timeLimit} />
             </div>
 
-            <div className="h-px bg-white/5" />
+            <div className="h-px bg-[rgba(255,255,255,0.06)]" />
 
             <div className="grid grid-cols-2 gap-4">
-              <div className="bg-slate-800/50 p-4 rounded-2xl border border-white/5 text-center">
-                <span className="text-3xl font-black text-emerald-500 block">
+              <div className="bg-[#1A1A26] p-4 rounded-xl border border-[rgba(255,255,255,0.05)] text-center flex items-center justify-center flex-col shrink-0">
+                <span className="font-display text-3xl font-bold text-[#C9A84C] block leading-none">
                   {currentIndex + 1}
                 </span>
-                <span className="text-[10px] text-slate-500 font-black uppercase tracking-widest">
+                <span className="text-label-caps text-[#7A7A8C] mt-2 block">
                   Current
                 </span>
               </div>
 
-              <div className="bg-slate-800/50 p-4 rounded-2xl border border-white/5 text-center">
-                <span className="text-3xl font-black text-white/50 block">
+              <div className="bg-[#1A1A26] p-4 rounded-xl border border-[rgba(255,255,255,0.05)] text-center flex items-center justify-center flex-col shrink-0">
+                <span className="font-display text-3xl font-bold text-[#7A7A8C] block leading-none">
                   {questions.length}
                 </span>
-                <span className="text-[10px] text-slate-500 font-black uppercase tracking-widest">
+                <span className="text-label-caps text-[#7A7A8C] mt-2 block">
                   Total
                 </span>
               </div>
@@ -350,98 +349,83 @@ function Step2Interview({ interviewData, onFinish }) {
         </div>
 
         {/* Right Content: Answer Terminal */}
-        <div className="flex-1 flex flex-col p-8 md:p-12 relative bg-transparent">
-          <div className="flex items-center justify-between mb-10">
-            <h2 className="text-2xl font-black text-white tracking-tight flex items-center gap-3">
-              Technical Challenge <span className="text-emerald-500">Scoring</span>
+        <div className="flex-1 flex flex-col p-8 md:p-12 relative bg-[#111119]">
+          <div className="flex items-center justify-between mb-8 md:mb-12">
+            <h2 className="font-display text-2xl font-bold text-[#F0EFE9] tracking-tight">
+              Technical Challenge
             </h2>
-            <div className="bg-emerald-500/10 text-emerald-500 px-4 py-1.5 rounded-full text-xs font-black uppercase tracking-wider border border-emerald-500/20">
-              Live Mock session
-            </div>
+            <GoldBadge>Live Mock Session</GoldBadge>
           </div>
 
           {!isIntroPhase && (
-            <motion.div 
-               initial={{ opacity: 0, x: 20 }}
-               animate={{ opacity: 1, x: 0 }}
-               className="relative mb-10 bg-slate-900/50 p-8 rounded-[32px] border border-white/5 shadow-inner group"
-            >
-              <div className="absolute -top-3 left-8 bg-emerald-600 px-4 py-1 rounded-full text-[10px] font-black uppercase tracking-tighter text-white shadow-xl">
-                 Active Query
+            <div className="relative mb-8 bg-[#1A1A26] p-8 rounded-3xl border border-[rgba(255,255,255,0.06)] shadow-inner">
+              <div className="absolute -top-3 left-6">
+                <GoldBadge className="bg-[#C9A84C] text-[#09090E] border-[#C9A84C]">Active Query</GoldBadge>
               </div>
-              <p className="text-xs font-black text-emerald-500 mb-2 uppercase tracking-[2px]">
+              <p className="text-label-caps text-[#C9A84C] mb-3 mt-1">
                 Targeting Role Fit
               </p>
-              <div className="text-xl md:text-2xl font-black text-white leading-relaxed tracking-tight group-hover:text-emerald-400 transition-colors duration-500">
+              <div className="font-display text-xl md:text-2xl font-bold text-[#F0EFE9] leading-snug tracking-tight">
                 {currentQuestion?.question}
               </div>
-            </motion.div>
+            </div>
           )}
 
-          <div className="flex-1 flex flex-col relative">
+          <div className="flex-1 flex flex-col relative min-h-[200px]">
             <textarea
               placeholder="Start speaking or type your detailed response here..."
               onChange={(e) => setAnswer(e.target.value)}
               value={answer}
-              className="flex-1 bg-slate-900/80 p-8 rounded-[40px] resize-none outline-none border border-white/5 focus:border-emerald-500/50 focus:ring-4 focus:ring-emerald-600/10 transition-all text-white font-medium text-lg leading-relaxed placeholder:text-slate-600 shadow-inner"
+              className="flex-1 w-full bg-[#1A1A26]/50 p-6 rounded-3xl resize-none outline-none border border-[rgba(255,255,255,0.06)] focus:border-[#C9A84C] focus:ring-1 focus:ring-[#C9A84C] transition-all text-[#F0EFE9] font-medium text-lg leading-relaxed placeholder:text-[#52525B] styled-scroll"
             />
             {isMicOn && (
-               <div className="absolute bottom-6 right-8 flex items-center gap-3 bg-emerald-600/10 border border-emerald-500/30 px-5 py-2 rounded-full animate-bounce">
-                  <div className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse" />
-                  <span className="text-[10px] font-black text-emerald-500 uppercase tracking-tighter">Microphone Live</span>
+               <div className="absolute bottom-6 right-6 flex items-center gap-2 bg-[rgba(201,168,76,0.1)] border border-[rgba(201,168,76,0.2)] px-4 py-1.5 rounded-full z-10">
+                  <div className="w-1.5 h-1.5 bg-[#C9A84C] rounded-full animate-pulse" />
+                  <span className="text-[10px] font-bold text-[#C9A84C] uppercase tracking-wider">Mic Live</span>
                </div>
             )}
           </div>
 
           {!feedback ? (
-            <div className="flex items-center gap-6 mt-10">
-              <motion.button
+            <div className="flex items-center gap-4 mt-8">
+              <button
                 onClick={toggleMic}
-                whileHover={{ scale: 1.1 }}
-                whileTap={{ scale: 0.9 }}
-                className={`w-16 h-16 flex items-center justify-center rounded-2xl transition-all shadow-2xl ${isMicOn ? 'bg-emerald-600 text-white shadow-emerald-600/20' : 'bg-slate-800 text-slate-400'}`}
+                className={`w-14 h-14 flex items-center justify-center rounded-[1rem] transition-all shrink-0 ${isMicOn ? 'bg-[rgba(201,168,76,0.1)] text-[#C9A84C] border border-[#C9A84C]' : 'bg-[#1A1A26] border border-[rgba(255,255,255,0.05)] text-[#7A7A8C]'}`}
               >
                 {isMicOn ? (
-                  <FaMicrophone size={24} />
+                  <FaMicrophone size={20} />
                 ) : (
-                  <FaMicrophoneSlash size={24} />
+                  <FaMicrophoneSlash size={20} />
                 )}
-              </motion.button>
+              </button>
 
-              <motion.button
+              <GoldButton
                 onClick={() => void submitAnswer()}
                 disabled={isSubmitting || !answer.trim()}
-                whileHover={{ scale: 1.02, boxShadow: "0 20px 40px -10px rgba(16,185,129,0.3)" }}
-                whileTap={{ scale: 0.98 }}
-                className="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white h-16 rounded-[24px] shadow-xl transition-all font-black text-xl disabled:bg-slate-800 disabled:text-slate-600 disabled:shadow-none"
+                className="flex-1 h-14 text-base tracking-wide font-bold"
               >
                 {isSubmitting ? "Processing AI Feedback..." : "Submit Answer"}
-              </motion.button>
+              </GoldButton>
             </div>
           ) : (
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="mt-10 bg-emerald-500/5 border border-emerald-500/20 p-8 rounded-[40px] shadow-2xl backdrop-blur-sm"
-            >
+            <div className="mt-8 bg-[rgba(201,168,76,0.05)] border border-[rgba(201,168,76,0.2)] p-6 md:p-8 rounded-3xl fade-in">
               <div className="flex items-center gap-2 mb-4">
-                 <div className="bg-emerald-500 w-2 h-6 rounded-full" />
-                 <h4 className="font-black text-emerald-500 uppercase tracking-widest text-xs">AI Insight</h4>
+                 <div className="bg-[#C9A84C] w-1.5 h-6 rounded-full" />
+                 <h4 className="font-bold text-[#C9A84C] uppercase tracking-widest text-xs">AI Evaluation Insight</h4>
               </div>
-              <p className="text-slate-200 font-bold text-lg mb-8 leading-relaxed italic">&quot;{feedback}&quot;</p>
-              <button
+              <p className="text-[#C8C7C0] font-serif italic text-lg mb-8 leading-relaxed">&ldquo;{feedback}&rdquo;</p>
+              <GoldButton
                 onClick={() => void handleNext()}
-                className="w-full bg-emerald-600 hover:bg-emerald-500 text-white h-16 rounded-[24px] shadow-xl transition-all flex items-center justify-center gap-3 font-black text-xl active:scale-95"
+                className="w-full h-14 tracking-wide text-base flex justify-center items-center gap-2"
               >
-                Next Challenge <BsArrowRight size={24} />
-              </button>
-            </motion.div>
+                Next Challenge <BsArrowRight size={20} />
+              </GoldButton>
+            </div>
           )}
         </div>
-      </div>
+      </GlassCard>
     </div>
   );
 }
 
 export default Step2Interview;
-

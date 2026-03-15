@@ -5,6 +5,10 @@ import axios from "axios";
 import { useRouter } from "next/navigation";
 import { FaArrowLeft } from "react-icons/fa";
 import { motion } from "motion/react";
+import { GlassCard } from "@/components/ui/glass-card";
+import { GoldBadge } from "@/components/ui/gold-badge";
+import { SectionHeading } from "@/components/ui/section-heading";
+import { GoldButton } from "@/components/ui/gold-button";
 
 export default function InterviewHistoryPage() {
   const [interviews, setInterviews] = useState([]);
@@ -27,101 +31,91 @@ export default function InterviewHistoryPage() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-background relative pt-32 pb-20">
-      <div className="grid-background" />
-
-      <div className="container mx-auto px-6 relative z-10">
-        <div className="mb-12 flex items-start gap-6 max-w-4xl">
-          <motion.button
-            whileHover={{ scale: 1.1, backgroundColor: "rgba(255,255,255,0.1)" }}
-            whileTap={{ scale: 0.9 }}
+    <div className="min-h-screen bg-[#09090E] relative pt-24 pb-20">
+      
+      <div className="container mx-auto px-4 md:px-6 relative z-10">
+        <div className="mb-12 flex flex-col md:flex-row items-start md:items-center gap-6 max-w-5xl">
+          <button
             onClick={() => router.push("/agent")}
-            className="p-4 rounded-2xl bg-white/5 border border-white/10 shadow-2xl transition"
+            className="w-12 h-12 flex items-center justify-center rounded-xl bg-[rgba(255,255,255,0.03)] border border-[rgba(255,255,255,0.07)] text-[#7A7A8C] hover:text-[#C9A84C] hover:border-[#C9A84C] hover:bg-[rgba(201,168,76,0.1)] transition-all shrink-0"
           >
-            <FaArrowLeft className="text-white" />
-          </motion.button>
-          <div>
-            <h1 className="text-4xl md:text-5xl font-black text-white tracking-tighter leading-tight">
-              Interview <span className="text-emerald-500">History</span>
-            </h1>
-            <p className="text-slate-500 mt-2 font-medium">
-              A comprehensive record of your technical evolution and AI feedback.
-            </p>
-          </div>
+            <FaArrowLeft />
+          </button>
+          <SectionHeading 
+            title="Interview History" 
+            subtitle="A comprehensive record of your technical evolution and AI feedback."
+            center={false}
+          />
         </div>
 
         {isLoading ? (
-          <div className="flex flex-col items-center justify-center py-20 gap-4">
-            <div className="w-12 h-12 border-4 border-emerald-500/30 border-t-emerald-500 rounded-full animate-spin" />
-            <p className="text-slate-500 font-bold uppercase tracking-widest text-xs">Syncing history...</p>
+          <div className="flex flex-col items-center justify-center py-32 gap-6 max-w-5xl">
+            <div className="w-12 h-12 border-2 border-[rgba(201,168,76,0.3)] border-t-[#C9A84C] rounded-full animate-spin" />
+            <p className="text-label-caps text-[#7A7A8C]">Syncing history...</p>
           </div>
         ) : interviews.length === 0 ? (
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="bg-card/40 backdrop-blur-3xl p-16 rounded-[48px] border border-white/5 text-center shadow-2xl"
+            className="max-w-5xl"
           >
-            <p className="text-slate-400 text-lg font-medium">
-              No tactical simulations found in vault. Start your first session to begin tracking.
-            </p>
-            <button 
-              onClick={() => router.push("/agent")}
-              className="mt-8 bg-emerald-600 hover:bg-emerald-500 text-white px-8 py-4 rounded-2xl font-black transition shadow-xl shadow-emerald-900/10"
-            >
-              Start Practice Session
-            </button>
+            <GlassCard hover={false} className="p-16 text-center flex flex-col items-center">
+              <p className="text-[#C8C7C0] text-lg font-medium mb-8">
+                No tactical simulations found in vault. Start your first session to begin tracking.
+              </p>
+              <GoldButton onClick={() => router.push("/agent")}>
+                Start Practice Session
+              </GoldButton>
+            </GlassCard>
           </motion.div>
         ) : (
-          <div className="grid gap-6 max-w-4xl">
+          <div className="grid gap-6 max-w-5xl">
             {interviews.map((item, index) => (
               <motion.button
-                initial={{ opacity: 0, x: -20 }}
-                animate={{ opacity: 1, x: 0 }}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.05 }}
                 key={item.id}
                 type="button"
                 onClick={() => router.push(`/report/${item.id}`)}
-                className="group bg-card/20 backdrop-blur-xl p-8 rounded-[40px] border border-white/5 shadow-xl hover:shadow-emerald-500/5 hover:-translate-y-1 transition-all duration-500 cursor-pointer text-left relative overflow-hidden"
+                className="w-full text-left"
               >
-                <div className="absolute top-0 right-0 w-32 h-32 bg-emerald-500/5 rounded-full blur-3xl -mr-10 -mt-10 group-hover:scale-150 transition-transform duration-700" />
-                
-                <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-8 relative z-10">
-                  <div className="flex-1">
-                    <div className="flex items-center gap-3 mb-3 text-emerald-500">
-                       <div className="bg-emerald-500/20 h-0.5 w-6 rounded-full" />
-                       <span className="text-[10px] font-black uppercase tracking-[3px]">{item.mode} SESSION</span>
+                <GlassCard className="p-8 group relative overflow-hidden">
+                  <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-8 relative z-10">
+                    <div className="flex-1">
+                      <GoldBadge className="mb-4">{item.mode} SESSION</GoldBadge>
+                      <h3 className="font-display text-2xl md:text-3xl font-bold text-[#F0EFE9] group-hover:text-[#C9A84C] transition-colors leading-tight">
+                        {item.role}
+                      </h3>
+                      <div className="flex items-center gap-4 mt-4">
+                          <p className="text-[#C8C7C0] text-sm font-medium bg-[rgba(255,255,255,0.03)] px-3 py-1.5 rounded-lg border border-[rgba(255,255,255,0.06)]">
+                            {item.experience}
+                          </p>
+                          <p className="text-label-caps text-[#7A7A8C]">
+                            {new Date(item.createdAt).toLocaleDateString()}
+                          </p>
+                      </div>
                     </div>
-                    <h3 className="text-2xl font-black text-white tracking-tight group-hover:text-emerald-400 transition-colors">
-                      {item.role}
-                    </h3>
-                    <div className="flex items-center gap-4 mt-4">
-                        <p className="text-slate-500 text-sm font-bold bg-white/5 px-3 py-1 rounded-lg border border-white/5">
-                          {item.experience}
-                        </p>
-                        <p className="text-xs text-slate-600 font-bold uppercase tracking-widest">
-                          {new Date(item.createdAt).toLocaleDateString()}
-                        </p>
-                    </div>
-                  </div>
 
-                  <div className="flex items-center gap-8 border-l border-white/5 pl-8 md:min-w-[180px] justify-between md:justify-end">
-                    <div className="text-right">
-                      <p className="text-3xl font-black text-emerald-500 tracking-tighter">
-                        {item.finalScore || 0}<span className="text-xs text-slate-600 ml-0.5"> / 10</span>
-                      </p>
-                      <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest mt-1">Composite Score</p>
+                    <div className="flex items-center gap-8 md:border-l border-[rgba(255,255,255,0.06)] md:pl-8 justify-between md:justify-end shrink-0">
+                      <div className="text-right">
+                        <p className="font-display text-4xl font-bold text-[#C9A84C]">
+                          {item.finalScore || 0}<span className="text-xl text-[#7A7A8C] ml-1 font-normal">/ 10</span>
+                        </p>
+                        <p className="text-label-caps text-[#7A7A8C] mt-2">Composite Score</p>
+                      </div>
+                      <span
+                        className={`px-4 py-2 rounded-full text-[0.65rem] font-bold uppercase tracking-widest ${
+                          item.status === "completed"
+                            ? "bg-[rgba(201,168,76,0.1)] text-[#C9A84C] border border-[rgba(201,168,76,0.3)]"
+                            : "bg-[rgba(255,255,255,0.05)] text-[#C8C7C0] border border-[rgba(255,255,255,0.1)]"
+                        }`}
+                      >
+                        {item.status}
+                      </span>
                     </div>
-                    <span
-                      className={`px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest shadow-inner ${
-                        item.status === "completed"
-                          ? "bg-emerald-500/10 text-emerald-500 border border-emerald-500/20"
-                          : "bg-amber-500/10 text-amber-500 border border-amber-500/20"
-                      }`}
-                    >
-                      {item.status}
-                    </span>
                   </div>
-                </div>
+                </GlassCard>
               </motion.button>
             ))}
           </div>
@@ -130,4 +124,3 @@ export default function InterviewHistoryPage() {
     </div>
   );
 }
-

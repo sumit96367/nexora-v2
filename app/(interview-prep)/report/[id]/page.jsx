@@ -31,17 +31,18 @@ export default function InterviewReportPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
-        <p className="text-gray-500 text-lg">Loading report...</p>
+      <div className="min-h-screen flex items-center justify-center bg-[#09090E]">
+        <div className="flex flex-col items-center gap-6">
+           <div className="w-12 h-12 border-2 border-[rgba(201,168,76,0.3)] border-t-[#C9A84C] rounded-full animate-spin" />
+           <p className="text-label-caps text-[#7A7A8C]">Loading report...</p>
+        </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-background pt-28 pb-10 relative">
-      <div className="grid-background" />
+    <div className="min-h-screen bg-[#09090E] pt-28 pb-10 relative">
       <Step3Report report={report} />
     </div>
   );
 }
-
