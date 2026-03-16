@@ -13,6 +13,7 @@ import { BsArrowRight, BsStars } from "react-icons/bs";
 import axios from "axios";
 import { GlassCard } from "@/components/ui/glass-card";
 import { GoldButton } from "@/components/ui/gold-button";
+import { toast } from "sonner";
 
 function Step1Setup({ onStart }) {
   const [role, setRole] = useState("");
@@ -43,6 +44,7 @@ function Step1Setup({ onStart }) {
       setAnalysisDone(true);
     } catch (error) {
       console.error(error);
+      toast.error(error.response?.data?.message || "Failed to parse resume.");
     } finally {
       setAnalyzing(false);
     }
@@ -62,6 +64,7 @@ function Step1Setup({ onStart }) {
       onStart(result.data);
     } catch (error) {
       console.error(error);
+      toast.error(error.response?.data?.message || "An error occurred during setup.");
     } finally {
       setLoading(false);
     }
