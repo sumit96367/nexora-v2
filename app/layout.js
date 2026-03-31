@@ -52,7 +52,7 @@ export default function RootLayout({ children }) {
             <Toaster richColors />
 
             {/* Luxury Footer */}
-            <footer className="relative bg-[#080810] border-t border-[rgba(201,168,76,0.12)] py-16 z-10">
+            <footer className="relative bg-[#080810] border-t border-[rgba(201,168,76,0.12)] py-16 z-[45]">
               <div className="max-w-[1180px] mx-auto px-6">
                 <div className="flex flex-col md:flex-row items-center justify-between gap-8">
                   {/* Logo + tagline */}

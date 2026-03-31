@@ -18,7 +18,7 @@ export function AppSidebar() {
   return (
     <>
       {/* Desktop Sidebar */}
-      <aside className="hidden md:flex w-[240px] flex-col fixed left-0 top-0 bottom-0 pt-[88px] pb-6 px-4 bg-[var(--bg-surface)] border-r border-[var(--border-default)] z-40">
+      <aside className="hidden md:flex w-[240px] flex-col fixed left-0 top-0 bottom-0 sidebar-prevent-overlap pt-[88px] pb-6 px-4 bg-[var(--bg-surface)] border-r border-[var(--border-default)] z-40">
         <nav className="flex-1 flex flex-col gap-2">
           {navItems.map((item) => {
             const isActive = pathname.startsWith(item.href);

@@ -121,6 +121,13 @@
   --sidebar-ring: #C9A84C;
 }
 
+/* Sidebar behavior fix */
+.sidebar-prevent-overlap {
+  max-height: calc(100vh - 72px);
+  overflow-y: auto;
+}
+
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
