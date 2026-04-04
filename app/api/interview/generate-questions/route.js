@@ -2,7 +2,9 @@ import { NextResponse } from "next/server";
 import { askOpenRouter } from "@/lib/interviewiq/openrouter";
 import { db } from "@/lib/prisma";
 import { requireDbUser } from "@/lib/interviewiq/auth";
+import { spendCredits } from "@/actions/credits";
 
+const CREDIT_COSTS = { MOCK_INTERVIEW: 5 };
 export async function POST(req) {
   try {
     const user = await requireDbUser();
@@ -21,9 +23,10 @@ export async function POST(req) {
       );
     }
 
-    if ((user.credits ?? 0) < 50) {
+    const creditResult = await spendCredits("mock_interview", CREDIT_COSTS.MOCK_INTERVIEW);
+    if (!creditResult.success) {
       return NextResponse.json(
-        { message: "Not enough credits. Minimum 50 required." },
+        { message: creditResult.error || "Not enough credits." },
         { status: 400 }
       );
     }
@@ -99,25 +102,22 @@ Make questions based on the candidate’s role, experience, interviewMode, proje
       correctness: 0,
     }));
 
-    const [updatedUser, interview] = await db.$transaction([
-      db.user.update({ where: { id: user.id }, data: { credits: { decrement: 50 } } }),
-      db.interviewIQInterview.create({
-        data: {
-          userId: user.id,
-          role,
-          experience,
-          mode,
-          resumeText: safeResume === "None" ? null : safeResume,
-          questions,
-          status: "Incompleted",
-        },
-      }),
-    ]);
+    const interview = await db.interviewIQInterview.create({
+      data: {
+        userId: user.id,
+        role,
+        experience,
+        mode,
+        resumeText: safeResume === "None" ? null : safeResume,
+        questions,
+        status: "Incompleted",
+      },
+    });
 
     return NextResponse.json({
       interviewId: interview.id,
-      creditsLeft: updatedUser.credits,
-      userName: updatedUser.name,
+      creditsLeft: creditResult.remaining,
+      userName: user.name,
       questions,
     });
   } catch (error) {

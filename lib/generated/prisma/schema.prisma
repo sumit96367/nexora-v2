@@ -49,6 +49,14 @@ enum NotificationType {
   RECOMMENDATION
 }
 
+enum CreditTransactionType {
+  DAILY_RESET
+  ONBOARDING_BONUS
+  PROFILE_COMPLETE
+  MOCK_INTERVIEW
+  ACHIEVEMENT_BONUS
+}
+
 model User {
   id              String           @id @default(uuid())
   clerkUserId     String           @unique // clerk user id
@@ -86,6 +94,37 @@ model User {
   /// interviewIQ origin: interviews + payments
   interviewIqInterviews InterviewIQInterview[]
   interviewIqPayments   InterviewIQPayment[]
+  userCredits           UserCredits?
+  creditTransactions    CreditTransaction[]
+  precisionWeaves       PrecisionWeave[]
+  careerRoadmap         CareerRoadmap?
+  jobApplications       JobApplication[]
+  aiMentorSessions      AiMentorSession[]
+}
+
+model UserCredits {
+  id             String   @id @default(cuid())
+  userId         String   @unique
+  user           User     @relation(fields: [userId], references: [id])
+  dailyCredits   Int      @default(10)
+  bonusCredits   Int      @default(0)
+  paidCredits    Int      @default(0)
+  lastDailyReset DateTime @default(now())
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+model CreditTransaction {
+  id          String                @id @default(cuid())
+  userId      String
+  user        User                  @relation(fields: [userId], references: [id])
+  amount      Int
+  type        CreditTransactionType
+  description String
+  featureUsed String?
+  createdAt   DateTime              @default(now())
+
+  @@index([userId])
 }
 
 /// interviewIQ origin: Interview sessions (ported from Mongoose `Interview`)
@@ -348,4 +387,116 @@ model RealtimeEvent {
   createdAt DateTime       @default(now())
 
   @@index([type, createdAt])
+}
+
+// ─── Precision Weaver ────────────────────────────────────────────────────────
+
+model PrecisionWeave {
+  id     String @id @default(cuid())
+  userId String
+  user   User   @relation(fields: [userId], references: [id])
+
+  jobTitle       String
+  companyName    String
+  jobDescription String @db.Text
+  originalResume String @db.Text
+  refinedResume  String @db.Text
+
+  atsScoreBefore  Float?
+  atsScoreAfter   Float?
+  matchedKeywords String[]
+  missingKeywords String[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
+}
+
+// ─── Career Roadmap ───────────────────────────────────────────────────────────
+
+model CareerRoadmap {
+  id     String @id @default(cuid())
+  userId String @unique
+  user   User   @relation(fields: [userId], references: [id])
+
+  currentRole    String
+  targetRole     String
+  timelineMonths Int
+
+  skillGaps       Json[]
+  roadmapSteps    Json[]
+  overallProgress Float    @default(0)
+  completedSkills String[]
+
+  radarData         Json?
+  weeklyFocusNow    String[]
+  successPrediction String?
+
+  lastUpdated DateTime @default(now())
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// ─── Job Application Tracker ─────────────────────────────────────────────────
+
+enum ApplicationStatus {
+  SAVED
+  APPLIED
+  PHONE_SCREEN
+  INTERVIEW
+  OFFER
+  REJECTED
+  WITHDRAWN
+}
+
+model JobApplication {
+  id     String @id @default(cuid())
+  userId String
+  user   User   @relation(fields: [userId], references: [id])
+
+  companyName String
+  jobTitle    String
+  jobUrl      String?
+  salary      String?
+  location    String?
+  workType    String?
+
+  status   ApplicationStatus @default(SAVED)
+  priority String            @default("Medium")
+
+  appliedDate  DateTime?
+  deadlineDate DateTime?
+  followUpDate DateTime?
+
+  notes          String?
+  jobDescription String? @db.Text
+
+  precisionWeaveId String?
+  coverLetterId    String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
+  @@index([status])
+}
+
+// ─── AI Mentor Sessions ───────────────────────────────────────────────────────
+
+model AiMentorSession {
+  id     String @id @default(cuid())
+  userId String
+  user   User   @relation(fields: [userId], references: [id])
+
+  title      String
+  messages   Json[]
+  context    String?
+  category   String?
+  isArchived Boolean @default(false)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
 }

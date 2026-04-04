@@ -4,14 +4,14 @@ import { getUserOnboardingStatus } from "@/actions/user";
 import { redirect } from "next/navigation";
 
 export default async function DashboardPage() {
-  const { isOnboarded } = await getUserOnboardingStatus();
+  const [onboarding, insights] = await Promise.all([
+    getUserOnboardingStatus(),
+    getIndustryInsights(),
+  ]);
   
-  if (!isOnboarded) {
+  if (!onboarding?.isOnboarded) {
     redirect("/onboarding");
   }
-
-  const insights = await getIndustryInsights();
-
 
   return (
     <div className="container mx-auto px-4">

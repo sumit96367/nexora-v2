@@ -19,6 +19,16 @@ export type PrismaPromise<T> = $Public.PrismaPromise<T>
  */
 export type User = $Result.DefaultSelection<Prisma.$UserPayload>
 /**
+ * Model UserCredits
+ * 
+ */
+export type UserCredits = $Result.DefaultSelection<Prisma.$UserCreditsPayload>
+/**
+ * Model CreditTransaction
+ * 
+ */
+export type CreditTransaction = $Result.DefaultSelection<Prisma.$CreditTransactionPayload>
+/**
  * Model InterviewIQInterview
  * interviewIQ origin: Interview sessions (ported from Mongoose `Interview`)
  */
@@ -88,6 +98,26 @@ export type Notification = $Result.DefaultSelection<Prisma.$NotificationPayload>
  * 
  */
 export type RealtimeEvent = $Result.DefaultSelection<Prisma.$RealtimeEventPayload>
+/**
+ * Model PrecisionWeave
+ * 
+ */
+export type PrecisionWeave = $Result.DefaultSelection<Prisma.$PrecisionWeavePayload>
+/**
+ * Model CareerRoadmap
+ * 
+ */
+export type CareerRoadmap = $Result.DefaultSelection<Prisma.$CareerRoadmapPayload>
+/**
+ * Model JobApplication
+ * 
+ */
+export type JobApplication = $Result.DefaultSelection<Prisma.$JobApplicationPayload>
+/**
+ * Model AiMentorSession
+ * 
+ */
+export type AiMentorSession = $Result.DefaultSelection<Prisma.$AiMentorSessionPayload>
 
 /**
  * Enums
@@ -142,6 +172,30 @@ export const NotificationType: {
 
 export type NotificationType = (typeof NotificationType)[keyof typeof NotificationType]
 
+
+export const CreditTransactionType: {
+  DAILY_RESET: 'DAILY_RESET',
+  ONBOARDING_BONUS: 'ONBOARDING_BONUS',
+  PROFILE_COMPLETE: 'PROFILE_COMPLETE',
+  MOCK_INTERVIEW: 'MOCK_INTERVIEW',
+  ACHIEVEMENT_BONUS: 'ACHIEVEMENT_BONUS'
+};
+
+export type CreditTransactionType = (typeof CreditTransactionType)[keyof typeof CreditTransactionType]
+
+
+export const ApplicationStatus: {
+  SAVED: 'SAVED',
+  APPLIED: 'APPLIED',
+  PHONE_SCREEN: 'PHONE_SCREEN',
+  INTERVIEW: 'INTERVIEW',
+  OFFER: 'OFFER',
+  REJECTED: 'REJECTED',
+  WITHDRAWN: 'WITHDRAWN'
+};
+
+export type ApplicationStatus = (typeof ApplicationStatus)[keyof typeof ApplicationStatus]
+
 }
 
 export type MentorStatus = $Enums.MentorStatus
@@ -163,6 +217,14 @@ export const RecommendationVisibility: typeof $Enums.RecommendationVisibility
 export type NotificationType = $Enums.NotificationType
 
 export const NotificationType: typeof $Enums.NotificationType
+
+export type CreditTransactionType = $Enums.CreditTransactionType
+
+export const CreditTransactionType: typeof $Enums.CreditTransactionType
+
+export type ApplicationStatus = $Enums.ApplicationStatus
+
+export const ApplicationStatus: typeof $Enums.ApplicationStatus
 
 /**
  * ##  Prisma Client ʲˢ
@@ -298,6 +360,26 @@ export class PrismaClient<
     * ```
     */
   get user(): Prisma.UserDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.userCredits`: Exposes CRUD operations for the **UserCredits** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more UserCredits
+    * const userCredits = await prisma.userCredits.findMany()
+    * ```
+    */
+  get userCredits(): Prisma.UserCreditsDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.creditTransaction`: Exposes CRUD operations for the **CreditTransaction** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more CreditTransactions
+    * const creditTransactions = await prisma.creditTransaction.findMany()
+    * ```
+    */
+  get creditTransaction(): Prisma.CreditTransactionDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.interviewIQInterview`: Exposes CRUD operations for the **InterviewIQInterview** model.
@@ -438,6 +520,46 @@ export class PrismaClient<
     * ```
     */
   get realtimeEvent(): Prisma.RealtimeEventDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.precisionWeave`: Exposes CRUD operations for the **PrecisionWeave** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more PrecisionWeaves
+    * const precisionWeaves = await prisma.precisionWeave.findMany()
+    * ```
+    */
+  get precisionWeave(): Prisma.PrecisionWeaveDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.careerRoadmap`: Exposes CRUD operations for the **CareerRoadmap** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more CareerRoadmaps
+    * const careerRoadmaps = await prisma.careerRoadmap.findMany()
+    * ```
+    */
+  get careerRoadmap(): Prisma.CareerRoadmapDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.jobApplication`: Exposes CRUD operations for the **JobApplication** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more JobApplications
+    * const jobApplications = await prisma.jobApplication.findMany()
+    * ```
+    */
+  get jobApplication(): Prisma.JobApplicationDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.aiMentorSession`: Exposes CRUD operations for the **AiMentorSession** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more AiMentorSessions
+    * const aiMentorSessions = await prisma.aiMentorSession.findMany()
+    * ```
+    */
+  get aiMentorSession(): Prisma.AiMentorSessionDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -879,6 +1001,8 @@ export namespace Prisma {
 
   export const ModelName: {
     User: 'User',
+    UserCredits: 'UserCredits',
+    CreditTransaction: 'CreditTransaction',
     InterviewIQInterview: 'InterviewIQInterview',
     InterviewIQPayment: 'InterviewIQPayment',
     Assessment: 'Assessment',
@@ -892,7 +1016,11 @@ export namespace Prisma {
     MentorMessage: 'MentorMessage',
     MentorRecommendation: 'MentorRecommendation',
     Notification: 'Notification',
-    RealtimeEvent: 'RealtimeEvent'
+    RealtimeEvent: 'RealtimeEvent',
+    PrecisionWeave: 'PrecisionWeave',
+    CareerRoadmap: 'CareerRoadmap',
+    JobApplication: 'JobApplication',
+    AiMentorSession: 'AiMentorSession'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -911,7 +1039,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "interviewIQInterview" | "interviewIQPayment" | "assessment" | "resume" | "coverLetter" | "industryInsight" | "mentorProfile" | "mentorDocument" | "mentorSession" | "mentorConversation" | "mentorMessage" | "mentorRecommendation" | "notification" | "realtimeEvent"
+      modelProps: "user" | "userCredits" | "creditTransaction" | "interviewIQInterview" | "interviewIQPayment" | "assessment" | "resume" | "coverLetter" | "industryInsight" | "mentorProfile" | "mentorDocument" | "mentorSession" | "mentorConversation" | "mentorMessage" | "mentorRecommendation" | "notification" | "realtimeEvent" | "precisionWeave" | "careerRoadmap" | "jobApplication" | "aiMentorSession"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -986,6 +1114,154 @@ export namespace Prisma {
           count: {
             args: Prisma.UserCountArgs<ExtArgs>
             result: $Utils.Optional<UserCountAggregateOutputType> | number
+          }
+        }
+      }
+      UserCredits: {
+        payload: Prisma.$UserCreditsPayload<ExtArgs>
+        fields: Prisma.UserCreditsFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.UserCreditsFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserCreditsPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.UserCreditsFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserCreditsPayload>
+          }
+          findFirst: {
+            args: Prisma.UserCreditsFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserCreditsPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.UserCreditsFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserCreditsPayload>
+          }
+          findMany: {
+            args: Prisma.UserCreditsFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserCreditsPayload>[]
+          }
+          create: {
+            args: Prisma.UserCreditsCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserCreditsPayload>
+          }
+          createMany: {
+            args: Prisma.UserCreditsCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.UserCreditsCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserCreditsPayload>[]
+          }
+          delete: {
+            args: Prisma.UserCreditsDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserCreditsPayload>
+          }
+          update: {
+            args: Prisma.UserCreditsUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserCreditsPayload>
+          }
+          deleteMany: {
+            args: Prisma.UserCreditsDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.UserCreditsUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.UserCreditsUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserCreditsPayload>[]
+          }
+          upsert: {
+            args: Prisma.UserCreditsUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserCreditsPayload>
+          }
+          aggregate: {
+            args: Prisma.UserCreditsAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateUserCredits>
+          }
+          groupBy: {
+            args: Prisma.UserCreditsGroupByArgs<ExtArgs>
+            result: $Utils.Optional<UserCreditsGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.UserCreditsCountArgs<ExtArgs>
+            result: $Utils.Optional<UserCreditsCountAggregateOutputType> | number
+          }
+        }
+      }
+      CreditTransaction: {
+        payload: Prisma.$CreditTransactionPayload<ExtArgs>
+        fields: Prisma.CreditTransactionFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.CreditTransactionFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CreditTransactionPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.CreditTransactionFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CreditTransactionPayload>
+          }
+          findFirst: {
+            args: Prisma.CreditTransactionFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CreditTransactionPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.CreditTransactionFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CreditTransactionPayload>
+          }
+          findMany: {
+            args: Prisma.CreditTransactionFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CreditTransactionPayload>[]
+          }
+          create: {
+            args: Prisma.CreditTransactionCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CreditTransactionPayload>
+          }
+          createMany: {
+            args: Prisma.CreditTransactionCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.CreditTransactionCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CreditTransactionPayload>[]
+          }
+          delete: {
+            args: Prisma.CreditTransactionDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CreditTransactionPayload>
+          }
+          update: {
+            args: Prisma.CreditTransactionUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CreditTransactionPayload>
+          }
+          deleteMany: {
+            args: Prisma.CreditTransactionDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.CreditTransactionUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.CreditTransactionUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CreditTransactionPayload>[]
+          }
+          upsert: {
+            args: Prisma.CreditTransactionUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CreditTransactionPayload>
+          }
+          aggregate: {
+            args: Prisma.CreditTransactionAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateCreditTransaction>
+          }
+          groupBy: {
+            args: Prisma.CreditTransactionGroupByArgs<ExtArgs>
+            result: $Utils.Optional<CreditTransactionGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.CreditTransactionCountArgs<ExtArgs>
+            result: $Utils.Optional<CreditTransactionCountAggregateOutputType> | number
           }
         }
       }
@@ -2025,6 +2301,302 @@ export namespace Prisma {
           }
         }
       }
+      PrecisionWeave: {
+        payload: Prisma.$PrecisionWeavePayload<ExtArgs>
+        fields: Prisma.PrecisionWeaveFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.PrecisionWeaveFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PrecisionWeavePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.PrecisionWeaveFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PrecisionWeavePayload>
+          }
+          findFirst: {
+            args: Prisma.PrecisionWeaveFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PrecisionWeavePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.PrecisionWeaveFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PrecisionWeavePayload>
+          }
+          findMany: {
+            args: Prisma.PrecisionWeaveFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PrecisionWeavePayload>[]
+          }
+          create: {
+            args: Prisma.PrecisionWeaveCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PrecisionWeavePayload>
+          }
+          createMany: {
+            args: Prisma.PrecisionWeaveCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.PrecisionWeaveCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PrecisionWeavePayload>[]
+          }
+          delete: {
+            args: Prisma.PrecisionWeaveDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PrecisionWeavePayload>
+          }
+          update: {
+            args: Prisma.PrecisionWeaveUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PrecisionWeavePayload>
+          }
+          deleteMany: {
+            args: Prisma.PrecisionWeaveDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.PrecisionWeaveUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.PrecisionWeaveUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PrecisionWeavePayload>[]
+          }
+          upsert: {
+            args: Prisma.PrecisionWeaveUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PrecisionWeavePayload>
+          }
+          aggregate: {
+            args: Prisma.PrecisionWeaveAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregatePrecisionWeave>
+          }
+          groupBy: {
+            args: Prisma.PrecisionWeaveGroupByArgs<ExtArgs>
+            result: $Utils.Optional<PrecisionWeaveGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.PrecisionWeaveCountArgs<ExtArgs>
+            result: $Utils.Optional<PrecisionWeaveCountAggregateOutputType> | number
+          }
+        }
+      }
+      CareerRoadmap: {
+        payload: Prisma.$CareerRoadmapPayload<ExtArgs>
+        fields: Prisma.CareerRoadmapFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.CareerRoadmapFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CareerRoadmapPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.CareerRoadmapFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CareerRoadmapPayload>
+          }
+          findFirst: {
+            args: Prisma.CareerRoadmapFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CareerRoadmapPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.CareerRoadmapFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CareerRoadmapPayload>
+          }
+          findMany: {
+            args: Prisma.CareerRoadmapFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CareerRoadmapPayload>[]
+          }
+          create: {
+            args: Prisma.CareerRoadmapCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CareerRoadmapPayload>
+          }
+          createMany: {
+            args: Prisma.CareerRoadmapCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.CareerRoadmapCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CareerRoadmapPayload>[]
+          }
+          delete: {
+            args: Prisma.CareerRoadmapDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CareerRoadmapPayload>
+          }
+          update: {
+            args: Prisma.CareerRoadmapUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CareerRoadmapPayload>
+          }
+          deleteMany: {
+            args: Prisma.CareerRoadmapDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.CareerRoadmapUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.CareerRoadmapUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CareerRoadmapPayload>[]
+          }
+          upsert: {
+            args: Prisma.CareerRoadmapUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CareerRoadmapPayload>
+          }
+          aggregate: {
+            args: Prisma.CareerRoadmapAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateCareerRoadmap>
+          }
+          groupBy: {
+            args: Prisma.CareerRoadmapGroupByArgs<ExtArgs>
+            result: $Utils.Optional<CareerRoadmapGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.CareerRoadmapCountArgs<ExtArgs>
+            result: $Utils.Optional<CareerRoadmapCountAggregateOutputType> | number
+          }
+        }
+      }
+      JobApplication: {
+        payload: Prisma.$JobApplicationPayload<ExtArgs>
+        fields: Prisma.JobApplicationFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.JobApplicationFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$JobApplicationPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.JobApplicationFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$JobApplicationPayload>
+          }
+          findFirst: {
+            args: Prisma.JobApplicationFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$JobApplicationPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.JobApplicationFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$JobApplicationPayload>
+          }
+          findMany: {
+            args: Prisma.JobApplicationFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$JobApplicationPayload>[]
+          }
+          create: {
+            args: Prisma.JobApplicationCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$JobApplicationPayload>
+          }
+          createMany: {
+            args: Prisma.JobApplicationCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.JobApplicationCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$JobApplicationPayload>[]
+          }
+          delete: {
+            args: Prisma.JobApplicationDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$JobApplicationPayload>
+          }
+          update: {
+            args: Prisma.JobApplicationUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$JobApplicationPayload>
+          }
+          deleteMany: {
+            args: Prisma.JobApplicationDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.JobApplicationUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.JobApplicationUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$JobApplicationPayload>[]
+          }
+          upsert: {
+            args: Prisma.JobApplicationUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$JobApplicationPayload>
+          }
+          aggregate: {
+            args: Prisma.JobApplicationAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateJobApplication>
+          }
+          groupBy: {
+            args: Prisma.JobApplicationGroupByArgs<ExtArgs>
+            result: $Utils.Optional<JobApplicationGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.JobApplicationCountArgs<ExtArgs>
+            result: $Utils.Optional<JobApplicationCountAggregateOutputType> | number
+          }
+        }
+      }
+      AiMentorSession: {
+        payload: Prisma.$AiMentorSessionPayload<ExtArgs>
+        fields: Prisma.AiMentorSessionFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.AiMentorSessionFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AiMentorSessionPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.AiMentorSessionFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AiMentorSessionPayload>
+          }
+          findFirst: {
+            args: Prisma.AiMentorSessionFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AiMentorSessionPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.AiMentorSessionFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AiMentorSessionPayload>
+          }
+          findMany: {
+            args: Prisma.AiMentorSessionFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AiMentorSessionPayload>[]
+          }
+          create: {
+            args: Prisma.AiMentorSessionCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AiMentorSessionPayload>
+          }
+          createMany: {
+            args: Prisma.AiMentorSessionCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.AiMentorSessionCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AiMentorSessionPayload>[]
+          }
+          delete: {
+            args: Prisma.AiMentorSessionDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AiMentorSessionPayload>
+          }
+          update: {
+            args: Prisma.AiMentorSessionUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AiMentorSessionPayload>
+          }
+          deleteMany: {
+            args: Prisma.AiMentorSessionDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.AiMentorSessionUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.AiMentorSessionUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AiMentorSessionPayload>[]
+          }
+          upsert: {
+            args: Prisma.AiMentorSessionUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AiMentorSessionPayload>
+          }
+          aggregate: {
+            args: Prisma.AiMentorSessionAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateAiMentorSession>
+          }
+          groupBy: {
+            args: Prisma.AiMentorSessionGroupByArgs<ExtArgs>
+            result: $Utils.Optional<AiMentorSessionGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.AiMentorSessionCountArgs<ExtArgs>
+            result: $Utils.Optional<AiMentorSessionCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -2110,6 +2682,8 @@ export namespace Prisma {
   }
   export type GlobalOmitConfig = {
     user?: UserOmit
+    userCredits?: UserCreditsOmit
+    creditTransaction?: CreditTransactionOmit
     interviewIQInterview?: InterviewIQInterviewOmit
     interviewIQPayment?: InterviewIQPaymentOmit
     assessment?: AssessmentOmit
@@ -2124,6 +2698,10 @@ export namespace Prisma {
     mentorRecommendation?: MentorRecommendationOmit
     notification?: NotificationOmit
     realtimeEvent?: RealtimeEventOmit
+    precisionWeave?: PrecisionWeaveOmit
+    careerRoadmap?: CareerRoadmapOmit
+    jobApplication?: JobApplicationOmit
+    aiMentorSession?: AiMentorSessionOmit
   }
 
   /* Types for Logging */
@@ -2227,6 +2805,10 @@ export namespace Prisma {
     notifications: number
     interviewIqInterviews: number
     interviewIqPayments: number
+    creditTransactions: number
+    precisionWeaves: number
+    jobApplications: number
+    aiMentorSessions: number
   }
 
   export type UserCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -2239,6 +2821,10 @@ export namespace Prisma {
     notifications?: boolean | UserCountOutputTypeCountNotificationsArgs
     interviewIqInterviews?: boolean | UserCountOutputTypeCountInterviewIqInterviewsArgs
     interviewIqPayments?: boolean | UserCountOutputTypeCountInterviewIqPaymentsArgs
+    creditTransactions?: boolean | UserCountOutputTypeCountCreditTransactionsArgs
+    precisionWeaves?: boolean | UserCountOutputTypeCountPrecisionWeavesArgs
+    jobApplications?: boolean | UserCountOutputTypeCountJobApplicationsArgs
+    aiMentorSessions?: boolean | UserCountOutputTypeCountAiMentorSessionsArgs
   }
 
   // Custom InputTypes
@@ -2313,6 +2899,34 @@ export namespace Prisma {
    */
   export type UserCountOutputTypeCountInterviewIqPaymentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: InterviewIQPaymentWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountCreditTransactionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CreditTransactionWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountPrecisionWeavesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PrecisionWeaveWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountJobApplicationsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: JobApplicationWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountAiMentorSessionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AiMentorSessionWhereInput
   }
 
 
@@ -2770,6 +3384,12 @@ export namespace Prisma {
     notifications?: boolean | User$notificationsArgs<ExtArgs>
     interviewIqInterviews?: boolean | User$interviewIqInterviewsArgs<ExtArgs>
     interviewIqPayments?: boolean | User$interviewIqPaymentsArgs<ExtArgs>
+    userCredits?: boolean | User$userCreditsArgs<ExtArgs>
+    creditTransactions?: boolean | User$creditTransactionsArgs<ExtArgs>
+    precisionWeaves?: boolean | User$precisionWeavesArgs<ExtArgs>
+    careerRoadmap?: boolean | User$careerRoadmapArgs<ExtArgs>
+    jobApplications?: boolean | User$jobApplicationsArgs<ExtArgs>
+    aiMentorSessions?: boolean | User$aiMentorSessionsArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
 
@@ -2843,6 +3463,12 @@ export namespace Prisma {
     notifications?: boolean | User$notificationsArgs<ExtArgs>
     interviewIqInterviews?: boolean | User$interviewIqInterviewsArgs<ExtArgs>
     interviewIqPayments?: boolean | User$interviewIqPaymentsArgs<ExtArgs>
+    userCredits?: boolean | User$userCreditsArgs<ExtArgs>
+    creditTransactions?: boolean | User$creditTransactionsArgs<ExtArgs>
+    precisionWeaves?: boolean | User$precisionWeavesArgs<ExtArgs>
+    careerRoadmap?: boolean | User$careerRoadmapArgs<ExtArgs>
+    jobApplications?: boolean | User$jobApplicationsArgs<ExtArgs>
+    aiMentorSessions?: boolean | User$aiMentorSessionsArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type UserIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -2870,6 +3496,12 @@ export namespace Prisma {
        */
       interviewIqInterviews: Prisma.$InterviewIQInterviewPayload<ExtArgs>[]
       interviewIqPayments: Prisma.$InterviewIQPaymentPayload<ExtArgs>[]
+      userCredits: Prisma.$UserCreditsPayload<ExtArgs> | null
+      creditTransactions: Prisma.$CreditTransactionPayload<ExtArgs>[]
+      precisionWeaves: Prisma.$PrecisionWeavePayload<ExtArgs>[]
+      careerRoadmap: Prisma.$CareerRoadmapPayload<ExtArgs> | null
+      jobApplications: Prisma.$JobApplicationPayload<ExtArgs>[]
+      aiMentorSessions: Prisma.$AiMentorSessionPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -3296,6 +3928,12 @@ export namespace Prisma {
     notifications<T extends User$notificationsArgs<ExtArgs> = {}>(args?: Subset<T, User$notificationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     interviewIqInterviews<T extends User$interviewIqInterviewsArgs<ExtArgs> = {}>(args?: Subset<T, User$interviewIqInterviewsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InterviewIQInterviewPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     interviewIqPayments<T extends User$interviewIqPaymentsArgs<ExtArgs> = {}>(args?: Subset<T, User$interviewIqPaymentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InterviewIQPaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    userCredits<T extends User$userCreditsArgs<ExtArgs> = {}>(args?: Subset<T, User$userCreditsArgs<ExtArgs>>): Prisma__UserCreditsClient<$Result.GetResult<Prisma.$UserCreditsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    creditTransactions<T extends User$creditTransactionsArgs<ExtArgs> = {}>(args?: Subset<T, User$creditTransactionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CreditTransactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    precisionWeaves<T extends User$precisionWeavesArgs<ExtArgs> = {}>(args?: Subset<T, User$precisionWeavesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PrecisionWeavePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    careerRoadmap<T extends User$careerRoadmapArgs<ExtArgs> = {}>(args?: Subset<T, User$careerRoadmapArgs<ExtArgs>>): Prisma__CareerRoadmapClient<$Result.GetResult<Prisma.$CareerRoadmapPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    jobApplications<T extends User$jobApplicationsArgs<ExtArgs> = {}>(args?: Subset<T, User$jobApplicationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$JobApplicationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    aiMentorSessions<T extends User$aiMentorSessionsArgs<ExtArgs> = {}>(args?: Subset<T, User$aiMentorSessionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AiMentorSessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -4009,6 +4647,140 @@ export namespace Prisma {
   }
 
   /**
+   * User.userCredits
+   */
+  export type User$userCreditsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserCredits
+     */
+    select?: UserCreditsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UserCredits
+     */
+    omit?: UserCreditsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserCreditsInclude<ExtArgs> | null
+    where?: UserCreditsWhereInput
+  }
+
+  /**
+   * User.creditTransactions
+   */
+  export type User$creditTransactionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CreditTransaction
+     */
+    select?: CreditTransactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CreditTransaction
+     */
+    omit?: CreditTransactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CreditTransactionInclude<ExtArgs> | null
+    where?: CreditTransactionWhereInput
+    orderBy?: CreditTransactionOrderByWithRelationInput | CreditTransactionOrderByWithRelationInput[]
+    cursor?: CreditTransactionWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: CreditTransactionScalarFieldEnum | CreditTransactionScalarFieldEnum[]
+  }
+
+  /**
+   * User.precisionWeaves
+   */
+  export type User$precisionWeavesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PrecisionWeave
+     */
+    select?: PrecisionWeaveSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PrecisionWeave
+     */
+    omit?: PrecisionWeaveOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PrecisionWeaveInclude<ExtArgs> | null
+    where?: PrecisionWeaveWhereInput
+    orderBy?: PrecisionWeaveOrderByWithRelationInput | PrecisionWeaveOrderByWithRelationInput[]
+    cursor?: PrecisionWeaveWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: PrecisionWeaveScalarFieldEnum | PrecisionWeaveScalarFieldEnum[]
+  }
+
+  /**
+   * User.careerRoadmap
+   */
+  export type User$careerRoadmapArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CareerRoadmap
+     */
+    select?: CareerRoadmapSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CareerRoadmap
+     */
+    omit?: CareerRoadmapOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CareerRoadmapInclude<ExtArgs> | null
+    where?: CareerRoadmapWhereInput
+  }
+
+  /**
+   * User.jobApplications
+   */
+  export type User$jobApplicationsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the JobApplication
+     */
+    select?: JobApplicationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the JobApplication
+     */
+    omit?: JobApplicationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: JobApplicationInclude<ExtArgs> | null
+    where?: JobApplicationWhereInput
+    orderBy?: JobApplicationOrderByWithRelationInput | JobApplicationOrderByWithRelationInput[]
+    cursor?: JobApplicationWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: JobApplicationScalarFieldEnum | JobApplicationScalarFieldEnum[]
+  }
+
+  /**
+   * User.aiMentorSessions
+   */
+  export type User$aiMentorSessionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AiMentorSession
+     */
+    select?: AiMentorSessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AiMentorSession
+     */
+    omit?: AiMentorSessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AiMentorSessionInclude<ExtArgs> | null
+    where?: AiMentorSessionWhereInput
+    orderBy?: AiMentorSessionOrderByWithRelationInput | AiMentorSessionOrderByWithRelationInput[]
+    cursor?: AiMentorSessionWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: AiMentorSessionScalarFieldEnum | AiMentorSessionScalarFieldEnum[]
+  }
+
+  /**
    * User without action
    */
   export type UserDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -4024,6 +4796,2263 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: UserInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model UserCredits
+   */
+
+  export type AggregateUserCredits = {
+    _count: UserCreditsCountAggregateOutputType | null
+    _avg: UserCreditsAvgAggregateOutputType | null
+    _sum: UserCreditsSumAggregateOutputType | null
+    _min: UserCreditsMinAggregateOutputType | null
+    _max: UserCreditsMaxAggregateOutputType | null
+  }
+
+  export type UserCreditsAvgAggregateOutputType = {
+    dailyCredits: number | null
+    bonusCredits: number | null
+    paidCredits: number | null
+  }
+
+  export type UserCreditsSumAggregateOutputType = {
+    dailyCredits: number | null
+    bonusCredits: number | null
+    paidCredits: number | null
+  }
+
+  export type UserCreditsMinAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    dailyCredits: number | null
+    bonusCredits: number | null
+    paidCredits: number | null
+    lastDailyReset: Date | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type UserCreditsMaxAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    dailyCredits: number | null
+    bonusCredits: number | null
+    paidCredits: number | null
+    lastDailyReset: Date | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type UserCreditsCountAggregateOutputType = {
+    id: number
+    userId: number
+    dailyCredits: number
+    bonusCredits: number
+    paidCredits: number
+    lastDailyReset: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type UserCreditsAvgAggregateInputType = {
+    dailyCredits?: true
+    bonusCredits?: true
+    paidCredits?: true
+  }
+
+  export type UserCreditsSumAggregateInputType = {
+    dailyCredits?: true
+    bonusCredits?: true
+    paidCredits?: true
+  }
+
+  export type UserCreditsMinAggregateInputType = {
+    id?: true
+    userId?: true
+    dailyCredits?: true
+    bonusCredits?: true
+    paidCredits?: true
+    lastDailyReset?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type UserCreditsMaxAggregateInputType = {
+    id?: true
+    userId?: true
+    dailyCredits?: true
+    bonusCredits?: true
+    paidCredits?: true
+    lastDailyReset?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type UserCreditsCountAggregateInputType = {
+    id?: true
+    userId?: true
+    dailyCredits?: true
+    bonusCredits?: true
+    paidCredits?: true
+    lastDailyReset?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type UserCreditsAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which UserCredits to aggregate.
+     */
+    where?: UserCreditsWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of UserCredits to fetch.
+     */
+    orderBy?: UserCreditsOrderByWithRelationInput | UserCreditsOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: UserCreditsWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` UserCredits from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` UserCredits.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned UserCredits
+    **/
+    _count?: true | UserCreditsCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: UserCreditsAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: UserCreditsSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: UserCreditsMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: UserCreditsMaxAggregateInputType
+  }
+
+  export type GetUserCreditsAggregateType<T extends UserCreditsAggregateArgs> = {
+        [P in keyof T & keyof AggregateUserCredits]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateUserCredits[P]>
+      : GetScalarType<T[P], AggregateUserCredits[P]>
+  }
+
+
+
+
+  export type UserCreditsGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: UserCreditsWhereInput
+    orderBy?: UserCreditsOrderByWithAggregationInput | UserCreditsOrderByWithAggregationInput[]
+    by: UserCreditsScalarFieldEnum[] | UserCreditsScalarFieldEnum
+    having?: UserCreditsScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: UserCreditsCountAggregateInputType | true
+    _avg?: UserCreditsAvgAggregateInputType
+    _sum?: UserCreditsSumAggregateInputType
+    _min?: UserCreditsMinAggregateInputType
+    _max?: UserCreditsMaxAggregateInputType
+  }
+
+  export type UserCreditsGroupByOutputType = {
+    id: string
+    userId: string
+    dailyCredits: number
+    bonusCredits: number
+    paidCredits: number
+    lastDailyReset: Date
+    createdAt: Date
+    updatedAt: Date
+    _count: UserCreditsCountAggregateOutputType | null
+    _avg: UserCreditsAvgAggregateOutputType | null
+    _sum: UserCreditsSumAggregateOutputType | null
+    _min: UserCreditsMinAggregateOutputType | null
+    _max: UserCreditsMaxAggregateOutputType | null
+  }
+
+  type GetUserCreditsGroupByPayload<T extends UserCreditsGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<UserCreditsGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof UserCreditsGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], UserCreditsGroupByOutputType[P]>
+            : GetScalarType<T[P], UserCreditsGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type UserCreditsSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    dailyCredits?: boolean
+    bonusCredits?: boolean
+    paidCredits?: boolean
+    lastDailyReset?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["userCredits"]>
+
+  export type UserCreditsSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    dailyCredits?: boolean
+    bonusCredits?: boolean
+    paidCredits?: boolean
+    lastDailyReset?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["userCredits"]>
+
+  export type UserCreditsSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    dailyCredits?: boolean
+    bonusCredits?: boolean
+    paidCredits?: boolean
+    lastDailyReset?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["userCredits"]>
+
+  export type UserCreditsSelectScalar = {
+    id?: boolean
+    userId?: boolean
+    dailyCredits?: boolean
+    bonusCredits?: boolean
+    paidCredits?: boolean
+    lastDailyReset?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type UserCreditsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "dailyCredits" | "bonusCredits" | "paidCredits" | "lastDailyReset" | "createdAt" | "updatedAt", ExtArgs["result"]["userCredits"]>
+  export type UserCreditsInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type UserCreditsIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type UserCreditsIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $UserCreditsPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "UserCredits"
+    objects: {
+      user: Prisma.$UserPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      userId: string
+      dailyCredits: number
+      bonusCredits: number
+      paidCredits: number
+      lastDailyReset: Date
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["userCredits"]>
+    composites: {}
+  }
+
+  type UserCreditsGetPayload<S extends boolean | null | undefined | UserCreditsDefaultArgs> = $Result.GetResult<Prisma.$UserCreditsPayload, S>
+
+  type UserCreditsCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<UserCreditsFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: UserCreditsCountAggregateInputType | true
+    }
+
+  export interface UserCreditsDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['UserCredits'], meta: { name: 'UserCredits' } }
+    /**
+     * Find zero or one UserCredits that matches the filter.
+     * @param {UserCreditsFindUniqueArgs} args - Arguments to find a UserCredits
+     * @example
+     * // Get one UserCredits
+     * const userCredits = await prisma.userCredits.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends UserCreditsFindUniqueArgs>(args: SelectSubset<T, UserCreditsFindUniqueArgs<ExtArgs>>): Prisma__UserCreditsClient<$Result.GetResult<Prisma.$UserCreditsPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one UserCredits that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {UserCreditsFindUniqueOrThrowArgs} args - Arguments to find a UserCredits
+     * @example
+     * // Get one UserCredits
+     * const userCredits = await prisma.userCredits.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends UserCreditsFindUniqueOrThrowArgs>(args: SelectSubset<T, UserCreditsFindUniqueOrThrowArgs<ExtArgs>>): Prisma__UserCreditsClient<$Result.GetResult<Prisma.$UserCreditsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first UserCredits that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UserCreditsFindFirstArgs} args - Arguments to find a UserCredits
+     * @example
+     * // Get one UserCredits
+     * const userCredits = await prisma.userCredits.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends UserCreditsFindFirstArgs>(args?: SelectSubset<T, UserCreditsFindFirstArgs<ExtArgs>>): Prisma__UserCreditsClient<$Result.GetResult<Prisma.$UserCreditsPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first UserCredits that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UserCreditsFindFirstOrThrowArgs} args - Arguments to find a UserCredits
+     * @example
+     * // Get one UserCredits
+     * const userCredits = await prisma.userCredits.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends UserCreditsFindFirstOrThrowArgs>(args?: SelectSubset<T, UserCreditsFindFirstOrThrowArgs<ExtArgs>>): Prisma__UserCreditsClient<$Result.GetResult<Prisma.$UserCreditsPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more UserCredits that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UserCreditsFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all UserCredits
+     * const userCredits = await prisma.userCredits.findMany()
+     * 
+     * // Get first 10 UserCredits
+     * const userCredits = await prisma.userCredits.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const userCreditsWithIdOnly = await prisma.userCredits.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends UserCreditsFindManyArgs>(args?: SelectSubset<T, UserCreditsFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserCreditsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a UserCredits.
+     * @param {UserCreditsCreateArgs} args - Arguments to create a UserCredits.
+     * @example
+     * // Create one UserCredits
+     * const UserCredits = await prisma.userCredits.create({
+     *   data: {
+     *     // ... data to create a UserCredits
+     *   }
+     * })
+     * 
+     */
+    create<T extends UserCreditsCreateArgs>(args: SelectSubset<T, UserCreditsCreateArgs<ExtArgs>>): Prisma__UserCreditsClient<$Result.GetResult<Prisma.$UserCreditsPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many UserCredits.
+     * @param {UserCreditsCreateManyArgs} args - Arguments to create many UserCredits.
+     * @example
+     * // Create many UserCredits
+     * const userCredits = await prisma.userCredits.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends UserCreditsCreateManyArgs>(args?: SelectSubset<T, UserCreditsCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many UserCredits and returns the data saved in the database.
+     * @param {UserCreditsCreateManyAndReturnArgs} args - Arguments to create many UserCredits.
+     * @example
+     * // Create many UserCredits
+     * const userCredits = await prisma.userCredits.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many UserCredits and only return the `id`
+     * const userCreditsWithIdOnly = await prisma.userCredits.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends UserCreditsCreateManyAndReturnArgs>(args?: SelectSubset<T, UserCreditsCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserCreditsPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a UserCredits.
+     * @param {UserCreditsDeleteArgs} args - Arguments to delete one UserCredits.
+     * @example
+     * // Delete one UserCredits
+     * const UserCredits = await prisma.userCredits.delete({
+     *   where: {
+     *     // ... filter to delete one UserCredits
+     *   }
+     * })
+     * 
+     */
+    delete<T extends UserCreditsDeleteArgs>(args: SelectSubset<T, UserCreditsDeleteArgs<ExtArgs>>): Prisma__UserCreditsClient<$Result.GetResult<Prisma.$UserCreditsPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one UserCredits.
+     * @param {UserCreditsUpdateArgs} args - Arguments to update one UserCredits.
+     * @example
+     * // Update one UserCredits
+     * const userCredits = await prisma.userCredits.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends UserCreditsUpdateArgs>(args: SelectSubset<T, UserCreditsUpdateArgs<ExtArgs>>): Prisma__UserCreditsClient<$Result.GetResult<Prisma.$UserCreditsPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more UserCredits.
+     * @param {UserCreditsDeleteManyArgs} args - Arguments to filter UserCredits to delete.
+     * @example
+     * // Delete a few UserCredits
+     * const { count } = await prisma.userCredits.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends UserCreditsDeleteManyArgs>(args?: SelectSubset<T, UserCreditsDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more UserCredits.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UserCreditsUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many UserCredits
+     * const userCredits = await prisma.userCredits.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends UserCreditsUpdateManyArgs>(args: SelectSubset<T, UserCreditsUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more UserCredits and returns the data updated in the database.
+     * @param {UserCreditsUpdateManyAndReturnArgs} args - Arguments to update many UserCredits.
+     * @example
+     * // Update many UserCredits
+     * const userCredits = await prisma.userCredits.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more UserCredits and only return the `id`
+     * const userCreditsWithIdOnly = await prisma.userCredits.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends UserCreditsUpdateManyAndReturnArgs>(args: SelectSubset<T, UserCreditsUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserCreditsPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one UserCredits.
+     * @param {UserCreditsUpsertArgs} args - Arguments to update or create a UserCredits.
+     * @example
+     * // Update or create a UserCredits
+     * const userCredits = await prisma.userCredits.upsert({
+     *   create: {
+     *     // ... data to create a UserCredits
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the UserCredits we want to update
+     *   }
+     * })
+     */
+    upsert<T extends UserCreditsUpsertArgs>(args: SelectSubset<T, UserCreditsUpsertArgs<ExtArgs>>): Prisma__UserCreditsClient<$Result.GetResult<Prisma.$UserCreditsPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of UserCredits.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UserCreditsCountArgs} args - Arguments to filter UserCredits to count.
+     * @example
+     * // Count the number of UserCredits
+     * const count = await prisma.userCredits.count({
+     *   where: {
+     *     // ... the filter for the UserCredits we want to count
+     *   }
+     * })
+    **/
+    count<T extends UserCreditsCountArgs>(
+      args?: Subset<T, UserCreditsCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], UserCreditsCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a UserCredits.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UserCreditsAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends UserCreditsAggregateArgs>(args: Subset<T, UserCreditsAggregateArgs>): Prisma.PrismaPromise<GetUserCreditsAggregateType<T>>
+
+    /**
+     * Group by UserCredits.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UserCreditsGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends UserCreditsGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: UserCreditsGroupByArgs['orderBy'] }
+        : { orderBy?: UserCreditsGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, UserCreditsGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetUserCreditsGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the UserCredits model
+   */
+  readonly fields: UserCreditsFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for UserCredits.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__UserCreditsClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the UserCredits model
+   */
+  interface UserCreditsFieldRefs {
+    readonly id: FieldRef<"UserCredits", 'String'>
+    readonly userId: FieldRef<"UserCredits", 'String'>
+    readonly dailyCredits: FieldRef<"UserCredits", 'Int'>
+    readonly bonusCredits: FieldRef<"UserCredits", 'Int'>
+    readonly paidCredits: FieldRef<"UserCredits", 'Int'>
+    readonly lastDailyReset: FieldRef<"UserCredits", 'DateTime'>
+    readonly createdAt: FieldRef<"UserCredits", 'DateTime'>
+    readonly updatedAt: FieldRef<"UserCredits", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * UserCredits findUnique
+   */
+  export type UserCreditsFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserCredits
+     */
+    select?: UserCreditsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UserCredits
+     */
+    omit?: UserCreditsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserCreditsInclude<ExtArgs> | null
+    /**
+     * Filter, which UserCredits to fetch.
+     */
+    where: UserCreditsWhereUniqueInput
+  }
+
+  /**
+   * UserCredits findUniqueOrThrow
+   */
+  export type UserCreditsFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserCredits
+     */
+    select?: UserCreditsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UserCredits
+     */
+    omit?: UserCreditsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserCreditsInclude<ExtArgs> | null
+    /**
+     * Filter, which UserCredits to fetch.
+     */
+    where: UserCreditsWhereUniqueInput
+  }
+
+  /**
+   * UserCredits findFirst
+   */
+  export type UserCreditsFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserCredits
+     */
+    select?: UserCreditsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UserCredits
+     */
+    omit?: UserCreditsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserCreditsInclude<ExtArgs> | null
+    /**
+     * Filter, which UserCredits to fetch.
+     */
+    where?: UserCreditsWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of UserCredits to fetch.
+     */
+    orderBy?: UserCreditsOrderByWithRelationInput | UserCreditsOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for UserCredits.
+     */
+    cursor?: UserCreditsWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` UserCredits from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` UserCredits.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of UserCredits.
+     */
+    distinct?: UserCreditsScalarFieldEnum | UserCreditsScalarFieldEnum[]
+  }
+
+  /**
+   * UserCredits findFirstOrThrow
+   */
+  export type UserCreditsFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserCredits
+     */
+    select?: UserCreditsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UserCredits
+     */
+    omit?: UserCreditsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserCreditsInclude<ExtArgs> | null
+    /**
+     * Filter, which UserCredits to fetch.
+     */
+    where?: UserCreditsWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of UserCredits to fetch.
+     */
+    orderBy?: UserCreditsOrderByWithRelationInput | UserCreditsOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for UserCredits.
+     */
+    cursor?: UserCreditsWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` UserCredits from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` UserCredits.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of UserCredits.
+     */
+    distinct?: UserCreditsScalarFieldEnum | UserCreditsScalarFieldEnum[]
+  }
+
+  /**
+   * UserCredits findMany
+   */
+  export type UserCreditsFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserCredits
+     */
+    select?: UserCreditsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UserCredits
+     */
+    omit?: UserCreditsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserCreditsInclude<ExtArgs> | null
+    /**
+     * Filter, which UserCredits to fetch.
+     */
+    where?: UserCreditsWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of UserCredits to fetch.
+     */
+    orderBy?: UserCreditsOrderByWithRelationInput | UserCreditsOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing UserCredits.
+     */
+    cursor?: UserCreditsWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` UserCredits from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` UserCredits.
+     */
+    skip?: number
+    distinct?: UserCreditsScalarFieldEnum | UserCreditsScalarFieldEnum[]
+  }
+
+  /**
+   * UserCredits create
+   */
+  export type UserCreditsCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserCredits
+     */
+    select?: UserCreditsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UserCredits
+     */
+    omit?: UserCreditsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserCreditsInclude<ExtArgs> | null
+    /**
+     * The data needed to create a UserCredits.
+     */
+    data: XOR<UserCreditsCreateInput, UserCreditsUncheckedCreateInput>
+  }
+
+  /**
+   * UserCredits createMany
+   */
+  export type UserCreditsCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many UserCredits.
+     */
+    data: UserCreditsCreateManyInput | UserCreditsCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * UserCredits createManyAndReturn
+   */
+  export type UserCreditsCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserCredits
+     */
+    select?: UserCreditsSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the UserCredits
+     */
+    omit?: UserCreditsOmit<ExtArgs> | null
+    /**
+     * The data used to create many UserCredits.
+     */
+    data: UserCreditsCreateManyInput | UserCreditsCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserCreditsIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * UserCredits update
+   */
+  export type UserCreditsUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserCredits
+     */
+    select?: UserCreditsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UserCredits
+     */
+    omit?: UserCreditsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserCreditsInclude<ExtArgs> | null
+    /**
+     * The data needed to update a UserCredits.
+     */
+    data: XOR<UserCreditsUpdateInput, UserCreditsUncheckedUpdateInput>
+    /**
+     * Choose, which UserCredits to update.
+     */
+    where: UserCreditsWhereUniqueInput
+  }
+
+  /**
+   * UserCredits updateMany
+   */
+  export type UserCreditsUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update UserCredits.
+     */
+    data: XOR<UserCreditsUpdateManyMutationInput, UserCreditsUncheckedUpdateManyInput>
+    /**
+     * Filter which UserCredits to update
+     */
+    where?: UserCreditsWhereInput
+    /**
+     * Limit how many UserCredits to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * UserCredits updateManyAndReturn
+   */
+  export type UserCreditsUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserCredits
+     */
+    select?: UserCreditsSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the UserCredits
+     */
+    omit?: UserCreditsOmit<ExtArgs> | null
+    /**
+     * The data used to update UserCredits.
+     */
+    data: XOR<UserCreditsUpdateManyMutationInput, UserCreditsUncheckedUpdateManyInput>
+    /**
+     * Filter which UserCredits to update
+     */
+    where?: UserCreditsWhereInput
+    /**
+     * Limit how many UserCredits to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserCreditsIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * UserCredits upsert
+   */
+  export type UserCreditsUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserCredits
+     */
+    select?: UserCreditsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UserCredits
+     */
+    omit?: UserCreditsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserCreditsInclude<ExtArgs> | null
+    /**
+     * The filter to search for the UserCredits to update in case it exists.
+     */
+    where: UserCreditsWhereUniqueInput
+    /**
+     * In case the UserCredits found by the `where` argument doesn't exist, create a new UserCredits with this data.
+     */
+    create: XOR<UserCreditsCreateInput, UserCreditsUncheckedCreateInput>
+    /**
+     * In case the UserCredits was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<UserCreditsUpdateInput, UserCreditsUncheckedUpdateInput>
+  }
+
+  /**
+   * UserCredits delete
+   */
+  export type UserCreditsDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserCredits
+     */
+    select?: UserCreditsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UserCredits
+     */
+    omit?: UserCreditsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserCreditsInclude<ExtArgs> | null
+    /**
+     * Filter which UserCredits to delete.
+     */
+    where: UserCreditsWhereUniqueInput
+  }
+
+  /**
+   * UserCredits deleteMany
+   */
+  export type UserCreditsDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which UserCredits to delete
+     */
+    where?: UserCreditsWhereInput
+    /**
+     * Limit how many UserCredits to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * UserCredits without action
+   */
+  export type UserCreditsDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserCredits
+     */
+    select?: UserCreditsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UserCredits
+     */
+    omit?: UserCreditsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserCreditsInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model CreditTransaction
+   */
+
+  export type AggregateCreditTransaction = {
+    _count: CreditTransactionCountAggregateOutputType | null
+    _avg: CreditTransactionAvgAggregateOutputType | null
+    _sum: CreditTransactionSumAggregateOutputType | null
+    _min: CreditTransactionMinAggregateOutputType | null
+    _max: CreditTransactionMaxAggregateOutputType | null
+  }
+
+  export type CreditTransactionAvgAggregateOutputType = {
+    amount: number | null
+  }
+
+  export type CreditTransactionSumAggregateOutputType = {
+    amount: number | null
+  }
+
+  export type CreditTransactionMinAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    amount: number | null
+    type: $Enums.CreditTransactionType | null
+    description: string | null
+    featureUsed: string | null
+    createdAt: Date | null
+  }
+
+  export type CreditTransactionMaxAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    amount: number | null
+    type: $Enums.CreditTransactionType | null
+    description: string | null
+    featureUsed: string | null
+    createdAt: Date | null
+  }
+
+  export type CreditTransactionCountAggregateOutputType = {
+    id: number
+    userId: number
+    amount: number
+    type: number
+    description: number
+    featureUsed: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type CreditTransactionAvgAggregateInputType = {
+    amount?: true
+  }
+
+  export type CreditTransactionSumAggregateInputType = {
+    amount?: true
+  }
+
+  export type CreditTransactionMinAggregateInputType = {
+    id?: true
+    userId?: true
+    amount?: true
+    type?: true
+    description?: true
+    featureUsed?: true
+    createdAt?: true
+  }
+
+  export type CreditTransactionMaxAggregateInputType = {
+    id?: true
+    userId?: true
+    amount?: true
+    type?: true
+    description?: true
+    featureUsed?: true
+    createdAt?: true
+  }
+
+  export type CreditTransactionCountAggregateInputType = {
+    id?: true
+    userId?: true
+    amount?: true
+    type?: true
+    description?: true
+    featureUsed?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type CreditTransactionAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which CreditTransaction to aggregate.
+     */
+    where?: CreditTransactionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CreditTransactions to fetch.
+     */
+    orderBy?: CreditTransactionOrderByWithRelationInput | CreditTransactionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: CreditTransactionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CreditTransactions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CreditTransactions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned CreditTransactions
+    **/
+    _count?: true | CreditTransactionCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: CreditTransactionAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: CreditTransactionSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: CreditTransactionMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: CreditTransactionMaxAggregateInputType
+  }
+
+  export type GetCreditTransactionAggregateType<T extends CreditTransactionAggregateArgs> = {
+        [P in keyof T & keyof AggregateCreditTransaction]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateCreditTransaction[P]>
+      : GetScalarType<T[P], AggregateCreditTransaction[P]>
+  }
+
+
+
+
+  export type CreditTransactionGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CreditTransactionWhereInput
+    orderBy?: CreditTransactionOrderByWithAggregationInput | CreditTransactionOrderByWithAggregationInput[]
+    by: CreditTransactionScalarFieldEnum[] | CreditTransactionScalarFieldEnum
+    having?: CreditTransactionScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: CreditTransactionCountAggregateInputType | true
+    _avg?: CreditTransactionAvgAggregateInputType
+    _sum?: CreditTransactionSumAggregateInputType
+    _min?: CreditTransactionMinAggregateInputType
+    _max?: CreditTransactionMaxAggregateInputType
+  }
+
+  export type CreditTransactionGroupByOutputType = {
+    id: string
+    userId: string
+    amount: number
+    type: $Enums.CreditTransactionType
+    description: string
+    featureUsed: string | null
+    createdAt: Date
+    _count: CreditTransactionCountAggregateOutputType | null
+    _avg: CreditTransactionAvgAggregateOutputType | null
+    _sum: CreditTransactionSumAggregateOutputType | null
+    _min: CreditTransactionMinAggregateOutputType | null
+    _max: CreditTransactionMaxAggregateOutputType | null
+  }
+
+  type GetCreditTransactionGroupByPayload<T extends CreditTransactionGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<CreditTransactionGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof CreditTransactionGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], CreditTransactionGroupByOutputType[P]>
+            : GetScalarType<T[P], CreditTransactionGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type CreditTransactionSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    amount?: boolean
+    type?: boolean
+    description?: boolean
+    featureUsed?: boolean
+    createdAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["creditTransaction"]>
+
+  export type CreditTransactionSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    amount?: boolean
+    type?: boolean
+    description?: boolean
+    featureUsed?: boolean
+    createdAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["creditTransaction"]>
+
+  export type CreditTransactionSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    amount?: boolean
+    type?: boolean
+    description?: boolean
+    featureUsed?: boolean
+    createdAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["creditTransaction"]>
+
+  export type CreditTransactionSelectScalar = {
+    id?: boolean
+    userId?: boolean
+    amount?: boolean
+    type?: boolean
+    description?: boolean
+    featureUsed?: boolean
+    createdAt?: boolean
+  }
+
+  export type CreditTransactionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "amount" | "type" | "description" | "featureUsed" | "createdAt", ExtArgs["result"]["creditTransaction"]>
+  export type CreditTransactionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type CreditTransactionIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type CreditTransactionIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $CreditTransactionPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "CreditTransaction"
+    objects: {
+      user: Prisma.$UserPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      userId: string
+      amount: number
+      type: $Enums.CreditTransactionType
+      description: string
+      featureUsed: string | null
+      createdAt: Date
+    }, ExtArgs["result"]["creditTransaction"]>
+    composites: {}
+  }
+
+  type CreditTransactionGetPayload<S extends boolean | null | undefined | CreditTransactionDefaultArgs> = $Result.GetResult<Prisma.$CreditTransactionPayload, S>
+
+  type CreditTransactionCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<CreditTransactionFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: CreditTransactionCountAggregateInputType | true
+    }
+
+  export interface CreditTransactionDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['CreditTransaction'], meta: { name: 'CreditTransaction' } }
+    /**
+     * Find zero or one CreditTransaction that matches the filter.
+     * @param {CreditTransactionFindUniqueArgs} args - Arguments to find a CreditTransaction
+     * @example
+     * // Get one CreditTransaction
+     * const creditTransaction = await prisma.creditTransaction.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends CreditTransactionFindUniqueArgs>(args: SelectSubset<T, CreditTransactionFindUniqueArgs<ExtArgs>>): Prisma__CreditTransactionClient<$Result.GetResult<Prisma.$CreditTransactionPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one CreditTransaction that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {CreditTransactionFindUniqueOrThrowArgs} args - Arguments to find a CreditTransaction
+     * @example
+     * // Get one CreditTransaction
+     * const creditTransaction = await prisma.creditTransaction.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends CreditTransactionFindUniqueOrThrowArgs>(args: SelectSubset<T, CreditTransactionFindUniqueOrThrowArgs<ExtArgs>>): Prisma__CreditTransactionClient<$Result.GetResult<Prisma.$CreditTransactionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first CreditTransaction that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CreditTransactionFindFirstArgs} args - Arguments to find a CreditTransaction
+     * @example
+     * // Get one CreditTransaction
+     * const creditTransaction = await prisma.creditTransaction.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends CreditTransactionFindFirstArgs>(args?: SelectSubset<T, CreditTransactionFindFirstArgs<ExtArgs>>): Prisma__CreditTransactionClient<$Result.GetResult<Prisma.$CreditTransactionPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first CreditTransaction that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CreditTransactionFindFirstOrThrowArgs} args - Arguments to find a CreditTransaction
+     * @example
+     * // Get one CreditTransaction
+     * const creditTransaction = await prisma.creditTransaction.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends CreditTransactionFindFirstOrThrowArgs>(args?: SelectSubset<T, CreditTransactionFindFirstOrThrowArgs<ExtArgs>>): Prisma__CreditTransactionClient<$Result.GetResult<Prisma.$CreditTransactionPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more CreditTransactions that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CreditTransactionFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all CreditTransactions
+     * const creditTransactions = await prisma.creditTransaction.findMany()
+     * 
+     * // Get first 10 CreditTransactions
+     * const creditTransactions = await prisma.creditTransaction.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const creditTransactionWithIdOnly = await prisma.creditTransaction.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends CreditTransactionFindManyArgs>(args?: SelectSubset<T, CreditTransactionFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CreditTransactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a CreditTransaction.
+     * @param {CreditTransactionCreateArgs} args - Arguments to create a CreditTransaction.
+     * @example
+     * // Create one CreditTransaction
+     * const CreditTransaction = await prisma.creditTransaction.create({
+     *   data: {
+     *     // ... data to create a CreditTransaction
+     *   }
+     * })
+     * 
+     */
+    create<T extends CreditTransactionCreateArgs>(args: SelectSubset<T, CreditTransactionCreateArgs<ExtArgs>>): Prisma__CreditTransactionClient<$Result.GetResult<Prisma.$CreditTransactionPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many CreditTransactions.
+     * @param {CreditTransactionCreateManyArgs} args - Arguments to create many CreditTransactions.
+     * @example
+     * // Create many CreditTransactions
+     * const creditTransaction = await prisma.creditTransaction.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends CreditTransactionCreateManyArgs>(args?: SelectSubset<T, CreditTransactionCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many CreditTransactions and returns the data saved in the database.
+     * @param {CreditTransactionCreateManyAndReturnArgs} args - Arguments to create many CreditTransactions.
+     * @example
+     * // Create many CreditTransactions
+     * const creditTransaction = await prisma.creditTransaction.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many CreditTransactions and only return the `id`
+     * const creditTransactionWithIdOnly = await prisma.creditTransaction.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends CreditTransactionCreateManyAndReturnArgs>(args?: SelectSubset<T, CreditTransactionCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CreditTransactionPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a CreditTransaction.
+     * @param {CreditTransactionDeleteArgs} args - Arguments to delete one CreditTransaction.
+     * @example
+     * // Delete one CreditTransaction
+     * const CreditTransaction = await prisma.creditTransaction.delete({
+     *   where: {
+     *     // ... filter to delete one CreditTransaction
+     *   }
+     * })
+     * 
+     */
+    delete<T extends CreditTransactionDeleteArgs>(args: SelectSubset<T, CreditTransactionDeleteArgs<ExtArgs>>): Prisma__CreditTransactionClient<$Result.GetResult<Prisma.$CreditTransactionPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one CreditTransaction.
+     * @param {CreditTransactionUpdateArgs} args - Arguments to update one CreditTransaction.
+     * @example
+     * // Update one CreditTransaction
+     * const creditTransaction = await prisma.creditTransaction.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends CreditTransactionUpdateArgs>(args: SelectSubset<T, CreditTransactionUpdateArgs<ExtArgs>>): Prisma__CreditTransactionClient<$Result.GetResult<Prisma.$CreditTransactionPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more CreditTransactions.
+     * @param {CreditTransactionDeleteManyArgs} args - Arguments to filter CreditTransactions to delete.
+     * @example
+     * // Delete a few CreditTransactions
+     * const { count } = await prisma.creditTransaction.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends CreditTransactionDeleteManyArgs>(args?: SelectSubset<T, CreditTransactionDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more CreditTransactions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CreditTransactionUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many CreditTransactions
+     * const creditTransaction = await prisma.creditTransaction.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends CreditTransactionUpdateManyArgs>(args: SelectSubset<T, CreditTransactionUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more CreditTransactions and returns the data updated in the database.
+     * @param {CreditTransactionUpdateManyAndReturnArgs} args - Arguments to update many CreditTransactions.
+     * @example
+     * // Update many CreditTransactions
+     * const creditTransaction = await prisma.creditTransaction.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more CreditTransactions and only return the `id`
+     * const creditTransactionWithIdOnly = await prisma.creditTransaction.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends CreditTransactionUpdateManyAndReturnArgs>(args: SelectSubset<T, CreditTransactionUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CreditTransactionPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one CreditTransaction.
+     * @param {CreditTransactionUpsertArgs} args - Arguments to update or create a CreditTransaction.
+     * @example
+     * // Update or create a CreditTransaction
+     * const creditTransaction = await prisma.creditTransaction.upsert({
+     *   create: {
+     *     // ... data to create a CreditTransaction
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the CreditTransaction we want to update
+     *   }
+     * })
+     */
+    upsert<T extends CreditTransactionUpsertArgs>(args: SelectSubset<T, CreditTransactionUpsertArgs<ExtArgs>>): Prisma__CreditTransactionClient<$Result.GetResult<Prisma.$CreditTransactionPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of CreditTransactions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CreditTransactionCountArgs} args - Arguments to filter CreditTransactions to count.
+     * @example
+     * // Count the number of CreditTransactions
+     * const count = await prisma.creditTransaction.count({
+     *   where: {
+     *     // ... the filter for the CreditTransactions we want to count
+     *   }
+     * })
+    **/
+    count<T extends CreditTransactionCountArgs>(
+      args?: Subset<T, CreditTransactionCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], CreditTransactionCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a CreditTransaction.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CreditTransactionAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends CreditTransactionAggregateArgs>(args: Subset<T, CreditTransactionAggregateArgs>): Prisma.PrismaPromise<GetCreditTransactionAggregateType<T>>
+
+    /**
+     * Group by CreditTransaction.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CreditTransactionGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends CreditTransactionGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: CreditTransactionGroupByArgs['orderBy'] }
+        : { orderBy?: CreditTransactionGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, CreditTransactionGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetCreditTransactionGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the CreditTransaction model
+   */
+  readonly fields: CreditTransactionFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for CreditTransaction.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__CreditTransactionClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the CreditTransaction model
+   */
+  interface CreditTransactionFieldRefs {
+    readonly id: FieldRef<"CreditTransaction", 'String'>
+    readonly userId: FieldRef<"CreditTransaction", 'String'>
+    readonly amount: FieldRef<"CreditTransaction", 'Int'>
+    readonly type: FieldRef<"CreditTransaction", 'CreditTransactionType'>
+    readonly description: FieldRef<"CreditTransaction", 'String'>
+    readonly featureUsed: FieldRef<"CreditTransaction", 'String'>
+    readonly createdAt: FieldRef<"CreditTransaction", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * CreditTransaction findUnique
+   */
+  export type CreditTransactionFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CreditTransaction
+     */
+    select?: CreditTransactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CreditTransaction
+     */
+    omit?: CreditTransactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CreditTransactionInclude<ExtArgs> | null
+    /**
+     * Filter, which CreditTransaction to fetch.
+     */
+    where: CreditTransactionWhereUniqueInput
+  }
+
+  /**
+   * CreditTransaction findUniqueOrThrow
+   */
+  export type CreditTransactionFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CreditTransaction
+     */
+    select?: CreditTransactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CreditTransaction
+     */
+    omit?: CreditTransactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CreditTransactionInclude<ExtArgs> | null
+    /**
+     * Filter, which CreditTransaction to fetch.
+     */
+    where: CreditTransactionWhereUniqueInput
+  }
+
+  /**
+   * CreditTransaction findFirst
+   */
+  export type CreditTransactionFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CreditTransaction
+     */
+    select?: CreditTransactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CreditTransaction
+     */
+    omit?: CreditTransactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CreditTransactionInclude<ExtArgs> | null
+    /**
+     * Filter, which CreditTransaction to fetch.
+     */
+    where?: CreditTransactionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CreditTransactions to fetch.
+     */
+    orderBy?: CreditTransactionOrderByWithRelationInput | CreditTransactionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for CreditTransactions.
+     */
+    cursor?: CreditTransactionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CreditTransactions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CreditTransactions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of CreditTransactions.
+     */
+    distinct?: CreditTransactionScalarFieldEnum | CreditTransactionScalarFieldEnum[]
+  }
+
+  /**
+   * CreditTransaction findFirstOrThrow
+   */
+  export type CreditTransactionFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CreditTransaction
+     */
+    select?: CreditTransactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CreditTransaction
+     */
+    omit?: CreditTransactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CreditTransactionInclude<ExtArgs> | null
+    /**
+     * Filter, which CreditTransaction to fetch.
+     */
+    where?: CreditTransactionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CreditTransactions to fetch.
+     */
+    orderBy?: CreditTransactionOrderByWithRelationInput | CreditTransactionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for CreditTransactions.
+     */
+    cursor?: CreditTransactionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CreditTransactions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CreditTransactions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of CreditTransactions.
+     */
+    distinct?: CreditTransactionScalarFieldEnum | CreditTransactionScalarFieldEnum[]
+  }
+
+  /**
+   * CreditTransaction findMany
+   */
+  export type CreditTransactionFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CreditTransaction
+     */
+    select?: CreditTransactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CreditTransaction
+     */
+    omit?: CreditTransactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CreditTransactionInclude<ExtArgs> | null
+    /**
+     * Filter, which CreditTransactions to fetch.
+     */
+    where?: CreditTransactionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CreditTransactions to fetch.
+     */
+    orderBy?: CreditTransactionOrderByWithRelationInput | CreditTransactionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing CreditTransactions.
+     */
+    cursor?: CreditTransactionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CreditTransactions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CreditTransactions.
+     */
+    skip?: number
+    distinct?: CreditTransactionScalarFieldEnum | CreditTransactionScalarFieldEnum[]
+  }
+
+  /**
+   * CreditTransaction create
+   */
+  export type CreditTransactionCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CreditTransaction
+     */
+    select?: CreditTransactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CreditTransaction
+     */
+    omit?: CreditTransactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CreditTransactionInclude<ExtArgs> | null
+    /**
+     * The data needed to create a CreditTransaction.
+     */
+    data: XOR<CreditTransactionCreateInput, CreditTransactionUncheckedCreateInput>
+  }
+
+  /**
+   * CreditTransaction createMany
+   */
+  export type CreditTransactionCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many CreditTransactions.
+     */
+    data: CreditTransactionCreateManyInput | CreditTransactionCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * CreditTransaction createManyAndReturn
+   */
+  export type CreditTransactionCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CreditTransaction
+     */
+    select?: CreditTransactionSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the CreditTransaction
+     */
+    omit?: CreditTransactionOmit<ExtArgs> | null
+    /**
+     * The data used to create many CreditTransactions.
+     */
+    data: CreditTransactionCreateManyInput | CreditTransactionCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CreditTransactionIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * CreditTransaction update
+   */
+  export type CreditTransactionUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CreditTransaction
+     */
+    select?: CreditTransactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CreditTransaction
+     */
+    omit?: CreditTransactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CreditTransactionInclude<ExtArgs> | null
+    /**
+     * The data needed to update a CreditTransaction.
+     */
+    data: XOR<CreditTransactionUpdateInput, CreditTransactionUncheckedUpdateInput>
+    /**
+     * Choose, which CreditTransaction to update.
+     */
+    where: CreditTransactionWhereUniqueInput
+  }
+
+  /**
+   * CreditTransaction updateMany
+   */
+  export type CreditTransactionUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update CreditTransactions.
+     */
+    data: XOR<CreditTransactionUpdateManyMutationInput, CreditTransactionUncheckedUpdateManyInput>
+    /**
+     * Filter which CreditTransactions to update
+     */
+    where?: CreditTransactionWhereInput
+    /**
+     * Limit how many CreditTransactions to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * CreditTransaction updateManyAndReturn
+   */
+  export type CreditTransactionUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CreditTransaction
+     */
+    select?: CreditTransactionSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the CreditTransaction
+     */
+    omit?: CreditTransactionOmit<ExtArgs> | null
+    /**
+     * The data used to update CreditTransactions.
+     */
+    data: XOR<CreditTransactionUpdateManyMutationInput, CreditTransactionUncheckedUpdateManyInput>
+    /**
+     * Filter which CreditTransactions to update
+     */
+    where?: CreditTransactionWhereInput
+    /**
+     * Limit how many CreditTransactions to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CreditTransactionIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * CreditTransaction upsert
+   */
+  export type CreditTransactionUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CreditTransaction
+     */
+    select?: CreditTransactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CreditTransaction
+     */
+    omit?: CreditTransactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CreditTransactionInclude<ExtArgs> | null
+    /**
+     * The filter to search for the CreditTransaction to update in case it exists.
+     */
+    where: CreditTransactionWhereUniqueInput
+    /**
+     * In case the CreditTransaction found by the `where` argument doesn't exist, create a new CreditTransaction with this data.
+     */
+    create: XOR<CreditTransactionCreateInput, CreditTransactionUncheckedCreateInput>
+    /**
+     * In case the CreditTransaction was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<CreditTransactionUpdateInput, CreditTransactionUncheckedUpdateInput>
+  }
+
+  /**
+   * CreditTransaction delete
+   */
+  export type CreditTransactionDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CreditTransaction
+     */
+    select?: CreditTransactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CreditTransaction
+     */
+    omit?: CreditTransactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CreditTransactionInclude<ExtArgs> | null
+    /**
+     * Filter which CreditTransaction to delete.
+     */
+    where: CreditTransactionWhereUniqueInput
+  }
+
+  /**
+   * CreditTransaction deleteMany
+   */
+  export type CreditTransactionDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which CreditTransactions to delete
+     */
+    where?: CreditTransactionWhereInput
+    /**
+     * Limit how many CreditTransactions to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * CreditTransaction without action
+   */
+  export type CreditTransactionDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CreditTransaction
+     */
+    select?: CreditTransactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CreditTransaction
+     */
+    omit?: CreditTransactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CreditTransactionInclude<ExtArgs> | null
   }
 
 
@@ -20199,6 +23228,4750 @@ export namespace Prisma {
 
 
   /**
+   * Model PrecisionWeave
+   */
+
+  export type AggregatePrecisionWeave = {
+    _count: PrecisionWeaveCountAggregateOutputType | null
+    _avg: PrecisionWeaveAvgAggregateOutputType | null
+    _sum: PrecisionWeaveSumAggregateOutputType | null
+    _min: PrecisionWeaveMinAggregateOutputType | null
+    _max: PrecisionWeaveMaxAggregateOutputType | null
+  }
+
+  export type PrecisionWeaveAvgAggregateOutputType = {
+    atsScoreBefore: number | null
+    atsScoreAfter: number | null
+  }
+
+  export type PrecisionWeaveSumAggregateOutputType = {
+    atsScoreBefore: number | null
+    atsScoreAfter: number | null
+  }
+
+  export type PrecisionWeaveMinAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    jobTitle: string | null
+    companyName: string | null
+    jobDescription: string | null
+    originalResume: string | null
+    refinedResume: string | null
+    atsScoreBefore: number | null
+    atsScoreAfter: number | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type PrecisionWeaveMaxAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    jobTitle: string | null
+    companyName: string | null
+    jobDescription: string | null
+    originalResume: string | null
+    refinedResume: string | null
+    atsScoreBefore: number | null
+    atsScoreAfter: number | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type PrecisionWeaveCountAggregateOutputType = {
+    id: number
+    userId: number
+    jobTitle: number
+    companyName: number
+    jobDescription: number
+    originalResume: number
+    refinedResume: number
+    atsScoreBefore: number
+    atsScoreAfter: number
+    matchedKeywords: number
+    missingKeywords: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type PrecisionWeaveAvgAggregateInputType = {
+    atsScoreBefore?: true
+    atsScoreAfter?: true
+  }
+
+  export type PrecisionWeaveSumAggregateInputType = {
+    atsScoreBefore?: true
+    atsScoreAfter?: true
+  }
+
+  export type PrecisionWeaveMinAggregateInputType = {
+    id?: true
+    userId?: true
+    jobTitle?: true
+    companyName?: true
+    jobDescription?: true
+    originalResume?: true
+    refinedResume?: true
+    atsScoreBefore?: true
+    atsScoreAfter?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type PrecisionWeaveMaxAggregateInputType = {
+    id?: true
+    userId?: true
+    jobTitle?: true
+    companyName?: true
+    jobDescription?: true
+    originalResume?: true
+    refinedResume?: true
+    atsScoreBefore?: true
+    atsScoreAfter?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type PrecisionWeaveCountAggregateInputType = {
+    id?: true
+    userId?: true
+    jobTitle?: true
+    companyName?: true
+    jobDescription?: true
+    originalResume?: true
+    refinedResume?: true
+    atsScoreBefore?: true
+    atsScoreAfter?: true
+    matchedKeywords?: true
+    missingKeywords?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type PrecisionWeaveAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PrecisionWeave to aggregate.
+     */
+    where?: PrecisionWeaveWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PrecisionWeaves to fetch.
+     */
+    orderBy?: PrecisionWeaveOrderByWithRelationInput | PrecisionWeaveOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: PrecisionWeaveWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PrecisionWeaves from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PrecisionWeaves.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned PrecisionWeaves
+    **/
+    _count?: true | PrecisionWeaveCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: PrecisionWeaveAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: PrecisionWeaveSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: PrecisionWeaveMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: PrecisionWeaveMaxAggregateInputType
+  }
+
+  export type GetPrecisionWeaveAggregateType<T extends PrecisionWeaveAggregateArgs> = {
+        [P in keyof T & keyof AggregatePrecisionWeave]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregatePrecisionWeave[P]>
+      : GetScalarType<T[P], AggregatePrecisionWeave[P]>
+  }
+
+
+
+
+  export type PrecisionWeaveGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PrecisionWeaveWhereInput
+    orderBy?: PrecisionWeaveOrderByWithAggregationInput | PrecisionWeaveOrderByWithAggregationInput[]
+    by: PrecisionWeaveScalarFieldEnum[] | PrecisionWeaveScalarFieldEnum
+    having?: PrecisionWeaveScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: PrecisionWeaveCountAggregateInputType | true
+    _avg?: PrecisionWeaveAvgAggregateInputType
+    _sum?: PrecisionWeaveSumAggregateInputType
+    _min?: PrecisionWeaveMinAggregateInputType
+    _max?: PrecisionWeaveMaxAggregateInputType
+  }
+
+  export type PrecisionWeaveGroupByOutputType = {
+    id: string
+    userId: string
+    jobTitle: string
+    companyName: string
+    jobDescription: string
+    originalResume: string
+    refinedResume: string
+    atsScoreBefore: number | null
+    atsScoreAfter: number | null
+    matchedKeywords: string[]
+    missingKeywords: string[]
+    createdAt: Date
+    updatedAt: Date
+    _count: PrecisionWeaveCountAggregateOutputType | null
+    _avg: PrecisionWeaveAvgAggregateOutputType | null
+    _sum: PrecisionWeaveSumAggregateOutputType | null
+    _min: PrecisionWeaveMinAggregateOutputType | null
+    _max: PrecisionWeaveMaxAggregateOutputType | null
+  }
+
+  type GetPrecisionWeaveGroupByPayload<T extends PrecisionWeaveGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<PrecisionWeaveGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof PrecisionWeaveGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], PrecisionWeaveGroupByOutputType[P]>
+            : GetScalarType<T[P], PrecisionWeaveGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type PrecisionWeaveSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    jobTitle?: boolean
+    companyName?: boolean
+    jobDescription?: boolean
+    originalResume?: boolean
+    refinedResume?: boolean
+    atsScoreBefore?: boolean
+    atsScoreAfter?: boolean
+    matchedKeywords?: boolean
+    missingKeywords?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["precisionWeave"]>
+
+  export type PrecisionWeaveSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    jobTitle?: boolean
+    companyName?: boolean
+    jobDescription?: boolean
+    originalResume?: boolean
+    refinedResume?: boolean
+    atsScoreBefore?: boolean
+    atsScoreAfter?: boolean
+    matchedKeywords?: boolean
+    missingKeywords?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["precisionWeave"]>
+
+  export type PrecisionWeaveSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    jobTitle?: boolean
+    companyName?: boolean
+    jobDescription?: boolean
+    originalResume?: boolean
+    refinedResume?: boolean
+    atsScoreBefore?: boolean
+    atsScoreAfter?: boolean
+    matchedKeywords?: boolean
+    missingKeywords?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["precisionWeave"]>
+
+  export type PrecisionWeaveSelectScalar = {
+    id?: boolean
+    userId?: boolean
+    jobTitle?: boolean
+    companyName?: boolean
+    jobDescription?: boolean
+    originalResume?: boolean
+    refinedResume?: boolean
+    atsScoreBefore?: boolean
+    atsScoreAfter?: boolean
+    matchedKeywords?: boolean
+    missingKeywords?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type PrecisionWeaveOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "jobTitle" | "companyName" | "jobDescription" | "originalResume" | "refinedResume" | "atsScoreBefore" | "atsScoreAfter" | "matchedKeywords" | "missingKeywords" | "createdAt" | "updatedAt", ExtArgs["result"]["precisionWeave"]>
+  export type PrecisionWeaveInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type PrecisionWeaveIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type PrecisionWeaveIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $PrecisionWeavePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "PrecisionWeave"
+    objects: {
+      user: Prisma.$UserPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      userId: string
+      jobTitle: string
+      companyName: string
+      jobDescription: string
+      originalResume: string
+      refinedResume: string
+      atsScoreBefore: number | null
+      atsScoreAfter: number | null
+      matchedKeywords: string[]
+      missingKeywords: string[]
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["precisionWeave"]>
+    composites: {}
+  }
+
+  type PrecisionWeaveGetPayload<S extends boolean | null | undefined | PrecisionWeaveDefaultArgs> = $Result.GetResult<Prisma.$PrecisionWeavePayload, S>
+
+  type PrecisionWeaveCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<PrecisionWeaveFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: PrecisionWeaveCountAggregateInputType | true
+    }
+
+  export interface PrecisionWeaveDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['PrecisionWeave'], meta: { name: 'PrecisionWeave' } }
+    /**
+     * Find zero or one PrecisionWeave that matches the filter.
+     * @param {PrecisionWeaveFindUniqueArgs} args - Arguments to find a PrecisionWeave
+     * @example
+     * // Get one PrecisionWeave
+     * const precisionWeave = await prisma.precisionWeave.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends PrecisionWeaveFindUniqueArgs>(args: SelectSubset<T, PrecisionWeaveFindUniqueArgs<ExtArgs>>): Prisma__PrecisionWeaveClient<$Result.GetResult<Prisma.$PrecisionWeavePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one PrecisionWeave that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {PrecisionWeaveFindUniqueOrThrowArgs} args - Arguments to find a PrecisionWeave
+     * @example
+     * // Get one PrecisionWeave
+     * const precisionWeave = await prisma.precisionWeave.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends PrecisionWeaveFindUniqueOrThrowArgs>(args: SelectSubset<T, PrecisionWeaveFindUniqueOrThrowArgs<ExtArgs>>): Prisma__PrecisionWeaveClient<$Result.GetResult<Prisma.$PrecisionWeavePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first PrecisionWeave that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PrecisionWeaveFindFirstArgs} args - Arguments to find a PrecisionWeave
+     * @example
+     * // Get one PrecisionWeave
+     * const precisionWeave = await prisma.precisionWeave.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends PrecisionWeaveFindFirstArgs>(args?: SelectSubset<T, PrecisionWeaveFindFirstArgs<ExtArgs>>): Prisma__PrecisionWeaveClient<$Result.GetResult<Prisma.$PrecisionWeavePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first PrecisionWeave that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PrecisionWeaveFindFirstOrThrowArgs} args - Arguments to find a PrecisionWeave
+     * @example
+     * // Get one PrecisionWeave
+     * const precisionWeave = await prisma.precisionWeave.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends PrecisionWeaveFindFirstOrThrowArgs>(args?: SelectSubset<T, PrecisionWeaveFindFirstOrThrowArgs<ExtArgs>>): Prisma__PrecisionWeaveClient<$Result.GetResult<Prisma.$PrecisionWeavePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more PrecisionWeaves that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PrecisionWeaveFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all PrecisionWeaves
+     * const precisionWeaves = await prisma.precisionWeave.findMany()
+     * 
+     * // Get first 10 PrecisionWeaves
+     * const precisionWeaves = await prisma.precisionWeave.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const precisionWeaveWithIdOnly = await prisma.precisionWeave.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends PrecisionWeaveFindManyArgs>(args?: SelectSubset<T, PrecisionWeaveFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PrecisionWeavePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a PrecisionWeave.
+     * @param {PrecisionWeaveCreateArgs} args - Arguments to create a PrecisionWeave.
+     * @example
+     * // Create one PrecisionWeave
+     * const PrecisionWeave = await prisma.precisionWeave.create({
+     *   data: {
+     *     // ... data to create a PrecisionWeave
+     *   }
+     * })
+     * 
+     */
+    create<T extends PrecisionWeaveCreateArgs>(args: SelectSubset<T, PrecisionWeaveCreateArgs<ExtArgs>>): Prisma__PrecisionWeaveClient<$Result.GetResult<Prisma.$PrecisionWeavePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many PrecisionWeaves.
+     * @param {PrecisionWeaveCreateManyArgs} args - Arguments to create many PrecisionWeaves.
+     * @example
+     * // Create many PrecisionWeaves
+     * const precisionWeave = await prisma.precisionWeave.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends PrecisionWeaveCreateManyArgs>(args?: SelectSubset<T, PrecisionWeaveCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many PrecisionWeaves and returns the data saved in the database.
+     * @param {PrecisionWeaveCreateManyAndReturnArgs} args - Arguments to create many PrecisionWeaves.
+     * @example
+     * // Create many PrecisionWeaves
+     * const precisionWeave = await prisma.precisionWeave.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many PrecisionWeaves and only return the `id`
+     * const precisionWeaveWithIdOnly = await prisma.precisionWeave.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends PrecisionWeaveCreateManyAndReturnArgs>(args?: SelectSubset<T, PrecisionWeaveCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PrecisionWeavePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a PrecisionWeave.
+     * @param {PrecisionWeaveDeleteArgs} args - Arguments to delete one PrecisionWeave.
+     * @example
+     * // Delete one PrecisionWeave
+     * const PrecisionWeave = await prisma.precisionWeave.delete({
+     *   where: {
+     *     // ... filter to delete one PrecisionWeave
+     *   }
+     * })
+     * 
+     */
+    delete<T extends PrecisionWeaveDeleteArgs>(args: SelectSubset<T, PrecisionWeaveDeleteArgs<ExtArgs>>): Prisma__PrecisionWeaveClient<$Result.GetResult<Prisma.$PrecisionWeavePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one PrecisionWeave.
+     * @param {PrecisionWeaveUpdateArgs} args - Arguments to update one PrecisionWeave.
+     * @example
+     * // Update one PrecisionWeave
+     * const precisionWeave = await prisma.precisionWeave.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends PrecisionWeaveUpdateArgs>(args: SelectSubset<T, PrecisionWeaveUpdateArgs<ExtArgs>>): Prisma__PrecisionWeaveClient<$Result.GetResult<Prisma.$PrecisionWeavePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more PrecisionWeaves.
+     * @param {PrecisionWeaveDeleteManyArgs} args - Arguments to filter PrecisionWeaves to delete.
+     * @example
+     * // Delete a few PrecisionWeaves
+     * const { count } = await prisma.precisionWeave.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends PrecisionWeaveDeleteManyArgs>(args?: SelectSubset<T, PrecisionWeaveDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more PrecisionWeaves.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PrecisionWeaveUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many PrecisionWeaves
+     * const precisionWeave = await prisma.precisionWeave.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends PrecisionWeaveUpdateManyArgs>(args: SelectSubset<T, PrecisionWeaveUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more PrecisionWeaves and returns the data updated in the database.
+     * @param {PrecisionWeaveUpdateManyAndReturnArgs} args - Arguments to update many PrecisionWeaves.
+     * @example
+     * // Update many PrecisionWeaves
+     * const precisionWeave = await prisma.precisionWeave.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more PrecisionWeaves and only return the `id`
+     * const precisionWeaveWithIdOnly = await prisma.precisionWeave.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends PrecisionWeaveUpdateManyAndReturnArgs>(args: SelectSubset<T, PrecisionWeaveUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PrecisionWeavePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one PrecisionWeave.
+     * @param {PrecisionWeaveUpsertArgs} args - Arguments to update or create a PrecisionWeave.
+     * @example
+     * // Update or create a PrecisionWeave
+     * const precisionWeave = await prisma.precisionWeave.upsert({
+     *   create: {
+     *     // ... data to create a PrecisionWeave
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the PrecisionWeave we want to update
+     *   }
+     * })
+     */
+    upsert<T extends PrecisionWeaveUpsertArgs>(args: SelectSubset<T, PrecisionWeaveUpsertArgs<ExtArgs>>): Prisma__PrecisionWeaveClient<$Result.GetResult<Prisma.$PrecisionWeavePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of PrecisionWeaves.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PrecisionWeaveCountArgs} args - Arguments to filter PrecisionWeaves to count.
+     * @example
+     * // Count the number of PrecisionWeaves
+     * const count = await prisma.precisionWeave.count({
+     *   where: {
+     *     // ... the filter for the PrecisionWeaves we want to count
+     *   }
+     * })
+    **/
+    count<T extends PrecisionWeaveCountArgs>(
+      args?: Subset<T, PrecisionWeaveCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], PrecisionWeaveCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a PrecisionWeave.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PrecisionWeaveAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends PrecisionWeaveAggregateArgs>(args: Subset<T, PrecisionWeaveAggregateArgs>): Prisma.PrismaPromise<GetPrecisionWeaveAggregateType<T>>
+
+    /**
+     * Group by PrecisionWeave.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PrecisionWeaveGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends PrecisionWeaveGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: PrecisionWeaveGroupByArgs['orderBy'] }
+        : { orderBy?: PrecisionWeaveGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, PrecisionWeaveGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetPrecisionWeaveGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the PrecisionWeave model
+   */
+  readonly fields: PrecisionWeaveFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for PrecisionWeave.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__PrecisionWeaveClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the PrecisionWeave model
+   */
+  interface PrecisionWeaveFieldRefs {
+    readonly id: FieldRef<"PrecisionWeave", 'String'>
+    readonly userId: FieldRef<"PrecisionWeave", 'String'>
+    readonly jobTitle: FieldRef<"PrecisionWeave", 'String'>
+    readonly companyName: FieldRef<"PrecisionWeave", 'String'>
+    readonly jobDescription: FieldRef<"PrecisionWeave", 'String'>
+    readonly originalResume: FieldRef<"PrecisionWeave", 'String'>
+    readonly refinedResume: FieldRef<"PrecisionWeave", 'String'>
+    readonly atsScoreBefore: FieldRef<"PrecisionWeave", 'Float'>
+    readonly atsScoreAfter: FieldRef<"PrecisionWeave", 'Float'>
+    readonly matchedKeywords: FieldRef<"PrecisionWeave", 'String[]'>
+    readonly missingKeywords: FieldRef<"PrecisionWeave", 'String[]'>
+    readonly createdAt: FieldRef<"PrecisionWeave", 'DateTime'>
+    readonly updatedAt: FieldRef<"PrecisionWeave", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * PrecisionWeave findUnique
+   */
+  export type PrecisionWeaveFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PrecisionWeave
+     */
+    select?: PrecisionWeaveSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PrecisionWeave
+     */
+    omit?: PrecisionWeaveOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PrecisionWeaveInclude<ExtArgs> | null
+    /**
+     * Filter, which PrecisionWeave to fetch.
+     */
+    where: PrecisionWeaveWhereUniqueInput
+  }
+
+  /**
+   * PrecisionWeave findUniqueOrThrow
+   */
+  export type PrecisionWeaveFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PrecisionWeave
+     */
+    select?: PrecisionWeaveSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PrecisionWeave
+     */
+    omit?: PrecisionWeaveOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PrecisionWeaveInclude<ExtArgs> | null
+    /**
+     * Filter, which PrecisionWeave to fetch.
+     */
+    where: PrecisionWeaveWhereUniqueInput
+  }
+
+  /**
+   * PrecisionWeave findFirst
+   */
+  export type PrecisionWeaveFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PrecisionWeave
+     */
+    select?: PrecisionWeaveSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PrecisionWeave
+     */
+    omit?: PrecisionWeaveOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PrecisionWeaveInclude<ExtArgs> | null
+    /**
+     * Filter, which PrecisionWeave to fetch.
+     */
+    where?: PrecisionWeaveWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PrecisionWeaves to fetch.
+     */
+    orderBy?: PrecisionWeaveOrderByWithRelationInput | PrecisionWeaveOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PrecisionWeaves.
+     */
+    cursor?: PrecisionWeaveWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PrecisionWeaves from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PrecisionWeaves.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PrecisionWeaves.
+     */
+    distinct?: PrecisionWeaveScalarFieldEnum | PrecisionWeaveScalarFieldEnum[]
+  }
+
+  /**
+   * PrecisionWeave findFirstOrThrow
+   */
+  export type PrecisionWeaveFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PrecisionWeave
+     */
+    select?: PrecisionWeaveSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PrecisionWeave
+     */
+    omit?: PrecisionWeaveOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PrecisionWeaveInclude<ExtArgs> | null
+    /**
+     * Filter, which PrecisionWeave to fetch.
+     */
+    where?: PrecisionWeaveWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PrecisionWeaves to fetch.
+     */
+    orderBy?: PrecisionWeaveOrderByWithRelationInput | PrecisionWeaveOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PrecisionWeaves.
+     */
+    cursor?: PrecisionWeaveWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PrecisionWeaves from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PrecisionWeaves.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PrecisionWeaves.
+     */
+    distinct?: PrecisionWeaveScalarFieldEnum | PrecisionWeaveScalarFieldEnum[]
+  }
+
+  /**
+   * PrecisionWeave findMany
+   */
+  export type PrecisionWeaveFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PrecisionWeave
+     */
+    select?: PrecisionWeaveSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PrecisionWeave
+     */
+    omit?: PrecisionWeaveOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PrecisionWeaveInclude<ExtArgs> | null
+    /**
+     * Filter, which PrecisionWeaves to fetch.
+     */
+    where?: PrecisionWeaveWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PrecisionWeaves to fetch.
+     */
+    orderBy?: PrecisionWeaveOrderByWithRelationInput | PrecisionWeaveOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing PrecisionWeaves.
+     */
+    cursor?: PrecisionWeaveWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PrecisionWeaves from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PrecisionWeaves.
+     */
+    skip?: number
+    distinct?: PrecisionWeaveScalarFieldEnum | PrecisionWeaveScalarFieldEnum[]
+  }
+
+  /**
+   * PrecisionWeave create
+   */
+  export type PrecisionWeaveCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PrecisionWeave
+     */
+    select?: PrecisionWeaveSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PrecisionWeave
+     */
+    omit?: PrecisionWeaveOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PrecisionWeaveInclude<ExtArgs> | null
+    /**
+     * The data needed to create a PrecisionWeave.
+     */
+    data: XOR<PrecisionWeaveCreateInput, PrecisionWeaveUncheckedCreateInput>
+  }
+
+  /**
+   * PrecisionWeave createMany
+   */
+  export type PrecisionWeaveCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many PrecisionWeaves.
+     */
+    data: PrecisionWeaveCreateManyInput | PrecisionWeaveCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * PrecisionWeave createManyAndReturn
+   */
+  export type PrecisionWeaveCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PrecisionWeave
+     */
+    select?: PrecisionWeaveSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the PrecisionWeave
+     */
+    omit?: PrecisionWeaveOmit<ExtArgs> | null
+    /**
+     * The data used to create many PrecisionWeaves.
+     */
+    data: PrecisionWeaveCreateManyInput | PrecisionWeaveCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PrecisionWeaveIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * PrecisionWeave update
+   */
+  export type PrecisionWeaveUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PrecisionWeave
+     */
+    select?: PrecisionWeaveSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PrecisionWeave
+     */
+    omit?: PrecisionWeaveOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PrecisionWeaveInclude<ExtArgs> | null
+    /**
+     * The data needed to update a PrecisionWeave.
+     */
+    data: XOR<PrecisionWeaveUpdateInput, PrecisionWeaveUncheckedUpdateInput>
+    /**
+     * Choose, which PrecisionWeave to update.
+     */
+    where: PrecisionWeaveWhereUniqueInput
+  }
+
+  /**
+   * PrecisionWeave updateMany
+   */
+  export type PrecisionWeaveUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update PrecisionWeaves.
+     */
+    data: XOR<PrecisionWeaveUpdateManyMutationInput, PrecisionWeaveUncheckedUpdateManyInput>
+    /**
+     * Filter which PrecisionWeaves to update
+     */
+    where?: PrecisionWeaveWhereInput
+    /**
+     * Limit how many PrecisionWeaves to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * PrecisionWeave updateManyAndReturn
+   */
+  export type PrecisionWeaveUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PrecisionWeave
+     */
+    select?: PrecisionWeaveSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the PrecisionWeave
+     */
+    omit?: PrecisionWeaveOmit<ExtArgs> | null
+    /**
+     * The data used to update PrecisionWeaves.
+     */
+    data: XOR<PrecisionWeaveUpdateManyMutationInput, PrecisionWeaveUncheckedUpdateManyInput>
+    /**
+     * Filter which PrecisionWeaves to update
+     */
+    where?: PrecisionWeaveWhereInput
+    /**
+     * Limit how many PrecisionWeaves to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PrecisionWeaveIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * PrecisionWeave upsert
+   */
+  export type PrecisionWeaveUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PrecisionWeave
+     */
+    select?: PrecisionWeaveSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PrecisionWeave
+     */
+    omit?: PrecisionWeaveOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PrecisionWeaveInclude<ExtArgs> | null
+    /**
+     * The filter to search for the PrecisionWeave to update in case it exists.
+     */
+    where: PrecisionWeaveWhereUniqueInput
+    /**
+     * In case the PrecisionWeave found by the `where` argument doesn't exist, create a new PrecisionWeave with this data.
+     */
+    create: XOR<PrecisionWeaveCreateInput, PrecisionWeaveUncheckedCreateInput>
+    /**
+     * In case the PrecisionWeave was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<PrecisionWeaveUpdateInput, PrecisionWeaveUncheckedUpdateInput>
+  }
+
+  /**
+   * PrecisionWeave delete
+   */
+  export type PrecisionWeaveDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PrecisionWeave
+     */
+    select?: PrecisionWeaveSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PrecisionWeave
+     */
+    omit?: PrecisionWeaveOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PrecisionWeaveInclude<ExtArgs> | null
+    /**
+     * Filter which PrecisionWeave to delete.
+     */
+    where: PrecisionWeaveWhereUniqueInput
+  }
+
+  /**
+   * PrecisionWeave deleteMany
+   */
+  export type PrecisionWeaveDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PrecisionWeaves to delete
+     */
+    where?: PrecisionWeaveWhereInput
+    /**
+     * Limit how many PrecisionWeaves to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * PrecisionWeave without action
+   */
+  export type PrecisionWeaveDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PrecisionWeave
+     */
+    select?: PrecisionWeaveSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PrecisionWeave
+     */
+    omit?: PrecisionWeaveOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PrecisionWeaveInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model CareerRoadmap
+   */
+
+  export type AggregateCareerRoadmap = {
+    _count: CareerRoadmapCountAggregateOutputType | null
+    _avg: CareerRoadmapAvgAggregateOutputType | null
+    _sum: CareerRoadmapSumAggregateOutputType | null
+    _min: CareerRoadmapMinAggregateOutputType | null
+    _max: CareerRoadmapMaxAggregateOutputType | null
+  }
+
+  export type CareerRoadmapAvgAggregateOutputType = {
+    timelineMonths: number | null
+    overallProgress: number | null
+  }
+
+  export type CareerRoadmapSumAggregateOutputType = {
+    timelineMonths: number | null
+    overallProgress: number | null
+  }
+
+  export type CareerRoadmapMinAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    currentRole: string | null
+    targetRole: string | null
+    timelineMonths: number | null
+    overallProgress: number | null
+    successPrediction: string | null
+    lastUpdated: Date | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type CareerRoadmapMaxAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    currentRole: string | null
+    targetRole: string | null
+    timelineMonths: number | null
+    overallProgress: number | null
+    successPrediction: string | null
+    lastUpdated: Date | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type CareerRoadmapCountAggregateOutputType = {
+    id: number
+    userId: number
+    currentRole: number
+    targetRole: number
+    timelineMonths: number
+    skillGaps: number
+    roadmapSteps: number
+    overallProgress: number
+    completedSkills: number
+    radarData: number
+    weeklyFocusNow: number
+    successPrediction: number
+    lastUpdated: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type CareerRoadmapAvgAggregateInputType = {
+    timelineMonths?: true
+    overallProgress?: true
+  }
+
+  export type CareerRoadmapSumAggregateInputType = {
+    timelineMonths?: true
+    overallProgress?: true
+  }
+
+  export type CareerRoadmapMinAggregateInputType = {
+    id?: true
+    userId?: true
+    currentRole?: true
+    targetRole?: true
+    timelineMonths?: true
+    overallProgress?: true
+    successPrediction?: true
+    lastUpdated?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type CareerRoadmapMaxAggregateInputType = {
+    id?: true
+    userId?: true
+    currentRole?: true
+    targetRole?: true
+    timelineMonths?: true
+    overallProgress?: true
+    successPrediction?: true
+    lastUpdated?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type CareerRoadmapCountAggregateInputType = {
+    id?: true
+    userId?: true
+    currentRole?: true
+    targetRole?: true
+    timelineMonths?: true
+    skillGaps?: true
+    roadmapSteps?: true
+    overallProgress?: true
+    completedSkills?: true
+    radarData?: true
+    weeklyFocusNow?: true
+    successPrediction?: true
+    lastUpdated?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type CareerRoadmapAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which CareerRoadmap to aggregate.
+     */
+    where?: CareerRoadmapWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CareerRoadmaps to fetch.
+     */
+    orderBy?: CareerRoadmapOrderByWithRelationInput | CareerRoadmapOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: CareerRoadmapWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CareerRoadmaps from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CareerRoadmaps.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned CareerRoadmaps
+    **/
+    _count?: true | CareerRoadmapCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: CareerRoadmapAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: CareerRoadmapSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: CareerRoadmapMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: CareerRoadmapMaxAggregateInputType
+  }
+
+  export type GetCareerRoadmapAggregateType<T extends CareerRoadmapAggregateArgs> = {
+        [P in keyof T & keyof AggregateCareerRoadmap]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateCareerRoadmap[P]>
+      : GetScalarType<T[P], AggregateCareerRoadmap[P]>
+  }
+
+
+
+
+  export type CareerRoadmapGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CareerRoadmapWhereInput
+    orderBy?: CareerRoadmapOrderByWithAggregationInput | CareerRoadmapOrderByWithAggregationInput[]
+    by: CareerRoadmapScalarFieldEnum[] | CareerRoadmapScalarFieldEnum
+    having?: CareerRoadmapScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: CareerRoadmapCountAggregateInputType | true
+    _avg?: CareerRoadmapAvgAggregateInputType
+    _sum?: CareerRoadmapSumAggregateInputType
+    _min?: CareerRoadmapMinAggregateInputType
+    _max?: CareerRoadmapMaxAggregateInputType
+  }
+
+  export type CareerRoadmapGroupByOutputType = {
+    id: string
+    userId: string
+    currentRole: string
+    targetRole: string
+    timelineMonths: number
+    skillGaps: JsonValue[]
+    roadmapSteps: JsonValue[]
+    overallProgress: number
+    completedSkills: string[]
+    radarData: JsonValue | null
+    weeklyFocusNow: string[]
+    successPrediction: string | null
+    lastUpdated: Date
+    createdAt: Date
+    updatedAt: Date
+    _count: CareerRoadmapCountAggregateOutputType | null
+    _avg: CareerRoadmapAvgAggregateOutputType | null
+    _sum: CareerRoadmapSumAggregateOutputType | null
+    _min: CareerRoadmapMinAggregateOutputType | null
+    _max: CareerRoadmapMaxAggregateOutputType | null
+  }
+
+  type GetCareerRoadmapGroupByPayload<T extends CareerRoadmapGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<CareerRoadmapGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof CareerRoadmapGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], CareerRoadmapGroupByOutputType[P]>
+            : GetScalarType<T[P], CareerRoadmapGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type CareerRoadmapSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    currentRole?: boolean
+    targetRole?: boolean
+    timelineMonths?: boolean
+    skillGaps?: boolean
+    roadmapSteps?: boolean
+    overallProgress?: boolean
+    completedSkills?: boolean
+    radarData?: boolean
+    weeklyFocusNow?: boolean
+    successPrediction?: boolean
+    lastUpdated?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["careerRoadmap"]>
+
+  export type CareerRoadmapSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    currentRole?: boolean
+    targetRole?: boolean
+    timelineMonths?: boolean
+    skillGaps?: boolean
+    roadmapSteps?: boolean
+    overallProgress?: boolean
+    completedSkills?: boolean
+    radarData?: boolean
+    weeklyFocusNow?: boolean
+    successPrediction?: boolean
+    lastUpdated?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["careerRoadmap"]>
+
+  export type CareerRoadmapSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    currentRole?: boolean
+    targetRole?: boolean
+    timelineMonths?: boolean
+    skillGaps?: boolean
+    roadmapSteps?: boolean
+    overallProgress?: boolean
+    completedSkills?: boolean
+    radarData?: boolean
+    weeklyFocusNow?: boolean
+    successPrediction?: boolean
+    lastUpdated?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["careerRoadmap"]>
+
+  export type CareerRoadmapSelectScalar = {
+    id?: boolean
+    userId?: boolean
+    currentRole?: boolean
+    targetRole?: boolean
+    timelineMonths?: boolean
+    skillGaps?: boolean
+    roadmapSteps?: boolean
+    overallProgress?: boolean
+    completedSkills?: boolean
+    radarData?: boolean
+    weeklyFocusNow?: boolean
+    successPrediction?: boolean
+    lastUpdated?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type CareerRoadmapOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "currentRole" | "targetRole" | "timelineMonths" | "skillGaps" | "roadmapSteps" | "overallProgress" | "completedSkills" | "radarData" | "weeklyFocusNow" | "successPrediction" | "lastUpdated" | "createdAt" | "updatedAt", ExtArgs["result"]["careerRoadmap"]>
+  export type CareerRoadmapInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type CareerRoadmapIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type CareerRoadmapIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $CareerRoadmapPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "CareerRoadmap"
+    objects: {
+      user: Prisma.$UserPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      userId: string
+      currentRole: string
+      targetRole: string
+      timelineMonths: number
+      skillGaps: Prisma.JsonValue[]
+      roadmapSteps: Prisma.JsonValue[]
+      overallProgress: number
+      completedSkills: string[]
+      radarData: Prisma.JsonValue | null
+      weeklyFocusNow: string[]
+      successPrediction: string | null
+      lastUpdated: Date
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["careerRoadmap"]>
+    composites: {}
+  }
+
+  type CareerRoadmapGetPayload<S extends boolean | null | undefined | CareerRoadmapDefaultArgs> = $Result.GetResult<Prisma.$CareerRoadmapPayload, S>
+
+  type CareerRoadmapCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<CareerRoadmapFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: CareerRoadmapCountAggregateInputType | true
+    }
+
+  export interface CareerRoadmapDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['CareerRoadmap'], meta: { name: 'CareerRoadmap' } }
+    /**
+     * Find zero or one CareerRoadmap that matches the filter.
+     * @param {CareerRoadmapFindUniqueArgs} args - Arguments to find a CareerRoadmap
+     * @example
+     * // Get one CareerRoadmap
+     * const careerRoadmap = await prisma.careerRoadmap.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends CareerRoadmapFindUniqueArgs>(args: SelectSubset<T, CareerRoadmapFindUniqueArgs<ExtArgs>>): Prisma__CareerRoadmapClient<$Result.GetResult<Prisma.$CareerRoadmapPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one CareerRoadmap that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {CareerRoadmapFindUniqueOrThrowArgs} args - Arguments to find a CareerRoadmap
+     * @example
+     * // Get one CareerRoadmap
+     * const careerRoadmap = await prisma.careerRoadmap.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends CareerRoadmapFindUniqueOrThrowArgs>(args: SelectSubset<T, CareerRoadmapFindUniqueOrThrowArgs<ExtArgs>>): Prisma__CareerRoadmapClient<$Result.GetResult<Prisma.$CareerRoadmapPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first CareerRoadmap that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CareerRoadmapFindFirstArgs} args - Arguments to find a CareerRoadmap
+     * @example
+     * // Get one CareerRoadmap
+     * const careerRoadmap = await prisma.careerRoadmap.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends CareerRoadmapFindFirstArgs>(args?: SelectSubset<T, CareerRoadmapFindFirstArgs<ExtArgs>>): Prisma__CareerRoadmapClient<$Result.GetResult<Prisma.$CareerRoadmapPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first CareerRoadmap that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CareerRoadmapFindFirstOrThrowArgs} args - Arguments to find a CareerRoadmap
+     * @example
+     * // Get one CareerRoadmap
+     * const careerRoadmap = await prisma.careerRoadmap.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends CareerRoadmapFindFirstOrThrowArgs>(args?: SelectSubset<T, CareerRoadmapFindFirstOrThrowArgs<ExtArgs>>): Prisma__CareerRoadmapClient<$Result.GetResult<Prisma.$CareerRoadmapPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more CareerRoadmaps that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CareerRoadmapFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all CareerRoadmaps
+     * const careerRoadmaps = await prisma.careerRoadmap.findMany()
+     * 
+     * // Get first 10 CareerRoadmaps
+     * const careerRoadmaps = await prisma.careerRoadmap.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const careerRoadmapWithIdOnly = await prisma.careerRoadmap.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends CareerRoadmapFindManyArgs>(args?: SelectSubset<T, CareerRoadmapFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CareerRoadmapPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a CareerRoadmap.
+     * @param {CareerRoadmapCreateArgs} args - Arguments to create a CareerRoadmap.
+     * @example
+     * // Create one CareerRoadmap
+     * const CareerRoadmap = await prisma.careerRoadmap.create({
+     *   data: {
+     *     // ... data to create a CareerRoadmap
+     *   }
+     * })
+     * 
+     */
+    create<T extends CareerRoadmapCreateArgs>(args: SelectSubset<T, CareerRoadmapCreateArgs<ExtArgs>>): Prisma__CareerRoadmapClient<$Result.GetResult<Prisma.$CareerRoadmapPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many CareerRoadmaps.
+     * @param {CareerRoadmapCreateManyArgs} args - Arguments to create many CareerRoadmaps.
+     * @example
+     * // Create many CareerRoadmaps
+     * const careerRoadmap = await prisma.careerRoadmap.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends CareerRoadmapCreateManyArgs>(args?: SelectSubset<T, CareerRoadmapCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many CareerRoadmaps and returns the data saved in the database.
+     * @param {CareerRoadmapCreateManyAndReturnArgs} args - Arguments to create many CareerRoadmaps.
+     * @example
+     * // Create many CareerRoadmaps
+     * const careerRoadmap = await prisma.careerRoadmap.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many CareerRoadmaps and only return the `id`
+     * const careerRoadmapWithIdOnly = await prisma.careerRoadmap.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends CareerRoadmapCreateManyAndReturnArgs>(args?: SelectSubset<T, CareerRoadmapCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CareerRoadmapPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a CareerRoadmap.
+     * @param {CareerRoadmapDeleteArgs} args - Arguments to delete one CareerRoadmap.
+     * @example
+     * // Delete one CareerRoadmap
+     * const CareerRoadmap = await prisma.careerRoadmap.delete({
+     *   where: {
+     *     // ... filter to delete one CareerRoadmap
+     *   }
+     * })
+     * 
+     */
+    delete<T extends CareerRoadmapDeleteArgs>(args: SelectSubset<T, CareerRoadmapDeleteArgs<ExtArgs>>): Prisma__CareerRoadmapClient<$Result.GetResult<Prisma.$CareerRoadmapPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one CareerRoadmap.
+     * @param {CareerRoadmapUpdateArgs} args - Arguments to update one CareerRoadmap.
+     * @example
+     * // Update one CareerRoadmap
+     * const careerRoadmap = await prisma.careerRoadmap.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends CareerRoadmapUpdateArgs>(args: SelectSubset<T, CareerRoadmapUpdateArgs<ExtArgs>>): Prisma__CareerRoadmapClient<$Result.GetResult<Prisma.$CareerRoadmapPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more CareerRoadmaps.
+     * @param {CareerRoadmapDeleteManyArgs} args - Arguments to filter CareerRoadmaps to delete.
+     * @example
+     * // Delete a few CareerRoadmaps
+     * const { count } = await prisma.careerRoadmap.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends CareerRoadmapDeleteManyArgs>(args?: SelectSubset<T, CareerRoadmapDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more CareerRoadmaps.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CareerRoadmapUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many CareerRoadmaps
+     * const careerRoadmap = await prisma.careerRoadmap.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends CareerRoadmapUpdateManyArgs>(args: SelectSubset<T, CareerRoadmapUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more CareerRoadmaps and returns the data updated in the database.
+     * @param {CareerRoadmapUpdateManyAndReturnArgs} args - Arguments to update many CareerRoadmaps.
+     * @example
+     * // Update many CareerRoadmaps
+     * const careerRoadmap = await prisma.careerRoadmap.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more CareerRoadmaps and only return the `id`
+     * const careerRoadmapWithIdOnly = await prisma.careerRoadmap.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends CareerRoadmapUpdateManyAndReturnArgs>(args: SelectSubset<T, CareerRoadmapUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CareerRoadmapPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one CareerRoadmap.
+     * @param {CareerRoadmapUpsertArgs} args - Arguments to update or create a CareerRoadmap.
+     * @example
+     * // Update or create a CareerRoadmap
+     * const careerRoadmap = await prisma.careerRoadmap.upsert({
+     *   create: {
+     *     // ... data to create a CareerRoadmap
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the CareerRoadmap we want to update
+     *   }
+     * })
+     */
+    upsert<T extends CareerRoadmapUpsertArgs>(args: SelectSubset<T, CareerRoadmapUpsertArgs<ExtArgs>>): Prisma__CareerRoadmapClient<$Result.GetResult<Prisma.$CareerRoadmapPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of CareerRoadmaps.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CareerRoadmapCountArgs} args - Arguments to filter CareerRoadmaps to count.
+     * @example
+     * // Count the number of CareerRoadmaps
+     * const count = await prisma.careerRoadmap.count({
+     *   where: {
+     *     // ... the filter for the CareerRoadmaps we want to count
+     *   }
+     * })
+    **/
+    count<T extends CareerRoadmapCountArgs>(
+      args?: Subset<T, CareerRoadmapCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], CareerRoadmapCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a CareerRoadmap.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CareerRoadmapAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends CareerRoadmapAggregateArgs>(args: Subset<T, CareerRoadmapAggregateArgs>): Prisma.PrismaPromise<GetCareerRoadmapAggregateType<T>>
+
+    /**
+     * Group by CareerRoadmap.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CareerRoadmapGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends CareerRoadmapGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: CareerRoadmapGroupByArgs['orderBy'] }
+        : { orderBy?: CareerRoadmapGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, CareerRoadmapGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetCareerRoadmapGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the CareerRoadmap model
+   */
+  readonly fields: CareerRoadmapFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for CareerRoadmap.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__CareerRoadmapClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the CareerRoadmap model
+   */
+  interface CareerRoadmapFieldRefs {
+    readonly id: FieldRef<"CareerRoadmap", 'String'>
+    readonly userId: FieldRef<"CareerRoadmap", 'String'>
+    readonly currentRole: FieldRef<"CareerRoadmap", 'String'>
+    readonly targetRole: FieldRef<"CareerRoadmap", 'String'>
+    readonly timelineMonths: FieldRef<"CareerRoadmap", 'Int'>
+    readonly skillGaps: FieldRef<"CareerRoadmap", 'Json[]'>
+    readonly roadmapSteps: FieldRef<"CareerRoadmap", 'Json[]'>
+    readonly overallProgress: FieldRef<"CareerRoadmap", 'Float'>
+    readonly completedSkills: FieldRef<"CareerRoadmap", 'String[]'>
+    readonly radarData: FieldRef<"CareerRoadmap", 'Json'>
+    readonly weeklyFocusNow: FieldRef<"CareerRoadmap", 'String[]'>
+    readonly successPrediction: FieldRef<"CareerRoadmap", 'String'>
+    readonly lastUpdated: FieldRef<"CareerRoadmap", 'DateTime'>
+    readonly createdAt: FieldRef<"CareerRoadmap", 'DateTime'>
+    readonly updatedAt: FieldRef<"CareerRoadmap", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * CareerRoadmap findUnique
+   */
+  export type CareerRoadmapFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CareerRoadmap
+     */
+    select?: CareerRoadmapSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CareerRoadmap
+     */
+    omit?: CareerRoadmapOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CareerRoadmapInclude<ExtArgs> | null
+    /**
+     * Filter, which CareerRoadmap to fetch.
+     */
+    where: CareerRoadmapWhereUniqueInput
+  }
+
+  /**
+   * CareerRoadmap findUniqueOrThrow
+   */
+  export type CareerRoadmapFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CareerRoadmap
+     */
+    select?: CareerRoadmapSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CareerRoadmap
+     */
+    omit?: CareerRoadmapOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CareerRoadmapInclude<ExtArgs> | null
+    /**
+     * Filter, which CareerRoadmap to fetch.
+     */
+    where: CareerRoadmapWhereUniqueInput
+  }
+
+  /**
+   * CareerRoadmap findFirst
+   */
+  export type CareerRoadmapFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CareerRoadmap
+     */
+    select?: CareerRoadmapSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CareerRoadmap
+     */
+    omit?: CareerRoadmapOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CareerRoadmapInclude<ExtArgs> | null
+    /**
+     * Filter, which CareerRoadmap to fetch.
+     */
+    where?: CareerRoadmapWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CareerRoadmaps to fetch.
+     */
+    orderBy?: CareerRoadmapOrderByWithRelationInput | CareerRoadmapOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for CareerRoadmaps.
+     */
+    cursor?: CareerRoadmapWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CareerRoadmaps from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CareerRoadmaps.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of CareerRoadmaps.
+     */
+    distinct?: CareerRoadmapScalarFieldEnum | CareerRoadmapScalarFieldEnum[]
+  }
+
+  /**
+   * CareerRoadmap findFirstOrThrow
+   */
+  export type CareerRoadmapFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CareerRoadmap
+     */
+    select?: CareerRoadmapSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CareerRoadmap
+     */
+    omit?: CareerRoadmapOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CareerRoadmapInclude<ExtArgs> | null
+    /**
+     * Filter, which CareerRoadmap to fetch.
+     */
+    where?: CareerRoadmapWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CareerRoadmaps to fetch.
+     */
+    orderBy?: CareerRoadmapOrderByWithRelationInput | CareerRoadmapOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for CareerRoadmaps.
+     */
+    cursor?: CareerRoadmapWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CareerRoadmaps from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CareerRoadmaps.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of CareerRoadmaps.
+     */
+    distinct?: CareerRoadmapScalarFieldEnum | CareerRoadmapScalarFieldEnum[]
+  }
+
+  /**
+   * CareerRoadmap findMany
+   */
+  export type CareerRoadmapFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CareerRoadmap
+     */
+    select?: CareerRoadmapSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CareerRoadmap
+     */
+    omit?: CareerRoadmapOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CareerRoadmapInclude<ExtArgs> | null
+    /**
+     * Filter, which CareerRoadmaps to fetch.
+     */
+    where?: CareerRoadmapWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CareerRoadmaps to fetch.
+     */
+    orderBy?: CareerRoadmapOrderByWithRelationInput | CareerRoadmapOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing CareerRoadmaps.
+     */
+    cursor?: CareerRoadmapWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CareerRoadmaps from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CareerRoadmaps.
+     */
+    skip?: number
+    distinct?: CareerRoadmapScalarFieldEnum | CareerRoadmapScalarFieldEnum[]
+  }
+
+  /**
+   * CareerRoadmap create
+   */
+  export type CareerRoadmapCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CareerRoadmap
+     */
+    select?: CareerRoadmapSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CareerRoadmap
+     */
+    omit?: CareerRoadmapOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CareerRoadmapInclude<ExtArgs> | null
+    /**
+     * The data needed to create a CareerRoadmap.
+     */
+    data: XOR<CareerRoadmapCreateInput, CareerRoadmapUncheckedCreateInput>
+  }
+
+  /**
+   * CareerRoadmap createMany
+   */
+  export type CareerRoadmapCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many CareerRoadmaps.
+     */
+    data: CareerRoadmapCreateManyInput | CareerRoadmapCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * CareerRoadmap createManyAndReturn
+   */
+  export type CareerRoadmapCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CareerRoadmap
+     */
+    select?: CareerRoadmapSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the CareerRoadmap
+     */
+    omit?: CareerRoadmapOmit<ExtArgs> | null
+    /**
+     * The data used to create many CareerRoadmaps.
+     */
+    data: CareerRoadmapCreateManyInput | CareerRoadmapCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CareerRoadmapIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * CareerRoadmap update
+   */
+  export type CareerRoadmapUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CareerRoadmap
+     */
+    select?: CareerRoadmapSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CareerRoadmap
+     */
+    omit?: CareerRoadmapOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CareerRoadmapInclude<ExtArgs> | null
+    /**
+     * The data needed to update a CareerRoadmap.
+     */
+    data: XOR<CareerRoadmapUpdateInput, CareerRoadmapUncheckedUpdateInput>
+    /**
+     * Choose, which CareerRoadmap to update.
+     */
+    where: CareerRoadmapWhereUniqueInput
+  }
+
+  /**
+   * CareerRoadmap updateMany
+   */
+  export type CareerRoadmapUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update CareerRoadmaps.
+     */
+    data: XOR<CareerRoadmapUpdateManyMutationInput, CareerRoadmapUncheckedUpdateManyInput>
+    /**
+     * Filter which CareerRoadmaps to update
+     */
+    where?: CareerRoadmapWhereInput
+    /**
+     * Limit how many CareerRoadmaps to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * CareerRoadmap updateManyAndReturn
+   */
+  export type CareerRoadmapUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CareerRoadmap
+     */
+    select?: CareerRoadmapSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the CareerRoadmap
+     */
+    omit?: CareerRoadmapOmit<ExtArgs> | null
+    /**
+     * The data used to update CareerRoadmaps.
+     */
+    data: XOR<CareerRoadmapUpdateManyMutationInput, CareerRoadmapUncheckedUpdateManyInput>
+    /**
+     * Filter which CareerRoadmaps to update
+     */
+    where?: CareerRoadmapWhereInput
+    /**
+     * Limit how many CareerRoadmaps to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CareerRoadmapIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * CareerRoadmap upsert
+   */
+  export type CareerRoadmapUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CareerRoadmap
+     */
+    select?: CareerRoadmapSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CareerRoadmap
+     */
+    omit?: CareerRoadmapOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CareerRoadmapInclude<ExtArgs> | null
+    /**
+     * The filter to search for the CareerRoadmap to update in case it exists.
+     */
+    where: CareerRoadmapWhereUniqueInput
+    /**
+     * In case the CareerRoadmap found by the `where` argument doesn't exist, create a new CareerRoadmap with this data.
+     */
+    create: XOR<CareerRoadmapCreateInput, CareerRoadmapUncheckedCreateInput>
+    /**
+     * In case the CareerRoadmap was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<CareerRoadmapUpdateInput, CareerRoadmapUncheckedUpdateInput>
+  }
+
+  /**
+   * CareerRoadmap delete
+   */
+  export type CareerRoadmapDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CareerRoadmap
+     */
+    select?: CareerRoadmapSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CareerRoadmap
+     */
+    omit?: CareerRoadmapOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CareerRoadmapInclude<ExtArgs> | null
+    /**
+     * Filter which CareerRoadmap to delete.
+     */
+    where: CareerRoadmapWhereUniqueInput
+  }
+
+  /**
+   * CareerRoadmap deleteMany
+   */
+  export type CareerRoadmapDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which CareerRoadmaps to delete
+     */
+    where?: CareerRoadmapWhereInput
+    /**
+     * Limit how many CareerRoadmaps to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * CareerRoadmap without action
+   */
+  export type CareerRoadmapDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CareerRoadmap
+     */
+    select?: CareerRoadmapSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CareerRoadmap
+     */
+    omit?: CareerRoadmapOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CareerRoadmapInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model JobApplication
+   */
+
+  export type AggregateJobApplication = {
+    _count: JobApplicationCountAggregateOutputType | null
+    _min: JobApplicationMinAggregateOutputType | null
+    _max: JobApplicationMaxAggregateOutputType | null
+  }
+
+  export type JobApplicationMinAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    companyName: string | null
+    jobTitle: string | null
+    jobUrl: string | null
+    salary: string | null
+    location: string | null
+    workType: string | null
+    status: $Enums.ApplicationStatus | null
+    priority: string | null
+    appliedDate: Date | null
+    deadlineDate: Date | null
+    followUpDate: Date | null
+    notes: string | null
+    jobDescription: string | null
+    precisionWeaveId: string | null
+    coverLetterId: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type JobApplicationMaxAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    companyName: string | null
+    jobTitle: string | null
+    jobUrl: string | null
+    salary: string | null
+    location: string | null
+    workType: string | null
+    status: $Enums.ApplicationStatus | null
+    priority: string | null
+    appliedDate: Date | null
+    deadlineDate: Date | null
+    followUpDate: Date | null
+    notes: string | null
+    jobDescription: string | null
+    precisionWeaveId: string | null
+    coverLetterId: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type JobApplicationCountAggregateOutputType = {
+    id: number
+    userId: number
+    companyName: number
+    jobTitle: number
+    jobUrl: number
+    salary: number
+    location: number
+    workType: number
+    status: number
+    priority: number
+    appliedDate: number
+    deadlineDate: number
+    followUpDate: number
+    notes: number
+    jobDescription: number
+    precisionWeaveId: number
+    coverLetterId: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type JobApplicationMinAggregateInputType = {
+    id?: true
+    userId?: true
+    companyName?: true
+    jobTitle?: true
+    jobUrl?: true
+    salary?: true
+    location?: true
+    workType?: true
+    status?: true
+    priority?: true
+    appliedDate?: true
+    deadlineDate?: true
+    followUpDate?: true
+    notes?: true
+    jobDescription?: true
+    precisionWeaveId?: true
+    coverLetterId?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type JobApplicationMaxAggregateInputType = {
+    id?: true
+    userId?: true
+    companyName?: true
+    jobTitle?: true
+    jobUrl?: true
+    salary?: true
+    location?: true
+    workType?: true
+    status?: true
+    priority?: true
+    appliedDate?: true
+    deadlineDate?: true
+    followUpDate?: true
+    notes?: true
+    jobDescription?: true
+    precisionWeaveId?: true
+    coverLetterId?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type JobApplicationCountAggregateInputType = {
+    id?: true
+    userId?: true
+    companyName?: true
+    jobTitle?: true
+    jobUrl?: true
+    salary?: true
+    location?: true
+    workType?: true
+    status?: true
+    priority?: true
+    appliedDate?: true
+    deadlineDate?: true
+    followUpDate?: true
+    notes?: true
+    jobDescription?: true
+    precisionWeaveId?: true
+    coverLetterId?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type JobApplicationAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which JobApplication to aggregate.
+     */
+    where?: JobApplicationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of JobApplications to fetch.
+     */
+    orderBy?: JobApplicationOrderByWithRelationInput | JobApplicationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: JobApplicationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` JobApplications from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` JobApplications.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned JobApplications
+    **/
+    _count?: true | JobApplicationCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: JobApplicationMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: JobApplicationMaxAggregateInputType
+  }
+
+  export type GetJobApplicationAggregateType<T extends JobApplicationAggregateArgs> = {
+        [P in keyof T & keyof AggregateJobApplication]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateJobApplication[P]>
+      : GetScalarType<T[P], AggregateJobApplication[P]>
+  }
+
+
+
+
+  export type JobApplicationGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: JobApplicationWhereInput
+    orderBy?: JobApplicationOrderByWithAggregationInput | JobApplicationOrderByWithAggregationInput[]
+    by: JobApplicationScalarFieldEnum[] | JobApplicationScalarFieldEnum
+    having?: JobApplicationScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: JobApplicationCountAggregateInputType | true
+    _min?: JobApplicationMinAggregateInputType
+    _max?: JobApplicationMaxAggregateInputType
+  }
+
+  export type JobApplicationGroupByOutputType = {
+    id: string
+    userId: string
+    companyName: string
+    jobTitle: string
+    jobUrl: string | null
+    salary: string | null
+    location: string | null
+    workType: string | null
+    status: $Enums.ApplicationStatus
+    priority: string
+    appliedDate: Date | null
+    deadlineDate: Date | null
+    followUpDate: Date | null
+    notes: string | null
+    jobDescription: string | null
+    precisionWeaveId: string | null
+    coverLetterId: string | null
+    createdAt: Date
+    updatedAt: Date
+    _count: JobApplicationCountAggregateOutputType | null
+    _min: JobApplicationMinAggregateOutputType | null
+    _max: JobApplicationMaxAggregateOutputType | null
+  }
+
+  type GetJobApplicationGroupByPayload<T extends JobApplicationGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<JobApplicationGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof JobApplicationGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], JobApplicationGroupByOutputType[P]>
+            : GetScalarType<T[P], JobApplicationGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type JobApplicationSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    companyName?: boolean
+    jobTitle?: boolean
+    jobUrl?: boolean
+    salary?: boolean
+    location?: boolean
+    workType?: boolean
+    status?: boolean
+    priority?: boolean
+    appliedDate?: boolean
+    deadlineDate?: boolean
+    followUpDate?: boolean
+    notes?: boolean
+    jobDescription?: boolean
+    precisionWeaveId?: boolean
+    coverLetterId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["jobApplication"]>
+
+  export type JobApplicationSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    companyName?: boolean
+    jobTitle?: boolean
+    jobUrl?: boolean
+    salary?: boolean
+    location?: boolean
+    workType?: boolean
+    status?: boolean
+    priority?: boolean
+    appliedDate?: boolean
+    deadlineDate?: boolean
+    followUpDate?: boolean
+    notes?: boolean
+    jobDescription?: boolean
+    precisionWeaveId?: boolean
+    coverLetterId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["jobApplication"]>
+
+  export type JobApplicationSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    companyName?: boolean
+    jobTitle?: boolean
+    jobUrl?: boolean
+    salary?: boolean
+    location?: boolean
+    workType?: boolean
+    status?: boolean
+    priority?: boolean
+    appliedDate?: boolean
+    deadlineDate?: boolean
+    followUpDate?: boolean
+    notes?: boolean
+    jobDescription?: boolean
+    precisionWeaveId?: boolean
+    coverLetterId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["jobApplication"]>
+
+  export type JobApplicationSelectScalar = {
+    id?: boolean
+    userId?: boolean
+    companyName?: boolean
+    jobTitle?: boolean
+    jobUrl?: boolean
+    salary?: boolean
+    location?: boolean
+    workType?: boolean
+    status?: boolean
+    priority?: boolean
+    appliedDate?: boolean
+    deadlineDate?: boolean
+    followUpDate?: boolean
+    notes?: boolean
+    jobDescription?: boolean
+    precisionWeaveId?: boolean
+    coverLetterId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type JobApplicationOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "companyName" | "jobTitle" | "jobUrl" | "salary" | "location" | "workType" | "status" | "priority" | "appliedDate" | "deadlineDate" | "followUpDate" | "notes" | "jobDescription" | "precisionWeaveId" | "coverLetterId" | "createdAt" | "updatedAt", ExtArgs["result"]["jobApplication"]>
+  export type JobApplicationInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type JobApplicationIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type JobApplicationIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $JobApplicationPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "JobApplication"
+    objects: {
+      user: Prisma.$UserPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      userId: string
+      companyName: string
+      jobTitle: string
+      jobUrl: string | null
+      salary: string | null
+      location: string | null
+      workType: string | null
+      status: $Enums.ApplicationStatus
+      priority: string
+      appliedDate: Date | null
+      deadlineDate: Date | null
+      followUpDate: Date | null
+      notes: string | null
+      jobDescription: string | null
+      precisionWeaveId: string | null
+      coverLetterId: string | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["jobApplication"]>
+    composites: {}
+  }
+
+  type JobApplicationGetPayload<S extends boolean | null | undefined | JobApplicationDefaultArgs> = $Result.GetResult<Prisma.$JobApplicationPayload, S>
+
+  type JobApplicationCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<JobApplicationFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: JobApplicationCountAggregateInputType | true
+    }
+
+  export interface JobApplicationDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['JobApplication'], meta: { name: 'JobApplication' } }
+    /**
+     * Find zero or one JobApplication that matches the filter.
+     * @param {JobApplicationFindUniqueArgs} args - Arguments to find a JobApplication
+     * @example
+     * // Get one JobApplication
+     * const jobApplication = await prisma.jobApplication.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends JobApplicationFindUniqueArgs>(args: SelectSubset<T, JobApplicationFindUniqueArgs<ExtArgs>>): Prisma__JobApplicationClient<$Result.GetResult<Prisma.$JobApplicationPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one JobApplication that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {JobApplicationFindUniqueOrThrowArgs} args - Arguments to find a JobApplication
+     * @example
+     * // Get one JobApplication
+     * const jobApplication = await prisma.jobApplication.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends JobApplicationFindUniqueOrThrowArgs>(args: SelectSubset<T, JobApplicationFindUniqueOrThrowArgs<ExtArgs>>): Prisma__JobApplicationClient<$Result.GetResult<Prisma.$JobApplicationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first JobApplication that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {JobApplicationFindFirstArgs} args - Arguments to find a JobApplication
+     * @example
+     * // Get one JobApplication
+     * const jobApplication = await prisma.jobApplication.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends JobApplicationFindFirstArgs>(args?: SelectSubset<T, JobApplicationFindFirstArgs<ExtArgs>>): Prisma__JobApplicationClient<$Result.GetResult<Prisma.$JobApplicationPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first JobApplication that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {JobApplicationFindFirstOrThrowArgs} args - Arguments to find a JobApplication
+     * @example
+     * // Get one JobApplication
+     * const jobApplication = await prisma.jobApplication.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends JobApplicationFindFirstOrThrowArgs>(args?: SelectSubset<T, JobApplicationFindFirstOrThrowArgs<ExtArgs>>): Prisma__JobApplicationClient<$Result.GetResult<Prisma.$JobApplicationPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more JobApplications that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {JobApplicationFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all JobApplications
+     * const jobApplications = await prisma.jobApplication.findMany()
+     * 
+     * // Get first 10 JobApplications
+     * const jobApplications = await prisma.jobApplication.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const jobApplicationWithIdOnly = await prisma.jobApplication.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends JobApplicationFindManyArgs>(args?: SelectSubset<T, JobApplicationFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$JobApplicationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a JobApplication.
+     * @param {JobApplicationCreateArgs} args - Arguments to create a JobApplication.
+     * @example
+     * // Create one JobApplication
+     * const JobApplication = await prisma.jobApplication.create({
+     *   data: {
+     *     // ... data to create a JobApplication
+     *   }
+     * })
+     * 
+     */
+    create<T extends JobApplicationCreateArgs>(args: SelectSubset<T, JobApplicationCreateArgs<ExtArgs>>): Prisma__JobApplicationClient<$Result.GetResult<Prisma.$JobApplicationPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many JobApplications.
+     * @param {JobApplicationCreateManyArgs} args - Arguments to create many JobApplications.
+     * @example
+     * // Create many JobApplications
+     * const jobApplication = await prisma.jobApplication.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends JobApplicationCreateManyArgs>(args?: SelectSubset<T, JobApplicationCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many JobApplications and returns the data saved in the database.
+     * @param {JobApplicationCreateManyAndReturnArgs} args - Arguments to create many JobApplications.
+     * @example
+     * // Create many JobApplications
+     * const jobApplication = await prisma.jobApplication.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many JobApplications and only return the `id`
+     * const jobApplicationWithIdOnly = await prisma.jobApplication.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends JobApplicationCreateManyAndReturnArgs>(args?: SelectSubset<T, JobApplicationCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$JobApplicationPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a JobApplication.
+     * @param {JobApplicationDeleteArgs} args - Arguments to delete one JobApplication.
+     * @example
+     * // Delete one JobApplication
+     * const JobApplication = await prisma.jobApplication.delete({
+     *   where: {
+     *     // ... filter to delete one JobApplication
+     *   }
+     * })
+     * 
+     */
+    delete<T extends JobApplicationDeleteArgs>(args: SelectSubset<T, JobApplicationDeleteArgs<ExtArgs>>): Prisma__JobApplicationClient<$Result.GetResult<Prisma.$JobApplicationPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one JobApplication.
+     * @param {JobApplicationUpdateArgs} args - Arguments to update one JobApplication.
+     * @example
+     * // Update one JobApplication
+     * const jobApplication = await prisma.jobApplication.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends JobApplicationUpdateArgs>(args: SelectSubset<T, JobApplicationUpdateArgs<ExtArgs>>): Prisma__JobApplicationClient<$Result.GetResult<Prisma.$JobApplicationPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more JobApplications.
+     * @param {JobApplicationDeleteManyArgs} args - Arguments to filter JobApplications to delete.
+     * @example
+     * // Delete a few JobApplications
+     * const { count } = await prisma.jobApplication.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends JobApplicationDeleteManyArgs>(args?: SelectSubset<T, JobApplicationDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more JobApplications.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {JobApplicationUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many JobApplications
+     * const jobApplication = await prisma.jobApplication.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends JobApplicationUpdateManyArgs>(args: SelectSubset<T, JobApplicationUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more JobApplications and returns the data updated in the database.
+     * @param {JobApplicationUpdateManyAndReturnArgs} args - Arguments to update many JobApplications.
+     * @example
+     * // Update many JobApplications
+     * const jobApplication = await prisma.jobApplication.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more JobApplications and only return the `id`
+     * const jobApplicationWithIdOnly = await prisma.jobApplication.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends JobApplicationUpdateManyAndReturnArgs>(args: SelectSubset<T, JobApplicationUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$JobApplicationPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one JobApplication.
+     * @param {JobApplicationUpsertArgs} args - Arguments to update or create a JobApplication.
+     * @example
+     * // Update or create a JobApplication
+     * const jobApplication = await prisma.jobApplication.upsert({
+     *   create: {
+     *     // ... data to create a JobApplication
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the JobApplication we want to update
+     *   }
+     * })
+     */
+    upsert<T extends JobApplicationUpsertArgs>(args: SelectSubset<T, JobApplicationUpsertArgs<ExtArgs>>): Prisma__JobApplicationClient<$Result.GetResult<Prisma.$JobApplicationPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of JobApplications.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {JobApplicationCountArgs} args - Arguments to filter JobApplications to count.
+     * @example
+     * // Count the number of JobApplications
+     * const count = await prisma.jobApplication.count({
+     *   where: {
+     *     // ... the filter for the JobApplications we want to count
+     *   }
+     * })
+    **/
+    count<T extends JobApplicationCountArgs>(
+      args?: Subset<T, JobApplicationCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], JobApplicationCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a JobApplication.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {JobApplicationAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends JobApplicationAggregateArgs>(args: Subset<T, JobApplicationAggregateArgs>): Prisma.PrismaPromise<GetJobApplicationAggregateType<T>>
+
+    /**
+     * Group by JobApplication.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {JobApplicationGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends JobApplicationGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: JobApplicationGroupByArgs['orderBy'] }
+        : { orderBy?: JobApplicationGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, JobApplicationGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetJobApplicationGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the JobApplication model
+   */
+  readonly fields: JobApplicationFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for JobApplication.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__JobApplicationClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the JobApplication model
+   */
+  interface JobApplicationFieldRefs {
+    readonly id: FieldRef<"JobApplication", 'String'>
+    readonly userId: FieldRef<"JobApplication", 'String'>
+    readonly companyName: FieldRef<"JobApplication", 'String'>
+    readonly jobTitle: FieldRef<"JobApplication", 'String'>
+    readonly jobUrl: FieldRef<"JobApplication", 'String'>
+    readonly salary: FieldRef<"JobApplication", 'String'>
+    readonly location: FieldRef<"JobApplication", 'String'>
+    readonly workType: FieldRef<"JobApplication", 'String'>
+    readonly status: FieldRef<"JobApplication", 'ApplicationStatus'>
+    readonly priority: FieldRef<"JobApplication", 'String'>
+    readonly appliedDate: FieldRef<"JobApplication", 'DateTime'>
+    readonly deadlineDate: FieldRef<"JobApplication", 'DateTime'>
+    readonly followUpDate: FieldRef<"JobApplication", 'DateTime'>
+    readonly notes: FieldRef<"JobApplication", 'String'>
+    readonly jobDescription: FieldRef<"JobApplication", 'String'>
+    readonly precisionWeaveId: FieldRef<"JobApplication", 'String'>
+    readonly coverLetterId: FieldRef<"JobApplication", 'String'>
+    readonly createdAt: FieldRef<"JobApplication", 'DateTime'>
+    readonly updatedAt: FieldRef<"JobApplication", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * JobApplication findUnique
+   */
+  export type JobApplicationFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the JobApplication
+     */
+    select?: JobApplicationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the JobApplication
+     */
+    omit?: JobApplicationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: JobApplicationInclude<ExtArgs> | null
+    /**
+     * Filter, which JobApplication to fetch.
+     */
+    where: JobApplicationWhereUniqueInput
+  }
+
+  /**
+   * JobApplication findUniqueOrThrow
+   */
+  export type JobApplicationFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the JobApplication
+     */
+    select?: JobApplicationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the JobApplication
+     */
+    omit?: JobApplicationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: JobApplicationInclude<ExtArgs> | null
+    /**
+     * Filter, which JobApplication to fetch.
+     */
+    where: JobApplicationWhereUniqueInput
+  }
+
+  /**
+   * JobApplication findFirst
+   */
+  export type JobApplicationFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the JobApplication
+     */
+    select?: JobApplicationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the JobApplication
+     */
+    omit?: JobApplicationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: JobApplicationInclude<ExtArgs> | null
+    /**
+     * Filter, which JobApplication to fetch.
+     */
+    where?: JobApplicationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of JobApplications to fetch.
+     */
+    orderBy?: JobApplicationOrderByWithRelationInput | JobApplicationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for JobApplications.
+     */
+    cursor?: JobApplicationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` JobApplications from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` JobApplications.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of JobApplications.
+     */
+    distinct?: JobApplicationScalarFieldEnum | JobApplicationScalarFieldEnum[]
+  }
+
+  /**
+   * JobApplication findFirstOrThrow
+   */
+  export type JobApplicationFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the JobApplication
+     */
+    select?: JobApplicationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the JobApplication
+     */
+    omit?: JobApplicationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: JobApplicationInclude<ExtArgs> | null
+    /**
+     * Filter, which JobApplication to fetch.
+     */
+    where?: JobApplicationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of JobApplications to fetch.
+     */
+    orderBy?: JobApplicationOrderByWithRelationInput | JobApplicationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for JobApplications.
+     */
+    cursor?: JobApplicationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` JobApplications from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` JobApplications.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of JobApplications.
+     */
+    distinct?: JobApplicationScalarFieldEnum | JobApplicationScalarFieldEnum[]
+  }
+
+  /**
+   * JobApplication findMany
+   */
+  export type JobApplicationFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the JobApplication
+     */
+    select?: JobApplicationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the JobApplication
+     */
+    omit?: JobApplicationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: JobApplicationInclude<ExtArgs> | null
+    /**
+     * Filter, which JobApplications to fetch.
+     */
+    where?: JobApplicationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of JobApplications to fetch.
+     */
+    orderBy?: JobApplicationOrderByWithRelationInput | JobApplicationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing JobApplications.
+     */
+    cursor?: JobApplicationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` JobApplications from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` JobApplications.
+     */
+    skip?: number
+    distinct?: JobApplicationScalarFieldEnum | JobApplicationScalarFieldEnum[]
+  }
+
+  /**
+   * JobApplication create
+   */
+  export type JobApplicationCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the JobApplication
+     */
+    select?: JobApplicationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the JobApplication
+     */
+    omit?: JobApplicationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: JobApplicationInclude<ExtArgs> | null
+    /**
+     * The data needed to create a JobApplication.
+     */
+    data: XOR<JobApplicationCreateInput, JobApplicationUncheckedCreateInput>
+  }
+
+  /**
+   * JobApplication createMany
+   */
+  export type JobApplicationCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many JobApplications.
+     */
+    data: JobApplicationCreateManyInput | JobApplicationCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * JobApplication createManyAndReturn
+   */
+  export type JobApplicationCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the JobApplication
+     */
+    select?: JobApplicationSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the JobApplication
+     */
+    omit?: JobApplicationOmit<ExtArgs> | null
+    /**
+     * The data used to create many JobApplications.
+     */
+    data: JobApplicationCreateManyInput | JobApplicationCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: JobApplicationIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * JobApplication update
+   */
+  export type JobApplicationUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the JobApplication
+     */
+    select?: JobApplicationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the JobApplication
+     */
+    omit?: JobApplicationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: JobApplicationInclude<ExtArgs> | null
+    /**
+     * The data needed to update a JobApplication.
+     */
+    data: XOR<JobApplicationUpdateInput, JobApplicationUncheckedUpdateInput>
+    /**
+     * Choose, which JobApplication to update.
+     */
+    where: JobApplicationWhereUniqueInput
+  }
+
+  /**
+   * JobApplication updateMany
+   */
+  export type JobApplicationUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update JobApplications.
+     */
+    data: XOR<JobApplicationUpdateManyMutationInput, JobApplicationUncheckedUpdateManyInput>
+    /**
+     * Filter which JobApplications to update
+     */
+    where?: JobApplicationWhereInput
+    /**
+     * Limit how many JobApplications to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * JobApplication updateManyAndReturn
+   */
+  export type JobApplicationUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the JobApplication
+     */
+    select?: JobApplicationSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the JobApplication
+     */
+    omit?: JobApplicationOmit<ExtArgs> | null
+    /**
+     * The data used to update JobApplications.
+     */
+    data: XOR<JobApplicationUpdateManyMutationInput, JobApplicationUncheckedUpdateManyInput>
+    /**
+     * Filter which JobApplications to update
+     */
+    where?: JobApplicationWhereInput
+    /**
+     * Limit how many JobApplications to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: JobApplicationIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * JobApplication upsert
+   */
+  export type JobApplicationUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the JobApplication
+     */
+    select?: JobApplicationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the JobApplication
+     */
+    omit?: JobApplicationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: JobApplicationInclude<ExtArgs> | null
+    /**
+     * The filter to search for the JobApplication to update in case it exists.
+     */
+    where: JobApplicationWhereUniqueInput
+    /**
+     * In case the JobApplication found by the `where` argument doesn't exist, create a new JobApplication with this data.
+     */
+    create: XOR<JobApplicationCreateInput, JobApplicationUncheckedCreateInput>
+    /**
+     * In case the JobApplication was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<JobApplicationUpdateInput, JobApplicationUncheckedUpdateInput>
+  }
+
+  /**
+   * JobApplication delete
+   */
+  export type JobApplicationDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the JobApplication
+     */
+    select?: JobApplicationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the JobApplication
+     */
+    omit?: JobApplicationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: JobApplicationInclude<ExtArgs> | null
+    /**
+     * Filter which JobApplication to delete.
+     */
+    where: JobApplicationWhereUniqueInput
+  }
+
+  /**
+   * JobApplication deleteMany
+   */
+  export type JobApplicationDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which JobApplications to delete
+     */
+    where?: JobApplicationWhereInput
+    /**
+     * Limit how many JobApplications to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * JobApplication without action
+   */
+  export type JobApplicationDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the JobApplication
+     */
+    select?: JobApplicationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the JobApplication
+     */
+    omit?: JobApplicationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: JobApplicationInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model AiMentorSession
+   */
+
+  export type AggregateAiMentorSession = {
+    _count: AiMentorSessionCountAggregateOutputType | null
+    _min: AiMentorSessionMinAggregateOutputType | null
+    _max: AiMentorSessionMaxAggregateOutputType | null
+  }
+
+  export type AiMentorSessionMinAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    title: string | null
+    context: string | null
+    category: string | null
+    isArchived: boolean | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type AiMentorSessionMaxAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    title: string | null
+    context: string | null
+    category: string | null
+    isArchived: boolean | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type AiMentorSessionCountAggregateOutputType = {
+    id: number
+    userId: number
+    title: number
+    messages: number
+    context: number
+    category: number
+    isArchived: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type AiMentorSessionMinAggregateInputType = {
+    id?: true
+    userId?: true
+    title?: true
+    context?: true
+    category?: true
+    isArchived?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type AiMentorSessionMaxAggregateInputType = {
+    id?: true
+    userId?: true
+    title?: true
+    context?: true
+    category?: true
+    isArchived?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type AiMentorSessionCountAggregateInputType = {
+    id?: true
+    userId?: true
+    title?: true
+    messages?: true
+    context?: true
+    category?: true
+    isArchived?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type AiMentorSessionAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which AiMentorSession to aggregate.
+     */
+    where?: AiMentorSessionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AiMentorSessions to fetch.
+     */
+    orderBy?: AiMentorSessionOrderByWithRelationInput | AiMentorSessionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: AiMentorSessionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AiMentorSessions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AiMentorSessions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned AiMentorSessions
+    **/
+    _count?: true | AiMentorSessionCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: AiMentorSessionMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: AiMentorSessionMaxAggregateInputType
+  }
+
+  export type GetAiMentorSessionAggregateType<T extends AiMentorSessionAggregateArgs> = {
+        [P in keyof T & keyof AggregateAiMentorSession]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateAiMentorSession[P]>
+      : GetScalarType<T[P], AggregateAiMentorSession[P]>
+  }
+
+
+
+
+  export type AiMentorSessionGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AiMentorSessionWhereInput
+    orderBy?: AiMentorSessionOrderByWithAggregationInput | AiMentorSessionOrderByWithAggregationInput[]
+    by: AiMentorSessionScalarFieldEnum[] | AiMentorSessionScalarFieldEnum
+    having?: AiMentorSessionScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: AiMentorSessionCountAggregateInputType | true
+    _min?: AiMentorSessionMinAggregateInputType
+    _max?: AiMentorSessionMaxAggregateInputType
+  }
+
+  export type AiMentorSessionGroupByOutputType = {
+    id: string
+    userId: string
+    title: string
+    messages: JsonValue[]
+    context: string | null
+    category: string | null
+    isArchived: boolean
+    createdAt: Date
+    updatedAt: Date
+    _count: AiMentorSessionCountAggregateOutputType | null
+    _min: AiMentorSessionMinAggregateOutputType | null
+    _max: AiMentorSessionMaxAggregateOutputType | null
+  }
+
+  type GetAiMentorSessionGroupByPayload<T extends AiMentorSessionGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<AiMentorSessionGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof AiMentorSessionGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], AiMentorSessionGroupByOutputType[P]>
+            : GetScalarType<T[P], AiMentorSessionGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type AiMentorSessionSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    title?: boolean
+    messages?: boolean
+    context?: boolean
+    category?: boolean
+    isArchived?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["aiMentorSession"]>
+
+  export type AiMentorSessionSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    title?: boolean
+    messages?: boolean
+    context?: boolean
+    category?: boolean
+    isArchived?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["aiMentorSession"]>
+
+  export type AiMentorSessionSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    title?: boolean
+    messages?: boolean
+    context?: boolean
+    category?: boolean
+    isArchived?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["aiMentorSession"]>
+
+  export type AiMentorSessionSelectScalar = {
+    id?: boolean
+    userId?: boolean
+    title?: boolean
+    messages?: boolean
+    context?: boolean
+    category?: boolean
+    isArchived?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type AiMentorSessionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "title" | "messages" | "context" | "category" | "isArchived" | "createdAt" | "updatedAt", ExtArgs["result"]["aiMentorSession"]>
+  export type AiMentorSessionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type AiMentorSessionIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type AiMentorSessionIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $AiMentorSessionPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "AiMentorSession"
+    objects: {
+      user: Prisma.$UserPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      userId: string
+      title: string
+      messages: Prisma.JsonValue[]
+      context: string | null
+      category: string | null
+      isArchived: boolean
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["aiMentorSession"]>
+    composites: {}
+  }
+
+  type AiMentorSessionGetPayload<S extends boolean | null | undefined | AiMentorSessionDefaultArgs> = $Result.GetResult<Prisma.$AiMentorSessionPayload, S>
+
+  type AiMentorSessionCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<AiMentorSessionFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: AiMentorSessionCountAggregateInputType | true
+    }
+
+  export interface AiMentorSessionDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['AiMentorSession'], meta: { name: 'AiMentorSession' } }
+    /**
+     * Find zero or one AiMentorSession that matches the filter.
+     * @param {AiMentorSessionFindUniqueArgs} args - Arguments to find a AiMentorSession
+     * @example
+     * // Get one AiMentorSession
+     * const aiMentorSession = await prisma.aiMentorSession.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends AiMentorSessionFindUniqueArgs>(args: SelectSubset<T, AiMentorSessionFindUniqueArgs<ExtArgs>>): Prisma__AiMentorSessionClient<$Result.GetResult<Prisma.$AiMentorSessionPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one AiMentorSession that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {AiMentorSessionFindUniqueOrThrowArgs} args - Arguments to find a AiMentorSession
+     * @example
+     * // Get one AiMentorSession
+     * const aiMentorSession = await prisma.aiMentorSession.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends AiMentorSessionFindUniqueOrThrowArgs>(args: SelectSubset<T, AiMentorSessionFindUniqueOrThrowArgs<ExtArgs>>): Prisma__AiMentorSessionClient<$Result.GetResult<Prisma.$AiMentorSessionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first AiMentorSession that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AiMentorSessionFindFirstArgs} args - Arguments to find a AiMentorSession
+     * @example
+     * // Get one AiMentorSession
+     * const aiMentorSession = await prisma.aiMentorSession.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends AiMentorSessionFindFirstArgs>(args?: SelectSubset<T, AiMentorSessionFindFirstArgs<ExtArgs>>): Prisma__AiMentorSessionClient<$Result.GetResult<Prisma.$AiMentorSessionPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first AiMentorSession that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AiMentorSessionFindFirstOrThrowArgs} args - Arguments to find a AiMentorSession
+     * @example
+     * // Get one AiMentorSession
+     * const aiMentorSession = await prisma.aiMentorSession.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends AiMentorSessionFindFirstOrThrowArgs>(args?: SelectSubset<T, AiMentorSessionFindFirstOrThrowArgs<ExtArgs>>): Prisma__AiMentorSessionClient<$Result.GetResult<Prisma.$AiMentorSessionPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more AiMentorSessions that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AiMentorSessionFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all AiMentorSessions
+     * const aiMentorSessions = await prisma.aiMentorSession.findMany()
+     * 
+     * // Get first 10 AiMentorSessions
+     * const aiMentorSessions = await prisma.aiMentorSession.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const aiMentorSessionWithIdOnly = await prisma.aiMentorSession.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends AiMentorSessionFindManyArgs>(args?: SelectSubset<T, AiMentorSessionFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AiMentorSessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a AiMentorSession.
+     * @param {AiMentorSessionCreateArgs} args - Arguments to create a AiMentorSession.
+     * @example
+     * // Create one AiMentorSession
+     * const AiMentorSession = await prisma.aiMentorSession.create({
+     *   data: {
+     *     // ... data to create a AiMentorSession
+     *   }
+     * })
+     * 
+     */
+    create<T extends AiMentorSessionCreateArgs>(args: SelectSubset<T, AiMentorSessionCreateArgs<ExtArgs>>): Prisma__AiMentorSessionClient<$Result.GetResult<Prisma.$AiMentorSessionPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many AiMentorSessions.
+     * @param {AiMentorSessionCreateManyArgs} args - Arguments to create many AiMentorSessions.
+     * @example
+     * // Create many AiMentorSessions
+     * const aiMentorSession = await prisma.aiMentorSession.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends AiMentorSessionCreateManyArgs>(args?: SelectSubset<T, AiMentorSessionCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many AiMentorSessions and returns the data saved in the database.
+     * @param {AiMentorSessionCreateManyAndReturnArgs} args - Arguments to create many AiMentorSessions.
+     * @example
+     * // Create many AiMentorSessions
+     * const aiMentorSession = await prisma.aiMentorSession.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many AiMentorSessions and only return the `id`
+     * const aiMentorSessionWithIdOnly = await prisma.aiMentorSession.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends AiMentorSessionCreateManyAndReturnArgs>(args?: SelectSubset<T, AiMentorSessionCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AiMentorSessionPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a AiMentorSession.
+     * @param {AiMentorSessionDeleteArgs} args - Arguments to delete one AiMentorSession.
+     * @example
+     * // Delete one AiMentorSession
+     * const AiMentorSession = await prisma.aiMentorSession.delete({
+     *   where: {
+     *     // ... filter to delete one AiMentorSession
+     *   }
+     * })
+     * 
+     */
+    delete<T extends AiMentorSessionDeleteArgs>(args: SelectSubset<T, AiMentorSessionDeleteArgs<ExtArgs>>): Prisma__AiMentorSessionClient<$Result.GetResult<Prisma.$AiMentorSessionPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one AiMentorSession.
+     * @param {AiMentorSessionUpdateArgs} args - Arguments to update one AiMentorSession.
+     * @example
+     * // Update one AiMentorSession
+     * const aiMentorSession = await prisma.aiMentorSession.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends AiMentorSessionUpdateArgs>(args: SelectSubset<T, AiMentorSessionUpdateArgs<ExtArgs>>): Prisma__AiMentorSessionClient<$Result.GetResult<Prisma.$AiMentorSessionPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more AiMentorSessions.
+     * @param {AiMentorSessionDeleteManyArgs} args - Arguments to filter AiMentorSessions to delete.
+     * @example
+     * // Delete a few AiMentorSessions
+     * const { count } = await prisma.aiMentorSession.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends AiMentorSessionDeleteManyArgs>(args?: SelectSubset<T, AiMentorSessionDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more AiMentorSessions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AiMentorSessionUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many AiMentorSessions
+     * const aiMentorSession = await prisma.aiMentorSession.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends AiMentorSessionUpdateManyArgs>(args: SelectSubset<T, AiMentorSessionUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more AiMentorSessions and returns the data updated in the database.
+     * @param {AiMentorSessionUpdateManyAndReturnArgs} args - Arguments to update many AiMentorSessions.
+     * @example
+     * // Update many AiMentorSessions
+     * const aiMentorSession = await prisma.aiMentorSession.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more AiMentorSessions and only return the `id`
+     * const aiMentorSessionWithIdOnly = await prisma.aiMentorSession.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends AiMentorSessionUpdateManyAndReturnArgs>(args: SelectSubset<T, AiMentorSessionUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AiMentorSessionPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one AiMentorSession.
+     * @param {AiMentorSessionUpsertArgs} args - Arguments to update or create a AiMentorSession.
+     * @example
+     * // Update or create a AiMentorSession
+     * const aiMentorSession = await prisma.aiMentorSession.upsert({
+     *   create: {
+     *     // ... data to create a AiMentorSession
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the AiMentorSession we want to update
+     *   }
+     * })
+     */
+    upsert<T extends AiMentorSessionUpsertArgs>(args: SelectSubset<T, AiMentorSessionUpsertArgs<ExtArgs>>): Prisma__AiMentorSessionClient<$Result.GetResult<Prisma.$AiMentorSessionPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of AiMentorSessions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AiMentorSessionCountArgs} args - Arguments to filter AiMentorSessions to count.
+     * @example
+     * // Count the number of AiMentorSessions
+     * const count = await prisma.aiMentorSession.count({
+     *   where: {
+     *     // ... the filter for the AiMentorSessions we want to count
+     *   }
+     * })
+    **/
+    count<T extends AiMentorSessionCountArgs>(
+      args?: Subset<T, AiMentorSessionCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], AiMentorSessionCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a AiMentorSession.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AiMentorSessionAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends AiMentorSessionAggregateArgs>(args: Subset<T, AiMentorSessionAggregateArgs>): Prisma.PrismaPromise<GetAiMentorSessionAggregateType<T>>
+
+    /**
+     * Group by AiMentorSession.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AiMentorSessionGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends AiMentorSessionGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: AiMentorSessionGroupByArgs['orderBy'] }
+        : { orderBy?: AiMentorSessionGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, AiMentorSessionGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetAiMentorSessionGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the AiMentorSession model
+   */
+  readonly fields: AiMentorSessionFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for AiMentorSession.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__AiMentorSessionClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the AiMentorSession model
+   */
+  interface AiMentorSessionFieldRefs {
+    readonly id: FieldRef<"AiMentorSession", 'String'>
+    readonly userId: FieldRef<"AiMentorSession", 'String'>
+    readonly title: FieldRef<"AiMentorSession", 'String'>
+    readonly messages: FieldRef<"AiMentorSession", 'Json[]'>
+    readonly context: FieldRef<"AiMentorSession", 'String'>
+    readonly category: FieldRef<"AiMentorSession", 'String'>
+    readonly isArchived: FieldRef<"AiMentorSession", 'Boolean'>
+    readonly createdAt: FieldRef<"AiMentorSession", 'DateTime'>
+    readonly updatedAt: FieldRef<"AiMentorSession", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * AiMentorSession findUnique
+   */
+  export type AiMentorSessionFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AiMentorSession
+     */
+    select?: AiMentorSessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AiMentorSession
+     */
+    omit?: AiMentorSessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AiMentorSessionInclude<ExtArgs> | null
+    /**
+     * Filter, which AiMentorSession to fetch.
+     */
+    where: AiMentorSessionWhereUniqueInput
+  }
+
+  /**
+   * AiMentorSession findUniqueOrThrow
+   */
+  export type AiMentorSessionFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AiMentorSession
+     */
+    select?: AiMentorSessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AiMentorSession
+     */
+    omit?: AiMentorSessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AiMentorSessionInclude<ExtArgs> | null
+    /**
+     * Filter, which AiMentorSession to fetch.
+     */
+    where: AiMentorSessionWhereUniqueInput
+  }
+
+  /**
+   * AiMentorSession findFirst
+   */
+  export type AiMentorSessionFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AiMentorSession
+     */
+    select?: AiMentorSessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AiMentorSession
+     */
+    omit?: AiMentorSessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AiMentorSessionInclude<ExtArgs> | null
+    /**
+     * Filter, which AiMentorSession to fetch.
+     */
+    where?: AiMentorSessionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AiMentorSessions to fetch.
+     */
+    orderBy?: AiMentorSessionOrderByWithRelationInput | AiMentorSessionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for AiMentorSessions.
+     */
+    cursor?: AiMentorSessionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AiMentorSessions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AiMentorSessions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AiMentorSessions.
+     */
+    distinct?: AiMentorSessionScalarFieldEnum | AiMentorSessionScalarFieldEnum[]
+  }
+
+  /**
+   * AiMentorSession findFirstOrThrow
+   */
+  export type AiMentorSessionFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AiMentorSession
+     */
+    select?: AiMentorSessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AiMentorSession
+     */
+    omit?: AiMentorSessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AiMentorSessionInclude<ExtArgs> | null
+    /**
+     * Filter, which AiMentorSession to fetch.
+     */
+    where?: AiMentorSessionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AiMentorSessions to fetch.
+     */
+    orderBy?: AiMentorSessionOrderByWithRelationInput | AiMentorSessionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for AiMentorSessions.
+     */
+    cursor?: AiMentorSessionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AiMentorSessions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AiMentorSessions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AiMentorSessions.
+     */
+    distinct?: AiMentorSessionScalarFieldEnum | AiMentorSessionScalarFieldEnum[]
+  }
+
+  /**
+   * AiMentorSession findMany
+   */
+  export type AiMentorSessionFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AiMentorSession
+     */
+    select?: AiMentorSessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AiMentorSession
+     */
+    omit?: AiMentorSessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AiMentorSessionInclude<ExtArgs> | null
+    /**
+     * Filter, which AiMentorSessions to fetch.
+     */
+    where?: AiMentorSessionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AiMentorSessions to fetch.
+     */
+    orderBy?: AiMentorSessionOrderByWithRelationInput | AiMentorSessionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing AiMentorSessions.
+     */
+    cursor?: AiMentorSessionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AiMentorSessions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AiMentorSessions.
+     */
+    skip?: number
+    distinct?: AiMentorSessionScalarFieldEnum | AiMentorSessionScalarFieldEnum[]
+  }
+
+  /**
+   * AiMentorSession create
+   */
+  export type AiMentorSessionCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AiMentorSession
+     */
+    select?: AiMentorSessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AiMentorSession
+     */
+    omit?: AiMentorSessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AiMentorSessionInclude<ExtArgs> | null
+    /**
+     * The data needed to create a AiMentorSession.
+     */
+    data: XOR<AiMentorSessionCreateInput, AiMentorSessionUncheckedCreateInput>
+  }
+
+  /**
+   * AiMentorSession createMany
+   */
+  export type AiMentorSessionCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many AiMentorSessions.
+     */
+    data: AiMentorSessionCreateManyInput | AiMentorSessionCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * AiMentorSession createManyAndReturn
+   */
+  export type AiMentorSessionCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AiMentorSession
+     */
+    select?: AiMentorSessionSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the AiMentorSession
+     */
+    omit?: AiMentorSessionOmit<ExtArgs> | null
+    /**
+     * The data used to create many AiMentorSessions.
+     */
+    data: AiMentorSessionCreateManyInput | AiMentorSessionCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AiMentorSessionIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * AiMentorSession update
+   */
+  export type AiMentorSessionUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AiMentorSession
+     */
+    select?: AiMentorSessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AiMentorSession
+     */
+    omit?: AiMentorSessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AiMentorSessionInclude<ExtArgs> | null
+    /**
+     * The data needed to update a AiMentorSession.
+     */
+    data: XOR<AiMentorSessionUpdateInput, AiMentorSessionUncheckedUpdateInput>
+    /**
+     * Choose, which AiMentorSession to update.
+     */
+    where: AiMentorSessionWhereUniqueInput
+  }
+
+  /**
+   * AiMentorSession updateMany
+   */
+  export type AiMentorSessionUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update AiMentorSessions.
+     */
+    data: XOR<AiMentorSessionUpdateManyMutationInput, AiMentorSessionUncheckedUpdateManyInput>
+    /**
+     * Filter which AiMentorSessions to update
+     */
+    where?: AiMentorSessionWhereInput
+    /**
+     * Limit how many AiMentorSessions to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * AiMentorSession updateManyAndReturn
+   */
+  export type AiMentorSessionUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AiMentorSession
+     */
+    select?: AiMentorSessionSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the AiMentorSession
+     */
+    omit?: AiMentorSessionOmit<ExtArgs> | null
+    /**
+     * The data used to update AiMentorSessions.
+     */
+    data: XOR<AiMentorSessionUpdateManyMutationInput, AiMentorSessionUncheckedUpdateManyInput>
+    /**
+     * Filter which AiMentorSessions to update
+     */
+    where?: AiMentorSessionWhereInput
+    /**
+     * Limit how many AiMentorSessions to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AiMentorSessionIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * AiMentorSession upsert
+   */
+  export type AiMentorSessionUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AiMentorSession
+     */
+    select?: AiMentorSessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AiMentorSession
+     */
+    omit?: AiMentorSessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AiMentorSessionInclude<ExtArgs> | null
+    /**
+     * The filter to search for the AiMentorSession to update in case it exists.
+     */
+    where: AiMentorSessionWhereUniqueInput
+    /**
+     * In case the AiMentorSession found by the `where` argument doesn't exist, create a new AiMentorSession with this data.
+     */
+    create: XOR<AiMentorSessionCreateInput, AiMentorSessionUncheckedCreateInput>
+    /**
+     * In case the AiMentorSession was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<AiMentorSessionUpdateInput, AiMentorSessionUncheckedUpdateInput>
+  }
+
+  /**
+   * AiMentorSession delete
+   */
+  export type AiMentorSessionDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AiMentorSession
+     */
+    select?: AiMentorSessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AiMentorSession
+     */
+    omit?: AiMentorSessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AiMentorSessionInclude<ExtArgs> | null
+    /**
+     * Filter which AiMentorSession to delete.
+     */
+    where: AiMentorSessionWhereUniqueInput
+  }
+
+  /**
+   * AiMentorSession deleteMany
+   */
+  export type AiMentorSessionDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which AiMentorSessions to delete
+     */
+    where?: AiMentorSessionWhereInput
+    /**
+     * Limit how many AiMentorSessions to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * AiMentorSession without action
+   */
+  export type AiMentorSessionDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AiMentorSession
+     */
+    select?: AiMentorSessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AiMentorSession
+     */
+    omit?: AiMentorSessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AiMentorSessionInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -20231,6 +28004,33 @@ export namespace Prisma {
   };
 
   export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
+
+
+  export const UserCreditsScalarFieldEnum: {
+    id: 'id',
+    userId: 'userId',
+    dailyCredits: 'dailyCredits',
+    bonusCredits: 'bonusCredits',
+    paidCredits: 'paidCredits',
+    lastDailyReset: 'lastDailyReset',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type UserCreditsScalarFieldEnum = (typeof UserCreditsScalarFieldEnum)[keyof typeof UserCreditsScalarFieldEnum]
+
+
+  export const CreditTransactionScalarFieldEnum: {
+    id: 'id',
+    userId: 'userId',
+    amount: 'amount',
+    type: 'type',
+    description: 'description',
+    featureUsed: 'featureUsed',
+    createdAt: 'createdAt'
+  };
+
+  export type CreditTransactionScalarFieldEnum = (typeof CreditTransactionScalarFieldEnum)[keyof typeof CreditTransactionScalarFieldEnum]
 
 
   export const InterviewIQInterviewScalarFieldEnum: {
@@ -20453,6 +28253,86 @@ export namespace Prisma {
   export type RealtimeEventScalarFieldEnum = (typeof RealtimeEventScalarFieldEnum)[keyof typeof RealtimeEventScalarFieldEnum]
 
 
+  export const PrecisionWeaveScalarFieldEnum: {
+    id: 'id',
+    userId: 'userId',
+    jobTitle: 'jobTitle',
+    companyName: 'companyName',
+    jobDescription: 'jobDescription',
+    originalResume: 'originalResume',
+    refinedResume: 'refinedResume',
+    atsScoreBefore: 'atsScoreBefore',
+    atsScoreAfter: 'atsScoreAfter',
+    matchedKeywords: 'matchedKeywords',
+    missingKeywords: 'missingKeywords',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type PrecisionWeaveScalarFieldEnum = (typeof PrecisionWeaveScalarFieldEnum)[keyof typeof PrecisionWeaveScalarFieldEnum]
+
+
+  export const CareerRoadmapScalarFieldEnum: {
+    id: 'id',
+    userId: 'userId',
+    currentRole: 'currentRole',
+    targetRole: 'targetRole',
+    timelineMonths: 'timelineMonths',
+    skillGaps: 'skillGaps',
+    roadmapSteps: 'roadmapSteps',
+    overallProgress: 'overallProgress',
+    completedSkills: 'completedSkills',
+    radarData: 'radarData',
+    weeklyFocusNow: 'weeklyFocusNow',
+    successPrediction: 'successPrediction',
+    lastUpdated: 'lastUpdated',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type CareerRoadmapScalarFieldEnum = (typeof CareerRoadmapScalarFieldEnum)[keyof typeof CareerRoadmapScalarFieldEnum]
+
+
+  export const JobApplicationScalarFieldEnum: {
+    id: 'id',
+    userId: 'userId',
+    companyName: 'companyName',
+    jobTitle: 'jobTitle',
+    jobUrl: 'jobUrl',
+    salary: 'salary',
+    location: 'location',
+    workType: 'workType',
+    status: 'status',
+    priority: 'priority',
+    appliedDate: 'appliedDate',
+    deadlineDate: 'deadlineDate',
+    followUpDate: 'followUpDate',
+    notes: 'notes',
+    jobDescription: 'jobDescription',
+    precisionWeaveId: 'precisionWeaveId',
+    coverLetterId: 'coverLetterId',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type JobApplicationScalarFieldEnum = (typeof JobApplicationScalarFieldEnum)[keyof typeof JobApplicationScalarFieldEnum]
+
+
+  export const AiMentorSessionScalarFieldEnum: {
+    id: 'id',
+    userId: 'userId',
+    title: 'title',
+    messages: 'messages',
+    context: 'context',
+    category: 'category',
+    isArchived: 'isArchived',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type AiMentorSessionScalarFieldEnum = (typeof AiMentorSessionScalarFieldEnum)[keyof typeof AiMentorSessionScalarFieldEnum]
+
+
   export const SortOrder: {
     asc: 'asc',
     desc: 'desc'
@@ -20552,6 +28432,20 @@ export namespace Prisma {
    * Reference to a field of type 'MentorStatus[]'
    */
   export type ListEnumMentorStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MentorStatus[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'CreditTransactionType'
+   */
+  export type EnumCreditTransactionTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CreditTransactionType'>
+    
+
+
+  /**
+   * Reference to a field of type 'CreditTransactionType[]'
+   */
+  export type ListEnumCreditTransactionTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CreditTransactionType[]'>
     
 
 
@@ -20658,6 +28552,27 @@ export namespace Prisma {
    */
   export type ListEnumNotificationTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'NotificationType[]'>
     
+
+
+  /**
+   * Reference to a field of type 'ApplicationStatus'
+   */
+  export type EnumApplicationStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ApplicationStatus'>
+    
+
+
+  /**
+   * Reference to a field of type 'ApplicationStatus[]'
+   */
+  export type ListEnumApplicationStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ApplicationStatus[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'Boolean'
+   */
+  export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
+    
   /**
    * Deep Input Types
    */
@@ -20694,6 +28609,12 @@ export namespace Prisma {
     notifications?: NotificationListRelationFilter
     interviewIqInterviews?: InterviewIQInterviewListRelationFilter
     interviewIqPayments?: InterviewIQPaymentListRelationFilter
+    userCredits?: XOR<UserCreditsNullableScalarRelationFilter, UserCreditsWhereInput> | null
+    creditTransactions?: CreditTransactionListRelationFilter
+    precisionWeaves?: PrecisionWeaveListRelationFilter
+    careerRoadmap?: XOR<CareerRoadmapNullableScalarRelationFilter, CareerRoadmapWhereInput> | null
+    jobApplications?: JobApplicationListRelationFilter
+    aiMentorSessions?: AiMentorSessionListRelationFilter
   }
 
   export type UserOrderByWithRelationInput = {
@@ -20724,6 +28645,12 @@ export namespace Prisma {
     notifications?: NotificationOrderByRelationAggregateInput
     interviewIqInterviews?: InterviewIQInterviewOrderByRelationAggregateInput
     interviewIqPayments?: InterviewIQPaymentOrderByRelationAggregateInput
+    userCredits?: UserCreditsOrderByWithRelationInput
+    creditTransactions?: CreditTransactionOrderByRelationAggregateInput
+    precisionWeaves?: PrecisionWeaveOrderByRelationAggregateInput
+    careerRoadmap?: CareerRoadmapOrderByWithRelationInput
+    jobApplications?: JobApplicationOrderByRelationAggregateInput
+    aiMentorSessions?: AiMentorSessionOrderByRelationAggregateInput
   }
 
   export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -20757,6 +28684,12 @@ export namespace Prisma {
     notifications?: NotificationListRelationFilter
     interviewIqInterviews?: InterviewIQInterviewListRelationFilter
     interviewIqPayments?: InterviewIQPaymentListRelationFilter
+    userCredits?: XOR<UserCreditsNullableScalarRelationFilter, UserCreditsWhereInput> | null
+    creditTransactions?: CreditTransactionListRelationFilter
+    precisionWeaves?: PrecisionWeaveListRelationFilter
+    careerRoadmap?: XOR<CareerRoadmapNullableScalarRelationFilter, CareerRoadmapWhereInput> | null
+    jobApplications?: JobApplicationListRelationFilter
+    aiMentorSessions?: AiMentorSessionListRelationFilter
   }, "id" | "clerkUserId" | "email">
 
   export type UserOrderByWithAggregationInput = {
@@ -20801,6 +28734,145 @@ export namespace Prisma {
     mentorStatus?: EnumMentorStatusWithAggregatesFilter<"User"> | $Enums.MentorStatus
     mentorStatusReason?: StringNullableWithAggregatesFilter<"User"> | string | null
     mentorStatusUpdatedAt?: DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
+  }
+
+  export type UserCreditsWhereInput = {
+    AND?: UserCreditsWhereInput | UserCreditsWhereInput[]
+    OR?: UserCreditsWhereInput[]
+    NOT?: UserCreditsWhereInput | UserCreditsWhereInput[]
+    id?: StringFilter<"UserCredits"> | string
+    userId?: StringFilter<"UserCredits"> | string
+    dailyCredits?: IntFilter<"UserCredits"> | number
+    bonusCredits?: IntFilter<"UserCredits"> | number
+    paidCredits?: IntFilter<"UserCredits"> | number
+    lastDailyReset?: DateTimeFilter<"UserCredits"> | Date | string
+    createdAt?: DateTimeFilter<"UserCredits"> | Date | string
+    updatedAt?: DateTimeFilter<"UserCredits"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }
+
+  export type UserCreditsOrderByWithRelationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    dailyCredits?: SortOrder
+    bonusCredits?: SortOrder
+    paidCredits?: SortOrder
+    lastDailyReset?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    user?: UserOrderByWithRelationInput
+  }
+
+  export type UserCreditsWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    userId?: string
+    AND?: UserCreditsWhereInput | UserCreditsWhereInput[]
+    OR?: UserCreditsWhereInput[]
+    NOT?: UserCreditsWhereInput | UserCreditsWhereInput[]
+    dailyCredits?: IntFilter<"UserCredits"> | number
+    bonusCredits?: IntFilter<"UserCredits"> | number
+    paidCredits?: IntFilter<"UserCredits"> | number
+    lastDailyReset?: DateTimeFilter<"UserCredits"> | Date | string
+    createdAt?: DateTimeFilter<"UserCredits"> | Date | string
+    updatedAt?: DateTimeFilter<"UserCredits"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }, "id" | "userId">
+
+  export type UserCreditsOrderByWithAggregationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    dailyCredits?: SortOrder
+    bonusCredits?: SortOrder
+    paidCredits?: SortOrder
+    lastDailyReset?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: UserCreditsCountOrderByAggregateInput
+    _avg?: UserCreditsAvgOrderByAggregateInput
+    _max?: UserCreditsMaxOrderByAggregateInput
+    _min?: UserCreditsMinOrderByAggregateInput
+    _sum?: UserCreditsSumOrderByAggregateInput
+  }
+
+  export type UserCreditsScalarWhereWithAggregatesInput = {
+    AND?: UserCreditsScalarWhereWithAggregatesInput | UserCreditsScalarWhereWithAggregatesInput[]
+    OR?: UserCreditsScalarWhereWithAggregatesInput[]
+    NOT?: UserCreditsScalarWhereWithAggregatesInput | UserCreditsScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"UserCredits"> | string
+    userId?: StringWithAggregatesFilter<"UserCredits"> | string
+    dailyCredits?: IntWithAggregatesFilter<"UserCredits"> | number
+    bonusCredits?: IntWithAggregatesFilter<"UserCredits"> | number
+    paidCredits?: IntWithAggregatesFilter<"UserCredits"> | number
+    lastDailyReset?: DateTimeWithAggregatesFilter<"UserCredits"> | Date | string
+    createdAt?: DateTimeWithAggregatesFilter<"UserCredits"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"UserCredits"> | Date | string
+  }
+
+  export type CreditTransactionWhereInput = {
+    AND?: CreditTransactionWhereInput | CreditTransactionWhereInput[]
+    OR?: CreditTransactionWhereInput[]
+    NOT?: CreditTransactionWhereInput | CreditTransactionWhereInput[]
+    id?: StringFilter<"CreditTransaction"> | string
+    userId?: StringFilter<"CreditTransaction"> | string
+    amount?: IntFilter<"CreditTransaction"> | number
+    type?: EnumCreditTransactionTypeFilter<"CreditTransaction"> | $Enums.CreditTransactionType
+    description?: StringFilter<"CreditTransaction"> | string
+    featureUsed?: StringNullableFilter<"CreditTransaction"> | string | null
+    createdAt?: DateTimeFilter<"CreditTransaction"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }
+
+  export type CreditTransactionOrderByWithRelationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    amount?: SortOrder
+    type?: SortOrder
+    description?: SortOrder
+    featureUsed?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    user?: UserOrderByWithRelationInput
+  }
+
+  export type CreditTransactionWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: CreditTransactionWhereInput | CreditTransactionWhereInput[]
+    OR?: CreditTransactionWhereInput[]
+    NOT?: CreditTransactionWhereInput | CreditTransactionWhereInput[]
+    userId?: StringFilter<"CreditTransaction"> | string
+    amount?: IntFilter<"CreditTransaction"> | number
+    type?: EnumCreditTransactionTypeFilter<"CreditTransaction"> | $Enums.CreditTransactionType
+    description?: StringFilter<"CreditTransaction"> | string
+    featureUsed?: StringNullableFilter<"CreditTransaction"> | string | null
+    createdAt?: DateTimeFilter<"CreditTransaction"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }, "id">
+
+  export type CreditTransactionOrderByWithAggregationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    amount?: SortOrder
+    type?: SortOrder
+    description?: SortOrder
+    featureUsed?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    _count?: CreditTransactionCountOrderByAggregateInput
+    _avg?: CreditTransactionAvgOrderByAggregateInput
+    _max?: CreditTransactionMaxOrderByAggregateInput
+    _min?: CreditTransactionMinOrderByAggregateInput
+    _sum?: CreditTransactionSumOrderByAggregateInput
+  }
+
+  export type CreditTransactionScalarWhereWithAggregatesInput = {
+    AND?: CreditTransactionScalarWhereWithAggregatesInput | CreditTransactionScalarWhereWithAggregatesInput[]
+    OR?: CreditTransactionScalarWhereWithAggregatesInput[]
+    NOT?: CreditTransactionScalarWhereWithAggregatesInput | CreditTransactionScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"CreditTransaction"> | string
+    userId?: StringWithAggregatesFilter<"CreditTransaction"> | string
+    amount?: IntWithAggregatesFilter<"CreditTransaction"> | number
+    type?: EnumCreditTransactionTypeWithAggregatesFilter<"CreditTransaction"> | $Enums.CreditTransactionType
+    description?: StringWithAggregatesFilter<"CreditTransaction"> | string
+    featureUsed?: StringNullableWithAggregatesFilter<"CreditTransaction"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"CreditTransaction"> | Date | string
   }
 
   export type InterviewIQInterviewWhereInput = {
@@ -21954,6 +30026,410 @@ export namespace Prisma {
     createdAt?: DateTimeWithAggregatesFilter<"RealtimeEvent"> | Date | string
   }
 
+  export type PrecisionWeaveWhereInput = {
+    AND?: PrecisionWeaveWhereInput | PrecisionWeaveWhereInput[]
+    OR?: PrecisionWeaveWhereInput[]
+    NOT?: PrecisionWeaveWhereInput | PrecisionWeaveWhereInput[]
+    id?: StringFilter<"PrecisionWeave"> | string
+    userId?: StringFilter<"PrecisionWeave"> | string
+    jobTitle?: StringFilter<"PrecisionWeave"> | string
+    companyName?: StringFilter<"PrecisionWeave"> | string
+    jobDescription?: StringFilter<"PrecisionWeave"> | string
+    originalResume?: StringFilter<"PrecisionWeave"> | string
+    refinedResume?: StringFilter<"PrecisionWeave"> | string
+    atsScoreBefore?: FloatNullableFilter<"PrecisionWeave"> | number | null
+    atsScoreAfter?: FloatNullableFilter<"PrecisionWeave"> | number | null
+    matchedKeywords?: StringNullableListFilter<"PrecisionWeave">
+    missingKeywords?: StringNullableListFilter<"PrecisionWeave">
+    createdAt?: DateTimeFilter<"PrecisionWeave"> | Date | string
+    updatedAt?: DateTimeFilter<"PrecisionWeave"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }
+
+  export type PrecisionWeaveOrderByWithRelationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    jobTitle?: SortOrder
+    companyName?: SortOrder
+    jobDescription?: SortOrder
+    originalResume?: SortOrder
+    refinedResume?: SortOrder
+    atsScoreBefore?: SortOrderInput | SortOrder
+    atsScoreAfter?: SortOrderInput | SortOrder
+    matchedKeywords?: SortOrder
+    missingKeywords?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    user?: UserOrderByWithRelationInput
+  }
+
+  export type PrecisionWeaveWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: PrecisionWeaveWhereInput | PrecisionWeaveWhereInput[]
+    OR?: PrecisionWeaveWhereInput[]
+    NOT?: PrecisionWeaveWhereInput | PrecisionWeaveWhereInput[]
+    userId?: StringFilter<"PrecisionWeave"> | string
+    jobTitle?: StringFilter<"PrecisionWeave"> | string
+    companyName?: StringFilter<"PrecisionWeave"> | string
+    jobDescription?: StringFilter<"PrecisionWeave"> | string
+    originalResume?: StringFilter<"PrecisionWeave"> | string
+    refinedResume?: StringFilter<"PrecisionWeave"> | string
+    atsScoreBefore?: FloatNullableFilter<"PrecisionWeave"> | number | null
+    atsScoreAfter?: FloatNullableFilter<"PrecisionWeave"> | number | null
+    matchedKeywords?: StringNullableListFilter<"PrecisionWeave">
+    missingKeywords?: StringNullableListFilter<"PrecisionWeave">
+    createdAt?: DateTimeFilter<"PrecisionWeave"> | Date | string
+    updatedAt?: DateTimeFilter<"PrecisionWeave"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }, "id">
+
+  export type PrecisionWeaveOrderByWithAggregationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    jobTitle?: SortOrder
+    companyName?: SortOrder
+    jobDescription?: SortOrder
+    originalResume?: SortOrder
+    refinedResume?: SortOrder
+    atsScoreBefore?: SortOrderInput | SortOrder
+    atsScoreAfter?: SortOrderInput | SortOrder
+    matchedKeywords?: SortOrder
+    missingKeywords?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: PrecisionWeaveCountOrderByAggregateInput
+    _avg?: PrecisionWeaveAvgOrderByAggregateInput
+    _max?: PrecisionWeaveMaxOrderByAggregateInput
+    _min?: PrecisionWeaveMinOrderByAggregateInput
+    _sum?: PrecisionWeaveSumOrderByAggregateInput
+  }
+
+  export type PrecisionWeaveScalarWhereWithAggregatesInput = {
+    AND?: PrecisionWeaveScalarWhereWithAggregatesInput | PrecisionWeaveScalarWhereWithAggregatesInput[]
+    OR?: PrecisionWeaveScalarWhereWithAggregatesInput[]
+    NOT?: PrecisionWeaveScalarWhereWithAggregatesInput | PrecisionWeaveScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"PrecisionWeave"> | string
+    userId?: StringWithAggregatesFilter<"PrecisionWeave"> | string
+    jobTitle?: StringWithAggregatesFilter<"PrecisionWeave"> | string
+    companyName?: StringWithAggregatesFilter<"PrecisionWeave"> | string
+    jobDescription?: StringWithAggregatesFilter<"PrecisionWeave"> | string
+    originalResume?: StringWithAggregatesFilter<"PrecisionWeave"> | string
+    refinedResume?: StringWithAggregatesFilter<"PrecisionWeave"> | string
+    atsScoreBefore?: FloatNullableWithAggregatesFilter<"PrecisionWeave"> | number | null
+    atsScoreAfter?: FloatNullableWithAggregatesFilter<"PrecisionWeave"> | number | null
+    matchedKeywords?: StringNullableListFilter<"PrecisionWeave">
+    missingKeywords?: StringNullableListFilter<"PrecisionWeave">
+    createdAt?: DateTimeWithAggregatesFilter<"PrecisionWeave"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"PrecisionWeave"> | Date | string
+  }
+
+  export type CareerRoadmapWhereInput = {
+    AND?: CareerRoadmapWhereInput | CareerRoadmapWhereInput[]
+    OR?: CareerRoadmapWhereInput[]
+    NOT?: CareerRoadmapWhereInput | CareerRoadmapWhereInput[]
+    id?: StringFilter<"CareerRoadmap"> | string
+    userId?: StringFilter<"CareerRoadmap"> | string
+    currentRole?: StringFilter<"CareerRoadmap"> | string
+    targetRole?: StringFilter<"CareerRoadmap"> | string
+    timelineMonths?: IntFilter<"CareerRoadmap"> | number
+    skillGaps?: JsonNullableListFilter<"CareerRoadmap">
+    roadmapSteps?: JsonNullableListFilter<"CareerRoadmap">
+    overallProgress?: FloatFilter<"CareerRoadmap"> | number
+    completedSkills?: StringNullableListFilter<"CareerRoadmap">
+    radarData?: JsonNullableFilter<"CareerRoadmap">
+    weeklyFocusNow?: StringNullableListFilter<"CareerRoadmap">
+    successPrediction?: StringNullableFilter<"CareerRoadmap"> | string | null
+    lastUpdated?: DateTimeFilter<"CareerRoadmap"> | Date | string
+    createdAt?: DateTimeFilter<"CareerRoadmap"> | Date | string
+    updatedAt?: DateTimeFilter<"CareerRoadmap"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }
+
+  export type CareerRoadmapOrderByWithRelationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    currentRole?: SortOrder
+    targetRole?: SortOrder
+    timelineMonths?: SortOrder
+    skillGaps?: SortOrder
+    roadmapSteps?: SortOrder
+    overallProgress?: SortOrder
+    completedSkills?: SortOrder
+    radarData?: SortOrderInput | SortOrder
+    weeklyFocusNow?: SortOrder
+    successPrediction?: SortOrderInput | SortOrder
+    lastUpdated?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    user?: UserOrderByWithRelationInput
+  }
+
+  export type CareerRoadmapWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    userId?: string
+    AND?: CareerRoadmapWhereInput | CareerRoadmapWhereInput[]
+    OR?: CareerRoadmapWhereInput[]
+    NOT?: CareerRoadmapWhereInput | CareerRoadmapWhereInput[]
+    currentRole?: StringFilter<"CareerRoadmap"> | string
+    targetRole?: StringFilter<"CareerRoadmap"> | string
+    timelineMonths?: IntFilter<"CareerRoadmap"> | number
+    skillGaps?: JsonNullableListFilter<"CareerRoadmap">
+    roadmapSteps?: JsonNullableListFilter<"CareerRoadmap">
+    overallProgress?: FloatFilter<"CareerRoadmap"> | number
+    completedSkills?: StringNullableListFilter<"CareerRoadmap">
+    radarData?: JsonNullableFilter<"CareerRoadmap">
+    weeklyFocusNow?: StringNullableListFilter<"CareerRoadmap">
+    successPrediction?: StringNullableFilter<"CareerRoadmap"> | string | null
+    lastUpdated?: DateTimeFilter<"CareerRoadmap"> | Date | string
+    createdAt?: DateTimeFilter<"CareerRoadmap"> | Date | string
+    updatedAt?: DateTimeFilter<"CareerRoadmap"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }, "id" | "userId">
+
+  export type CareerRoadmapOrderByWithAggregationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    currentRole?: SortOrder
+    targetRole?: SortOrder
+    timelineMonths?: SortOrder
+    skillGaps?: SortOrder
+    roadmapSteps?: SortOrder
+    overallProgress?: SortOrder
+    completedSkills?: SortOrder
+    radarData?: SortOrderInput | SortOrder
+    weeklyFocusNow?: SortOrder
+    successPrediction?: SortOrderInput | SortOrder
+    lastUpdated?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: CareerRoadmapCountOrderByAggregateInput
+    _avg?: CareerRoadmapAvgOrderByAggregateInput
+    _max?: CareerRoadmapMaxOrderByAggregateInput
+    _min?: CareerRoadmapMinOrderByAggregateInput
+    _sum?: CareerRoadmapSumOrderByAggregateInput
+  }
+
+  export type CareerRoadmapScalarWhereWithAggregatesInput = {
+    AND?: CareerRoadmapScalarWhereWithAggregatesInput | CareerRoadmapScalarWhereWithAggregatesInput[]
+    OR?: CareerRoadmapScalarWhereWithAggregatesInput[]
+    NOT?: CareerRoadmapScalarWhereWithAggregatesInput | CareerRoadmapScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"CareerRoadmap"> | string
+    userId?: StringWithAggregatesFilter<"CareerRoadmap"> | string
+    currentRole?: StringWithAggregatesFilter<"CareerRoadmap"> | string
+    targetRole?: StringWithAggregatesFilter<"CareerRoadmap"> | string
+    timelineMonths?: IntWithAggregatesFilter<"CareerRoadmap"> | number
+    skillGaps?: JsonNullableListFilter<"CareerRoadmap">
+    roadmapSteps?: JsonNullableListFilter<"CareerRoadmap">
+    overallProgress?: FloatWithAggregatesFilter<"CareerRoadmap"> | number
+    completedSkills?: StringNullableListFilter<"CareerRoadmap">
+    radarData?: JsonNullableWithAggregatesFilter<"CareerRoadmap">
+    weeklyFocusNow?: StringNullableListFilter<"CareerRoadmap">
+    successPrediction?: StringNullableWithAggregatesFilter<"CareerRoadmap"> | string | null
+    lastUpdated?: DateTimeWithAggregatesFilter<"CareerRoadmap"> | Date | string
+    createdAt?: DateTimeWithAggregatesFilter<"CareerRoadmap"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"CareerRoadmap"> | Date | string
+  }
+
+  export type JobApplicationWhereInput = {
+    AND?: JobApplicationWhereInput | JobApplicationWhereInput[]
+    OR?: JobApplicationWhereInput[]
+    NOT?: JobApplicationWhereInput | JobApplicationWhereInput[]
+    id?: StringFilter<"JobApplication"> | string
+    userId?: StringFilter<"JobApplication"> | string
+    companyName?: StringFilter<"JobApplication"> | string
+    jobTitle?: StringFilter<"JobApplication"> | string
+    jobUrl?: StringNullableFilter<"JobApplication"> | string | null
+    salary?: StringNullableFilter<"JobApplication"> | string | null
+    location?: StringNullableFilter<"JobApplication"> | string | null
+    workType?: StringNullableFilter<"JobApplication"> | string | null
+    status?: EnumApplicationStatusFilter<"JobApplication"> | $Enums.ApplicationStatus
+    priority?: StringFilter<"JobApplication"> | string
+    appliedDate?: DateTimeNullableFilter<"JobApplication"> | Date | string | null
+    deadlineDate?: DateTimeNullableFilter<"JobApplication"> | Date | string | null
+    followUpDate?: DateTimeNullableFilter<"JobApplication"> | Date | string | null
+    notes?: StringNullableFilter<"JobApplication"> | string | null
+    jobDescription?: StringNullableFilter<"JobApplication"> | string | null
+    precisionWeaveId?: StringNullableFilter<"JobApplication"> | string | null
+    coverLetterId?: StringNullableFilter<"JobApplication"> | string | null
+    createdAt?: DateTimeFilter<"JobApplication"> | Date | string
+    updatedAt?: DateTimeFilter<"JobApplication"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }
+
+  export type JobApplicationOrderByWithRelationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    companyName?: SortOrder
+    jobTitle?: SortOrder
+    jobUrl?: SortOrderInput | SortOrder
+    salary?: SortOrderInput | SortOrder
+    location?: SortOrderInput | SortOrder
+    workType?: SortOrderInput | SortOrder
+    status?: SortOrder
+    priority?: SortOrder
+    appliedDate?: SortOrderInput | SortOrder
+    deadlineDate?: SortOrderInput | SortOrder
+    followUpDate?: SortOrderInput | SortOrder
+    notes?: SortOrderInput | SortOrder
+    jobDescription?: SortOrderInput | SortOrder
+    precisionWeaveId?: SortOrderInput | SortOrder
+    coverLetterId?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    user?: UserOrderByWithRelationInput
+  }
+
+  export type JobApplicationWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: JobApplicationWhereInput | JobApplicationWhereInput[]
+    OR?: JobApplicationWhereInput[]
+    NOT?: JobApplicationWhereInput | JobApplicationWhereInput[]
+    userId?: StringFilter<"JobApplication"> | string
+    companyName?: StringFilter<"JobApplication"> | string
+    jobTitle?: StringFilter<"JobApplication"> | string
+    jobUrl?: StringNullableFilter<"JobApplication"> | string | null
+    salary?: StringNullableFilter<"JobApplication"> | string | null
+    location?: StringNullableFilter<"JobApplication"> | string | null
+    workType?: StringNullableFilter<"JobApplication"> | string | null
+    status?: EnumApplicationStatusFilter<"JobApplication"> | $Enums.ApplicationStatus
+    priority?: StringFilter<"JobApplication"> | string
+    appliedDate?: DateTimeNullableFilter<"JobApplication"> | Date | string | null
+    deadlineDate?: DateTimeNullableFilter<"JobApplication"> | Date | string | null
+    followUpDate?: DateTimeNullableFilter<"JobApplication"> | Date | string | null
+    notes?: StringNullableFilter<"JobApplication"> | string | null
+    jobDescription?: StringNullableFilter<"JobApplication"> | string | null
+    precisionWeaveId?: StringNullableFilter<"JobApplication"> | string | null
+    coverLetterId?: StringNullableFilter<"JobApplication"> | string | null
+    createdAt?: DateTimeFilter<"JobApplication"> | Date | string
+    updatedAt?: DateTimeFilter<"JobApplication"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }, "id">
+
+  export type JobApplicationOrderByWithAggregationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    companyName?: SortOrder
+    jobTitle?: SortOrder
+    jobUrl?: SortOrderInput | SortOrder
+    salary?: SortOrderInput | SortOrder
+    location?: SortOrderInput | SortOrder
+    workType?: SortOrderInput | SortOrder
+    status?: SortOrder
+    priority?: SortOrder
+    appliedDate?: SortOrderInput | SortOrder
+    deadlineDate?: SortOrderInput | SortOrder
+    followUpDate?: SortOrderInput | SortOrder
+    notes?: SortOrderInput | SortOrder
+    jobDescription?: SortOrderInput | SortOrder
+    precisionWeaveId?: SortOrderInput | SortOrder
+    coverLetterId?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: JobApplicationCountOrderByAggregateInput
+    _max?: JobApplicationMaxOrderByAggregateInput
+    _min?: JobApplicationMinOrderByAggregateInput
+  }
+
+  export type JobApplicationScalarWhereWithAggregatesInput = {
+    AND?: JobApplicationScalarWhereWithAggregatesInput | JobApplicationScalarWhereWithAggregatesInput[]
+    OR?: JobApplicationScalarWhereWithAggregatesInput[]
+    NOT?: JobApplicationScalarWhereWithAggregatesInput | JobApplicationScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"JobApplication"> | string
+    userId?: StringWithAggregatesFilter<"JobApplication"> | string
+    companyName?: StringWithAggregatesFilter<"JobApplication"> | string
+    jobTitle?: StringWithAggregatesFilter<"JobApplication"> | string
+    jobUrl?: StringNullableWithAggregatesFilter<"JobApplication"> | string | null
+    salary?: StringNullableWithAggregatesFilter<"JobApplication"> | string | null
+    location?: StringNullableWithAggregatesFilter<"JobApplication"> | string | null
+    workType?: StringNullableWithAggregatesFilter<"JobApplication"> | string | null
+    status?: EnumApplicationStatusWithAggregatesFilter<"JobApplication"> | $Enums.ApplicationStatus
+    priority?: StringWithAggregatesFilter<"JobApplication"> | string
+    appliedDate?: DateTimeNullableWithAggregatesFilter<"JobApplication"> | Date | string | null
+    deadlineDate?: DateTimeNullableWithAggregatesFilter<"JobApplication"> | Date | string | null
+    followUpDate?: DateTimeNullableWithAggregatesFilter<"JobApplication"> | Date | string | null
+    notes?: StringNullableWithAggregatesFilter<"JobApplication"> | string | null
+    jobDescription?: StringNullableWithAggregatesFilter<"JobApplication"> | string | null
+    precisionWeaveId?: StringNullableWithAggregatesFilter<"JobApplication"> | string | null
+    coverLetterId?: StringNullableWithAggregatesFilter<"JobApplication"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"JobApplication"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"JobApplication"> | Date | string
+  }
+
+  export type AiMentorSessionWhereInput = {
+    AND?: AiMentorSessionWhereInput | AiMentorSessionWhereInput[]
+    OR?: AiMentorSessionWhereInput[]
+    NOT?: AiMentorSessionWhereInput | AiMentorSessionWhereInput[]
+    id?: StringFilter<"AiMentorSession"> | string
+    userId?: StringFilter<"AiMentorSession"> | string
+    title?: StringFilter<"AiMentorSession"> | string
+    messages?: JsonNullableListFilter<"AiMentorSession">
+    context?: StringNullableFilter<"AiMentorSession"> | string | null
+    category?: StringNullableFilter<"AiMentorSession"> | string | null
+    isArchived?: BoolFilter<"AiMentorSession"> | boolean
+    createdAt?: DateTimeFilter<"AiMentorSession"> | Date | string
+    updatedAt?: DateTimeFilter<"AiMentorSession"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }
+
+  export type AiMentorSessionOrderByWithRelationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    title?: SortOrder
+    messages?: SortOrder
+    context?: SortOrderInput | SortOrder
+    category?: SortOrderInput | SortOrder
+    isArchived?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    user?: UserOrderByWithRelationInput
+  }
+
+  export type AiMentorSessionWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: AiMentorSessionWhereInput | AiMentorSessionWhereInput[]
+    OR?: AiMentorSessionWhereInput[]
+    NOT?: AiMentorSessionWhereInput | AiMentorSessionWhereInput[]
+    userId?: StringFilter<"AiMentorSession"> | string
+    title?: StringFilter<"AiMentorSession"> | string
+    messages?: JsonNullableListFilter<"AiMentorSession">
+    context?: StringNullableFilter<"AiMentorSession"> | string | null
+    category?: StringNullableFilter<"AiMentorSession"> | string | null
+    isArchived?: BoolFilter<"AiMentorSession"> | boolean
+    createdAt?: DateTimeFilter<"AiMentorSession"> | Date | string
+    updatedAt?: DateTimeFilter<"AiMentorSession"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }, "id">
+
+  export type AiMentorSessionOrderByWithAggregationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    title?: SortOrder
+    messages?: SortOrder
+    context?: SortOrderInput | SortOrder
+    category?: SortOrderInput | SortOrder
+    isArchived?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: AiMentorSessionCountOrderByAggregateInput
+    _max?: AiMentorSessionMaxOrderByAggregateInput
+    _min?: AiMentorSessionMinOrderByAggregateInput
+  }
+
+  export type AiMentorSessionScalarWhereWithAggregatesInput = {
+    AND?: AiMentorSessionScalarWhereWithAggregatesInput | AiMentorSessionScalarWhereWithAggregatesInput[]
+    OR?: AiMentorSessionScalarWhereWithAggregatesInput[]
+    NOT?: AiMentorSessionScalarWhereWithAggregatesInput | AiMentorSessionScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"AiMentorSession"> | string
+    userId?: StringWithAggregatesFilter<"AiMentorSession"> | string
+    title?: StringWithAggregatesFilter<"AiMentorSession"> | string
+    messages?: JsonNullableListFilter<"AiMentorSession">
+    context?: StringNullableWithAggregatesFilter<"AiMentorSession"> | string | null
+    category?: StringNullableWithAggregatesFilter<"AiMentorSession"> | string | null
+    isArchived?: BoolWithAggregatesFilter<"AiMentorSession"> | boolean
+    createdAt?: DateTimeWithAggregatesFilter<"AiMentorSession"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"AiMentorSession"> | Date | string
+  }
+
   export type UserCreateInput = {
     id?: string
     clerkUserId: string
@@ -21981,6 +30457,12 @@ export namespace Prisma {
     notifications?: NotificationCreateNestedManyWithoutUserInput
     interviewIqInterviews?: InterviewIQInterviewCreateNestedManyWithoutUserInput
     interviewIqPayments?: InterviewIQPaymentCreateNestedManyWithoutUserInput
+    userCredits?: UserCreditsCreateNestedOneWithoutUserInput
+    creditTransactions?: CreditTransactionCreateNestedManyWithoutUserInput
+    precisionWeaves?: PrecisionWeaveCreateNestedManyWithoutUserInput
+    careerRoadmap?: CareerRoadmapCreateNestedOneWithoutUserInput
+    jobApplications?: JobApplicationCreateNestedManyWithoutUserInput
+    aiMentorSessions?: AiMentorSessionCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateInput = {
@@ -22010,6 +30492,12 @@ export namespace Prisma {
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
     interviewIqInterviews?: InterviewIQInterviewUncheckedCreateNestedManyWithoutUserInput
     interviewIqPayments?: InterviewIQPaymentUncheckedCreateNestedManyWithoutUserInput
+    userCredits?: UserCreditsUncheckedCreateNestedOneWithoutUserInput
+    creditTransactions?: CreditTransactionUncheckedCreateNestedManyWithoutUserInput
+    precisionWeaves?: PrecisionWeaveUncheckedCreateNestedManyWithoutUserInput
+    careerRoadmap?: CareerRoadmapUncheckedCreateNestedOneWithoutUserInput
+    jobApplications?: JobApplicationUncheckedCreateNestedManyWithoutUserInput
+    aiMentorSessions?: AiMentorSessionUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserUpdateInput = {
@@ -22039,6 +30527,12 @@ export namespace Prisma {
     notifications?: NotificationUpdateManyWithoutUserNestedInput
     interviewIqInterviews?: InterviewIQInterviewUpdateManyWithoutUserNestedInput
     interviewIqPayments?: InterviewIQPaymentUpdateManyWithoutUserNestedInput
+    userCredits?: UserCreditsUpdateOneWithoutUserNestedInput
+    creditTransactions?: CreditTransactionUpdateManyWithoutUserNestedInput
+    precisionWeaves?: PrecisionWeaveUpdateManyWithoutUserNestedInput
+    careerRoadmap?: CareerRoadmapUpdateOneWithoutUserNestedInput
+    jobApplications?: JobApplicationUpdateManyWithoutUserNestedInput
+    aiMentorSessions?: AiMentorSessionUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateInput = {
@@ -22068,6 +30562,12 @@ export namespace Prisma {
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
     interviewIqInterviews?: InterviewIQInterviewUncheckedUpdateManyWithoutUserNestedInput
     interviewIqPayments?: InterviewIQPaymentUncheckedUpdateManyWithoutUserNestedInput
+    userCredits?: UserCreditsUncheckedUpdateOneWithoutUserNestedInput
+    creditTransactions?: CreditTransactionUncheckedUpdateManyWithoutUserNestedInput
+    precisionWeaves?: PrecisionWeaveUncheckedUpdateManyWithoutUserNestedInput
+    careerRoadmap?: CareerRoadmapUncheckedUpdateOneWithoutUserNestedInput
+    jobApplications?: JobApplicationUncheckedUpdateManyWithoutUserNestedInput
+    aiMentorSessions?: AiMentorSessionUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateManyInput = {
@@ -22121,6 +30621,151 @@ export namespace Prisma {
     mentorStatus?: EnumMentorStatusFieldUpdateOperationsInput | $Enums.MentorStatus
     mentorStatusReason?: NullableStringFieldUpdateOperationsInput | string | null
     mentorStatusUpdatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type UserCreditsCreateInput = {
+    id?: string
+    dailyCredits?: number
+    bonusCredits?: number
+    paidCredits?: number
+    lastDailyReset?: Date | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutUserCreditsInput
+  }
+
+  export type UserCreditsUncheckedCreateInput = {
+    id?: string
+    userId: string
+    dailyCredits?: number
+    bonusCredits?: number
+    paidCredits?: number
+    lastDailyReset?: Date | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type UserCreditsUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    dailyCredits?: IntFieldUpdateOperationsInput | number
+    bonusCredits?: IntFieldUpdateOperationsInput | number
+    paidCredits?: IntFieldUpdateOperationsInput | number
+    lastDailyReset?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutUserCreditsNestedInput
+  }
+
+  export type UserCreditsUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    dailyCredits?: IntFieldUpdateOperationsInput | number
+    bonusCredits?: IntFieldUpdateOperationsInput | number
+    paidCredits?: IntFieldUpdateOperationsInput | number
+    lastDailyReset?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type UserCreditsCreateManyInput = {
+    id?: string
+    userId: string
+    dailyCredits?: number
+    bonusCredits?: number
+    paidCredits?: number
+    lastDailyReset?: Date | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type UserCreditsUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    dailyCredits?: IntFieldUpdateOperationsInput | number
+    bonusCredits?: IntFieldUpdateOperationsInput | number
+    paidCredits?: IntFieldUpdateOperationsInput | number
+    lastDailyReset?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type UserCreditsUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    dailyCredits?: IntFieldUpdateOperationsInput | number
+    bonusCredits?: IntFieldUpdateOperationsInput | number
+    paidCredits?: IntFieldUpdateOperationsInput | number
+    lastDailyReset?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CreditTransactionCreateInput = {
+    id?: string
+    amount: number
+    type: $Enums.CreditTransactionType
+    description: string
+    featureUsed?: string | null
+    createdAt?: Date | string
+    user: UserCreateNestedOneWithoutCreditTransactionsInput
+  }
+
+  export type CreditTransactionUncheckedCreateInput = {
+    id?: string
+    userId: string
+    amount: number
+    type: $Enums.CreditTransactionType
+    description: string
+    featureUsed?: string | null
+    createdAt?: Date | string
+  }
+
+  export type CreditTransactionUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    amount?: IntFieldUpdateOperationsInput | number
+    type?: EnumCreditTransactionTypeFieldUpdateOperationsInput | $Enums.CreditTransactionType
+    description?: StringFieldUpdateOperationsInput | string
+    featureUsed?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutCreditTransactionsNestedInput
+  }
+
+  export type CreditTransactionUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    amount?: IntFieldUpdateOperationsInput | number
+    type?: EnumCreditTransactionTypeFieldUpdateOperationsInput | $Enums.CreditTransactionType
+    description?: StringFieldUpdateOperationsInput | string
+    featureUsed?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CreditTransactionCreateManyInput = {
+    id?: string
+    userId: string
+    amount: number
+    type: $Enums.CreditTransactionType
+    description: string
+    featureUsed?: string | null
+    createdAt?: Date | string
+  }
+
+  export type CreditTransactionUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    amount?: IntFieldUpdateOperationsInput | number
+    type?: EnumCreditTransactionTypeFieldUpdateOperationsInput | $Enums.CreditTransactionType
+    description?: StringFieldUpdateOperationsInput | string
+    featureUsed?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CreditTransactionUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    amount?: IntFieldUpdateOperationsInput | number
+    type?: EnumCreditTransactionTypeFieldUpdateOperationsInput | $Enums.CreditTransactionType
+    description?: StringFieldUpdateOperationsInput | string
+    featureUsed?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type InterviewIQInterviewCreateInput = {
@@ -23383,6 +32028,478 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type PrecisionWeaveCreateInput = {
+    id?: string
+    jobTitle: string
+    companyName: string
+    jobDescription: string
+    originalResume: string
+    refinedResume: string
+    atsScoreBefore?: number | null
+    atsScoreAfter?: number | null
+    matchedKeywords?: PrecisionWeaveCreatematchedKeywordsInput | string[]
+    missingKeywords?: PrecisionWeaveCreatemissingKeywordsInput | string[]
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutPrecisionWeavesInput
+  }
+
+  export type PrecisionWeaveUncheckedCreateInput = {
+    id?: string
+    userId: string
+    jobTitle: string
+    companyName: string
+    jobDescription: string
+    originalResume: string
+    refinedResume: string
+    atsScoreBefore?: number | null
+    atsScoreAfter?: number | null
+    matchedKeywords?: PrecisionWeaveCreatematchedKeywordsInput | string[]
+    missingKeywords?: PrecisionWeaveCreatemissingKeywordsInput | string[]
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PrecisionWeaveUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    jobTitle?: StringFieldUpdateOperationsInput | string
+    companyName?: StringFieldUpdateOperationsInput | string
+    jobDescription?: StringFieldUpdateOperationsInput | string
+    originalResume?: StringFieldUpdateOperationsInput | string
+    refinedResume?: StringFieldUpdateOperationsInput | string
+    atsScoreBefore?: NullableFloatFieldUpdateOperationsInput | number | null
+    atsScoreAfter?: NullableFloatFieldUpdateOperationsInput | number | null
+    matchedKeywords?: PrecisionWeaveUpdatematchedKeywordsInput | string[]
+    missingKeywords?: PrecisionWeaveUpdatemissingKeywordsInput | string[]
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutPrecisionWeavesNestedInput
+  }
+
+  export type PrecisionWeaveUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    jobTitle?: StringFieldUpdateOperationsInput | string
+    companyName?: StringFieldUpdateOperationsInput | string
+    jobDescription?: StringFieldUpdateOperationsInput | string
+    originalResume?: StringFieldUpdateOperationsInput | string
+    refinedResume?: StringFieldUpdateOperationsInput | string
+    atsScoreBefore?: NullableFloatFieldUpdateOperationsInput | number | null
+    atsScoreAfter?: NullableFloatFieldUpdateOperationsInput | number | null
+    matchedKeywords?: PrecisionWeaveUpdatematchedKeywordsInput | string[]
+    missingKeywords?: PrecisionWeaveUpdatemissingKeywordsInput | string[]
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PrecisionWeaveCreateManyInput = {
+    id?: string
+    userId: string
+    jobTitle: string
+    companyName: string
+    jobDescription: string
+    originalResume: string
+    refinedResume: string
+    atsScoreBefore?: number | null
+    atsScoreAfter?: number | null
+    matchedKeywords?: PrecisionWeaveCreatematchedKeywordsInput | string[]
+    missingKeywords?: PrecisionWeaveCreatemissingKeywordsInput | string[]
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PrecisionWeaveUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    jobTitle?: StringFieldUpdateOperationsInput | string
+    companyName?: StringFieldUpdateOperationsInput | string
+    jobDescription?: StringFieldUpdateOperationsInput | string
+    originalResume?: StringFieldUpdateOperationsInput | string
+    refinedResume?: StringFieldUpdateOperationsInput | string
+    atsScoreBefore?: NullableFloatFieldUpdateOperationsInput | number | null
+    atsScoreAfter?: NullableFloatFieldUpdateOperationsInput | number | null
+    matchedKeywords?: PrecisionWeaveUpdatematchedKeywordsInput | string[]
+    missingKeywords?: PrecisionWeaveUpdatemissingKeywordsInput | string[]
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PrecisionWeaveUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    jobTitle?: StringFieldUpdateOperationsInput | string
+    companyName?: StringFieldUpdateOperationsInput | string
+    jobDescription?: StringFieldUpdateOperationsInput | string
+    originalResume?: StringFieldUpdateOperationsInput | string
+    refinedResume?: StringFieldUpdateOperationsInput | string
+    atsScoreBefore?: NullableFloatFieldUpdateOperationsInput | number | null
+    atsScoreAfter?: NullableFloatFieldUpdateOperationsInput | number | null
+    matchedKeywords?: PrecisionWeaveUpdatematchedKeywordsInput | string[]
+    missingKeywords?: PrecisionWeaveUpdatemissingKeywordsInput | string[]
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CareerRoadmapCreateInput = {
+    id?: string
+    currentRole: string
+    targetRole: string
+    timelineMonths: number
+    skillGaps?: CareerRoadmapCreateskillGapsInput | InputJsonValue[]
+    roadmapSteps?: CareerRoadmapCreateroadmapStepsInput | InputJsonValue[]
+    overallProgress?: number
+    completedSkills?: CareerRoadmapCreatecompletedSkillsInput | string[]
+    radarData?: NullableJsonNullValueInput | InputJsonValue
+    weeklyFocusNow?: CareerRoadmapCreateweeklyFocusNowInput | string[]
+    successPrediction?: string | null
+    lastUpdated?: Date | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutCareerRoadmapInput
+  }
+
+  export type CareerRoadmapUncheckedCreateInput = {
+    id?: string
+    userId: string
+    currentRole: string
+    targetRole: string
+    timelineMonths: number
+    skillGaps?: CareerRoadmapCreateskillGapsInput | InputJsonValue[]
+    roadmapSteps?: CareerRoadmapCreateroadmapStepsInput | InputJsonValue[]
+    overallProgress?: number
+    completedSkills?: CareerRoadmapCreatecompletedSkillsInput | string[]
+    radarData?: NullableJsonNullValueInput | InputJsonValue
+    weeklyFocusNow?: CareerRoadmapCreateweeklyFocusNowInput | string[]
+    successPrediction?: string | null
+    lastUpdated?: Date | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type CareerRoadmapUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    currentRole?: StringFieldUpdateOperationsInput | string
+    targetRole?: StringFieldUpdateOperationsInput | string
+    timelineMonths?: IntFieldUpdateOperationsInput | number
+    skillGaps?: CareerRoadmapUpdateskillGapsInput | InputJsonValue[]
+    roadmapSteps?: CareerRoadmapUpdateroadmapStepsInput | InputJsonValue[]
+    overallProgress?: FloatFieldUpdateOperationsInput | number
+    completedSkills?: CareerRoadmapUpdatecompletedSkillsInput | string[]
+    radarData?: NullableJsonNullValueInput | InputJsonValue
+    weeklyFocusNow?: CareerRoadmapUpdateweeklyFocusNowInput | string[]
+    successPrediction?: NullableStringFieldUpdateOperationsInput | string | null
+    lastUpdated?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutCareerRoadmapNestedInput
+  }
+
+  export type CareerRoadmapUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    currentRole?: StringFieldUpdateOperationsInput | string
+    targetRole?: StringFieldUpdateOperationsInput | string
+    timelineMonths?: IntFieldUpdateOperationsInput | number
+    skillGaps?: CareerRoadmapUpdateskillGapsInput | InputJsonValue[]
+    roadmapSteps?: CareerRoadmapUpdateroadmapStepsInput | InputJsonValue[]
+    overallProgress?: FloatFieldUpdateOperationsInput | number
+    completedSkills?: CareerRoadmapUpdatecompletedSkillsInput | string[]
+    radarData?: NullableJsonNullValueInput | InputJsonValue
+    weeklyFocusNow?: CareerRoadmapUpdateweeklyFocusNowInput | string[]
+    successPrediction?: NullableStringFieldUpdateOperationsInput | string | null
+    lastUpdated?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CareerRoadmapCreateManyInput = {
+    id?: string
+    userId: string
+    currentRole: string
+    targetRole: string
+    timelineMonths: number
+    skillGaps?: CareerRoadmapCreateskillGapsInput | InputJsonValue[]
+    roadmapSteps?: CareerRoadmapCreateroadmapStepsInput | InputJsonValue[]
+    overallProgress?: number
+    completedSkills?: CareerRoadmapCreatecompletedSkillsInput | string[]
+    radarData?: NullableJsonNullValueInput | InputJsonValue
+    weeklyFocusNow?: CareerRoadmapCreateweeklyFocusNowInput | string[]
+    successPrediction?: string | null
+    lastUpdated?: Date | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type CareerRoadmapUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    currentRole?: StringFieldUpdateOperationsInput | string
+    targetRole?: StringFieldUpdateOperationsInput | string
+    timelineMonths?: IntFieldUpdateOperationsInput | number
+    skillGaps?: CareerRoadmapUpdateskillGapsInput | InputJsonValue[]
+    roadmapSteps?: CareerRoadmapUpdateroadmapStepsInput | InputJsonValue[]
+    overallProgress?: FloatFieldUpdateOperationsInput | number
+    completedSkills?: CareerRoadmapUpdatecompletedSkillsInput | string[]
+    radarData?: NullableJsonNullValueInput | InputJsonValue
+    weeklyFocusNow?: CareerRoadmapUpdateweeklyFocusNowInput | string[]
+    successPrediction?: NullableStringFieldUpdateOperationsInput | string | null
+    lastUpdated?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CareerRoadmapUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    currentRole?: StringFieldUpdateOperationsInput | string
+    targetRole?: StringFieldUpdateOperationsInput | string
+    timelineMonths?: IntFieldUpdateOperationsInput | number
+    skillGaps?: CareerRoadmapUpdateskillGapsInput | InputJsonValue[]
+    roadmapSteps?: CareerRoadmapUpdateroadmapStepsInput | InputJsonValue[]
+    overallProgress?: FloatFieldUpdateOperationsInput | number
+    completedSkills?: CareerRoadmapUpdatecompletedSkillsInput | string[]
+    radarData?: NullableJsonNullValueInput | InputJsonValue
+    weeklyFocusNow?: CareerRoadmapUpdateweeklyFocusNowInput | string[]
+    successPrediction?: NullableStringFieldUpdateOperationsInput | string | null
+    lastUpdated?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type JobApplicationCreateInput = {
+    id?: string
+    companyName: string
+    jobTitle: string
+    jobUrl?: string | null
+    salary?: string | null
+    location?: string | null
+    workType?: string | null
+    status?: $Enums.ApplicationStatus
+    priority?: string
+    appliedDate?: Date | string | null
+    deadlineDate?: Date | string | null
+    followUpDate?: Date | string | null
+    notes?: string | null
+    jobDescription?: string | null
+    precisionWeaveId?: string | null
+    coverLetterId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutJobApplicationsInput
+  }
+
+  export type JobApplicationUncheckedCreateInput = {
+    id?: string
+    userId: string
+    companyName: string
+    jobTitle: string
+    jobUrl?: string | null
+    salary?: string | null
+    location?: string | null
+    workType?: string | null
+    status?: $Enums.ApplicationStatus
+    priority?: string
+    appliedDate?: Date | string | null
+    deadlineDate?: Date | string | null
+    followUpDate?: Date | string | null
+    notes?: string | null
+    jobDescription?: string | null
+    precisionWeaveId?: string | null
+    coverLetterId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type JobApplicationUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyName?: StringFieldUpdateOperationsInput | string
+    jobTitle?: StringFieldUpdateOperationsInput | string
+    jobUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    salary?: NullableStringFieldUpdateOperationsInput | string | null
+    location?: NullableStringFieldUpdateOperationsInput | string | null
+    workType?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumApplicationStatusFieldUpdateOperationsInput | $Enums.ApplicationStatus
+    priority?: StringFieldUpdateOperationsInput | string
+    appliedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deadlineDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    followUpDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    jobDescription?: NullableStringFieldUpdateOperationsInput | string | null
+    precisionWeaveId?: NullableStringFieldUpdateOperationsInput | string | null
+    coverLetterId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutJobApplicationsNestedInput
+  }
+
+  export type JobApplicationUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    companyName?: StringFieldUpdateOperationsInput | string
+    jobTitle?: StringFieldUpdateOperationsInput | string
+    jobUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    salary?: NullableStringFieldUpdateOperationsInput | string | null
+    location?: NullableStringFieldUpdateOperationsInput | string | null
+    workType?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumApplicationStatusFieldUpdateOperationsInput | $Enums.ApplicationStatus
+    priority?: StringFieldUpdateOperationsInput | string
+    appliedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deadlineDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    followUpDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    jobDescription?: NullableStringFieldUpdateOperationsInput | string | null
+    precisionWeaveId?: NullableStringFieldUpdateOperationsInput | string | null
+    coverLetterId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type JobApplicationCreateManyInput = {
+    id?: string
+    userId: string
+    companyName: string
+    jobTitle: string
+    jobUrl?: string | null
+    salary?: string | null
+    location?: string | null
+    workType?: string | null
+    status?: $Enums.ApplicationStatus
+    priority?: string
+    appliedDate?: Date | string | null
+    deadlineDate?: Date | string | null
+    followUpDate?: Date | string | null
+    notes?: string | null
+    jobDescription?: string | null
+    precisionWeaveId?: string | null
+    coverLetterId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type JobApplicationUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyName?: StringFieldUpdateOperationsInput | string
+    jobTitle?: StringFieldUpdateOperationsInput | string
+    jobUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    salary?: NullableStringFieldUpdateOperationsInput | string | null
+    location?: NullableStringFieldUpdateOperationsInput | string | null
+    workType?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumApplicationStatusFieldUpdateOperationsInput | $Enums.ApplicationStatus
+    priority?: StringFieldUpdateOperationsInput | string
+    appliedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deadlineDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    followUpDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    jobDescription?: NullableStringFieldUpdateOperationsInput | string | null
+    precisionWeaveId?: NullableStringFieldUpdateOperationsInput | string | null
+    coverLetterId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type JobApplicationUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    companyName?: StringFieldUpdateOperationsInput | string
+    jobTitle?: StringFieldUpdateOperationsInput | string
+    jobUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    salary?: NullableStringFieldUpdateOperationsInput | string | null
+    location?: NullableStringFieldUpdateOperationsInput | string | null
+    workType?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumApplicationStatusFieldUpdateOperationsInput | $Enums.ApplicationStatus
+    priority?: StringFieldUpdateOperationsInput | string
+    appliedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deadlineDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    followUpDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    jobDescription?: NullableStringFieldUpdateOperationsInput | string | null
+    precisionWeaveId?: NullableStringFieldUpdateOperationsInput | string | null
+    coverLetterId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AiMentorSessionCreateInput = {
+    id?: string
+    title: string
+    messages?: AiMentorSessionCreatemessagesInput | InputJsonValue[]
+    context?: string | null
+    category?: string | null
+    isArchived?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutAiMentorSessionsInput
+  }
+
+  export type AiMentorSessionUncheckedCreateInput = {
+    id?: string
+    userId: string
+    title: string
+    messages?: AiMentorSessionCreatemessagesInput | InputJsonValue[]
+    context?: string | null
+    category?: string | null
+    isArchived?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type AiMentorSessionUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    messages?: AiMentorSessionUpdatemessagesInput | InputJsonValue[]
+    context?: NullableStringFieldUpdateOperationsInput | string | null
+    category?: NullableStringFieldUpdateOperationsInput | string | null
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutAiMentorSessionsNestedInput
+  }
+
+  export type AiMentorSessionUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    messages?: AiMentorSessionUpdatemessagesInput | InputJsonValue[]
+    context?: NullableStringFieldUpdateOperationsInput | string | null
+    category?: NullableStringFieldUpdateOperationsInput | string | null
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AiMentorSessionCreateManyInput = {
+    id?: string
+    userId: string
+    title: string
+    messages?: AiMentorSessionCreatemessagesInput | InputJsonValue[]
+    context?: string | null
+    category?: string | null
+    isArchived?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type AiMentorSessionUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    messages?: AiMentorSessionUpdatemessagesInput | InputJsonValue[]
+    context?: NullableStringFieldUpdateOperationsInput | string | null
+    category?: NullableStringFieldUpdateOperationsInput | string | null
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AiMentorSessionUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    messages?: AiMentorSessionUpdatemessagesInput | InputJsonValue[]
+    context?: NullableStringFieldUpdateOperationsInput | string | null
+    category?: NullableStringFieldUpdateOperationsInput | string | null
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type StringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -23541,6 +32658,40 @@ export namespace Prisma {
     none?: InterviewIQPaymentWhereInput
   }
 
+  export type UserCreditsNullableScalarRelationFilter = {
+    is?: UserCreditsWhereInput | null
+    isNot?: UserCreditsWhereInput | null
+  }
+
+  export type CreditTransactionListRelationFilter = {
+    every?: CreditTransactionWhereInput
+    some?: CreditTransactionWhereInput
+    none?: CreditTransactionWhereInput
+  }
+
+  export type PrecisionWeaveListRelationFilter = {
+    every?: PrecisionWeaveWhereInput
+    some?: PrecisionWeaveWhereInput
+    none?: PrecisionWeaveWhereInput
+  }
+
+  export type CareerRoadmapNullableScalarRelationFilter = {
+    is?: CareerRoadmapWhereInput | null
+    isNot?: CareerRoadmapWhereInput | null
+  }
+
+  export type JobApplicationListRelationFilter = {
+    every?: JobApplicationWhereInput
+    some?: JobApplicationWhereInput
+    none?: JobApplicationWhereInput
+  }
+
+  export type AiMentorSessionListRelationFilter = {
+    every?: AiMentorSessionWhereInput
+    some?: AiMentorSessionWhereInput
+    none?: AiMentorSessionWhereInput
+  }
+
   export type SortOrderInput = {
     sort: SortOrder
     nulls?: NullsOrder
@@ -23579,6 +32730,22 @@ export namespace Prisma {
   }
 
   export type InterviewIQPaymentOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type CreditTransactionOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type PrecisionWeaveOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type JobApplicationOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type AiMentorSessionOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -23749,6 +32916,111 @@ export namespace Prisma {
     _min?: NestedDateTimeNullableFilter<$PrismaModel>
     _max?: NestedDateTimeNullableFilter<$PrismaModel>
   }
+
+  export type UserScalarRelationFilter = {
+    is?: UserWhereInput
+    isNot?: UserWhereInput
+  }
+
+  export type UserCreditsCountOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    dailyCredits?: SortOrder
+    bonusCredits?: SortOrder
+    paidCredits?: SortOrder
+    lastDailyReset?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type UserCreditsAvgOrderByAggregateInput = {
+    dailyCredits?: SortOrder
+    bonusCredits?: SortOrder
+    paidCredits?: SortOrder
+  }
+
+  export type UserCreditsMaxOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    dailyCredits?: SortOrder
+    bonusCredits?: SortOrder
+    paidCredits?: SortOrder
+    lastDailyReset?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type UserCreditsMinOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    dailyCredits?: SortOrder
+    bonusCredits?: SortOrder
+    paidCredits?: SortOrder
+    lastDailyReset?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type UserCreditsSumOrderByAggregateInput = {
+    dailyCredits?: SortOrder
+    bonusCredits?: SortOrder
+    paidCredits?: SortOrder
+  }
+
+  export type EnumCreditTransactionTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.CreditTransactionType | EnumCreditTransactionTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.CreditTransactionType[] | ListEnumCreditTransactionTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.CreditTransactionType[] | ListEnumCreditTransactionTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumCreditTransactionTypeFilter<$PrismaModel> | $Enums.CreditTransactionType
+  }
+
+  export type CreditTransactionCountOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    amount?: SortOrder
+    type?: SortOrder
+    description?: SortOrder
+    featureUsed?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type CreditTransactionAvgOrderByAggregateInput = {
+    amount?: SortOrder
+  }
+
+  export type CreditTransactionMaxOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    amount?: SortOrder
+    type?: SortOrder
+    description?: SortOrder
+    featureUsed?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type CreditTransactionMinOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    amount?: SortOrder
+    type?: SortOrder
+    description?: SortOrder
+    featureUsed?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type CreditTransactionSumOrderByAggregateInput = {
+    amount?: SortOrder
+  }
+
+  export type EnumCreditTransactionTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.CreditTransactionType | EnumCreditTransactionTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.CreditTransactionType[] | ListEnumCreditTransactionTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.CreditTransactionType[] | ListEnumCreditTransactionTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumCreditTransactionTypeWithAggregatesFilter<$PrismaModel> | $Enums.CreditTransactionType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumCreditTransactionTypeFilter<$PrismaModel>
+    _max?: NestedEnumCreditTransactionTypeFilter<$PrismaModel>
+  }
   export type JsonNullableFilter<$PrismaModel = never> =
     | PatchUndefined<
         Either<Required<JsonNullableFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableFilterBase<$PrismaModel>>, 'path'>>,
@@ -23782,11 +33054,6 @@ export namespace Prisma {
     gt?: number | FloatFieldRefInput<$PrismaModel>
     gte?: number | FloatFieldRefInput<$PrismaModel>
     not?: NestedFloatFilter<$PrismaModel> | number
-  }
-
-  export type UserScalarRelationFilter = {
-    is?: UserWhereInput
-    isNot?: UserWhereInput
   }
 
   export type InterviewIQInterviewCountOrderByAggregateInput = {
@@ -24591,6 +33858,244 @@ export namespace Prisma {
     createdAt?: SortOrder
   }
 
+  export type PrecisionWeaveCountOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    jobTitle?: SortOrder
+    companyName?: SortOrder
+    jobDescription?: SortOrder
+    originalResume?: SortOrder
+    refinedResume?: SortOrder
+    atsScoreBefore?: SortOrder
+    atsScoreAfter?: SortOrder
+    matchedKeywords?: SortOrder
+    missingKeywords?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type PrecisionWeaveAvgOrderByAggregateInput = {
+    atsScoreBefore?: SortOrder
+    atsScoreAfter?: SortOrder
+  }
+
+  export type PrecisionWeaveMaxOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    jobTitle?: SortOrder
+    companyName?: SortOrder
+    jobDescription?: SortOrder
+    originalResume?: SortOrder
+    refinedResume?: SortOrder
+    atsScoreBefore?: SortOrder
+    atsScoreAfter?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type PrecisionWeaveMinOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    jobTitle?: SortOrder
+    companyName?: SortOrder
+    jobDescription?: SortOrder
+    originalResume?: SortOrder
+    refinedResume?: SortOrder
+    atsScoreBefore?: SortOrder
+    atsScoreAfter?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type PrecisionWeaveSumOrderByAggregateInput = {
+    atsScoreBefore?: SortOrder
+    atsScoreAfter?: SortOrder
+  }
+
+  export type CareerRoadmapCountOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    currentRole?: SortOrder
+    targetRole?: SortOrder
+    timelineMonths?: SortOrder
+    skillGaps?: SortOrder
+    roadmapSteps?: SortOrder
+    overallProgress?: SortOrder
+    completedSkills?: SortOrder
+    radarData?: SortOrder
+    weeklyFocusNow?: SortOrder
+    successPrediction?: SortOrder
+    lastUpdated?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type CareerRoadmapAvgOrderByAggregateInput = {
+    timelineMonths?: SortOrder
+    overallProgress?: SortOrder
+  }
+
+  export type CareerRoadmapMaxOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    currentRole?: SortOrder
+    targetRole?: SortOrder
+    timelineMonths?: SortOrder
+    overallProgress?: SortOrder
+    successPrediction?: SortOrder
+    lastUpdated?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type CareerRoadmapMinOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    currentRole?: SortOrder
+    targetRole?: SortOrder
+    timelineMonths?: SortOrder
+    overallProgress?: SortOrder
+    successPrediction?: SortOrder
+    lastUpdated?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type CareerRoadmapSumOrderByAggregateInput = {
+    timelineMonths?: SortOrder
+    overallProgress?: SortOrder
+  }
+
+  export type EnumApplicationStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.ApplicationStatus | EnumApplicationStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.ApplicationStatus[] | ListEnumApplicationStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ApplicationStatus[] | ListEnumApplicationStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumApplicationStatusFilter<$PrismaModel> | $Enums.ApplicationStatus
+  }
+
+  export type JobApplicationCountOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    companyName?: SortOrder
+    jobTitle?: SortOrder
+    jobUrl?: SortOrder
+    salary?: SortOrder
+    location?: SortOrder
+    workType?: SortOrder
+    status?: SortOrder
+    priority?: SortOrder
+    appliedDate?: SortOrder
+    deadlineDate?: SortOrder
+    followUpDate?: SortOrder
+    notes?: SortOrder
+    jobDescription?: SortOrder
+    precisionWeaveId?: SortOrder
+    coverLetterId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type JobApplicationMaxOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    companyName?: SortOrder
+    jobTitle?: SortOrder
+    jobUrl?: SortOrder
+    salary?: SortOrder
+    location?: SortOrder
+    workType?: SortOrder
+    status?: SortOrder
+    priority?: SortOrder
+    appliedDate?: SortOrder
+    deadlineDate?: SortOrder
+    followUpDate?: SortOrder
+    notes?: SortOrder
+    jobDescription?: SortOrder
+    precisionWeaveId?: SortOrder
+    coverLetterId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type JobApplicationMinOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    companyName?: SortOrder
+    jobTitle?: SortOrder
+    jobUrl?: SortOrder
+    salary?: SortOrder
+    location?: SortOrder
+    workType?: SortOrder
+    status?: SortOrder
+    priority?: SortOrder
+    appliedDate?: SortOrder
+    deadlineDate?: SortOrder
+    followUpDate?: SortOrder
+    notes?: SortOrder
+    jobDescription?: SortOrder
+    precisionWeaveId?: SortOrder
+    coverLetterId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type EnumApplicationStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.ApplicationStatus | EnumApplicationStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.ApplicationStatus[] | ListEnumApplicationStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ApplicationStatus[] | ListEnumApplicationStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumApplicationStatusWithAggregatesFilter<$PrismaModel> | $Enums.ApplicationStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumApplicationStatusFilter<$PrismaModel>
+    _max?: NestedEnumApplicationStatusFilter<$PrismaModel>
+  }
+
+  export type BoolFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolFilter<$PrismaModel> | boolean
+  }
+
+  export type AiMentorSessionCountOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    title?: SortOrder
+    messages?: SortOrder
+    context?: SortOrder
+    category?: SortOrder
+    isArchived?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type AiMentorSessionMaxOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    title?: SortOrder
+    context?: SortOrder
+    category?: SortOrder
+    isArchived?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type AiMentorSessionMinOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    title?: SortOrder
+    context?: SortOrder
+    category?: SortOrder
+    isArchived?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type BoolWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedBoolFilter<$PrismaModel>
+    _max?: NestedBoolFilter<$PrismaModel>
+  }
+
   export type UserCreateskillsInput = {
     set: string[]
   }
@@ -24676,6 +34181,46 @@ export namespace Prisma {
     connect?: InterviewIQPaymentWhereUniqueInput | InterviewIQPaymentWhereUniqueInput[]
   }
 
+  export type UserCreditsCreateNestedOneWithoutUserInput = {
+    create?: XOR<UserCreditsCreateWithoutUserInput, UserCreditsUncheckedCreateWithoutUserInput>
+    connectOrCreate?: UserCreditsCreateOrConnectWithoutUserInput
+    connect?: UserCreditsWhereUniqueInput
+  }
+
+  export type CreditTransactionCreateNestedManyWithoutUserInput = {
+    create?: XOR<CreditTransactionCreateWithoutUserInput, CreditTransactionUncheckedCreateWithoutUserInput> | CreditTransactionCreateWithoutUserInput[] | CreditTransactionUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: CreditTransactionCreateOrConnectWithoutUserInput | CreditTransactionCreateOrConnectWithoutUserInput[]
+    createMany?: CreditTransactionCreateManyUserInputEnvelope
+    connect?: CreditTransactionWhereUniqueInput | CreditTransactionWhereUniqueInput[]
+  }
+
+  export type PrecisionWeaveCreateNestedManyWithoutUserInput = {
+    create?: XOR<PrecisionWeaveCreateWithoutUserInput, PrecisionWeaveUncheckedCreateWithoutUserInput> | PrecisionWeaveCreateWithoutUserInput[] | PrecisionWeaveUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: PrecisionWeaveCreateOrConnectWithoutUserInput | PrecisionWeaveCreateOrConnectWithoutUserInput[]
+    createMany?: PrecisionWeaveCreateManyUserInputEnvelope
+    connect?: PrecisionWeaveWhereUniqueInput | PrecisionWeaveWhereUniqueInput[]
+  }
+
+  export type CareerRoadmapCreateNestedOneWithoutUserInput = {
+    create?: XOR<CareerRoadmapCreateWithoutUserInput, CareerRoadmapUncheckedCreateWithoutUserInput>
+    connectOrCreate?: CareerRoadmapCreateOrConnectWithoutUserInput
+    connect?: CareerRoadmapWhereUniqueInput
+  }
+
+  export type JobApplicationCreateNestedManyWithoutUserInput = {
+    create?: XOR<JobApplicationCreateWithoutUserInput, JobApplicationUncheckedCreateWithoutUserInput> | JobApplicationCreateWithoutUserInput[] | JobApplicationUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: JobApplicationCreateOrConnectWithoutUserInput | JobApplicationCreateOrConnectWithoutUserInput[]
+    createMany?: JobApplicationCreateManyUserInputEnvelope
+    connect?: JobApplicationWhereUniqueInput | JobApplicationWhereUniqueInput[]
+  }
+
+  export type AiMentorSessionCreateNestedManyWithoutUserInput = {
+    create?: XOR<AiMentorSessionCreateWithoutUserInput, AiMentorSessionUncheckedCreateWithoutUserInput> | AiMentorSessionCreateWithoutUserInput[] | AiMentorSessionUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: AiMentorSessionCreateOrConnectWithoutUserInput | AiMentorSessionCreateOrConnectWithoutUserInput[]
+    createMany?: AiMentorSessionCreateManyUserInputEnvelope
+    connect?: AiMentorSessionWhereUniqueInput | AiMentorSessionWhereUniqueInput[]
+  }
+
   export type AssessmentUncheckedCreateNestedManyWithoutUserInput = {
     create?: XOR<AssessmentCreateWithoutUserInput, AssessmentUncheckedCreateWithoutUserInput> | AssessmentCreateWithoutUserInput[] | AssessmentUncheckedCreateWithoutUserInput[]
     connectOrCreate?: AssessmentCreateOrConnectWithoutUserInput | AssessmentCreateOrConnectWithoutUserInput[]
@@ -24749,6 +34294,46 @@ export namespace Prisma {
     connectOrCreate?: InterviewIQPaymentCreateOrConnectWithoutUserInput | InterviewIQPaymentCreateOrConnectWithoutUserInput[]
     createMany?: InterviewIQPaymentCreateManyUserInputEnvelope
     connect?: InterviewIQPaymentWhereUniqueInput | InterviewIQPaymentWhereUniqueInput[]
+  }
+
+  export type UserCreditsUncheckedCreateNestedOneWithoutUserInput = {
+    create?: XOR<UserCreditsCreateWithoutUserInput, UserCreditsUncheckedCreateWithoutUserInput>
+    connectOrCreate?: UserCreditsCreateOrConnectWithoutUserInput
+    connect?: UserCreditsWhereUniqueInput
+  }
+
+  export type CreditTransactionUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<CreditTransactionCreateWithoutUserInput, CreditTransactionUncheckedCreateWithoutUserInput> | CreditTransactionCreateWithoutUserInput[] | CreditTransactionUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: CreditTransactionCreateOrConnectWithoutUserInput | CreditTransactionCreateOrConnectWithoutUserInput[]
+    createMany?: CreditTransactionCreateManyUserInputEnvelope
+    connect?: CreditTransactionWhereUniqueInput | CreditTransactionWhereUniqueInput[]
+  }
+
+  export type PrecisionWeaveUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<PrecisionWeaveCreateWithoutUserInput, PrecisionWeaveUncheckedCreateWithoutUserInput> | PrecisionWeaveCreateWithoutUserInput[] | PrecisionWeaveUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: PrecisionWeaveCreateOrConnectWithoutUserInput | PrecisionWeaveCreateOrConnectWithoutUserInput[]
+    createMany?: PrecisionWeaveCreateManyUserInputEnvelope
+    connect?: PrecisionWeaveWhereUniqueInput | PrecisionWeaveWhereUniqueInput[]
+  }
+
+  export type CareerRoadmapUncheckedCreateNestedOneWithoutUserInput = {
+    create?: XOR<CareerRoadmapCreateWithoutUserInput, CareerRoadmapUncheckedCreateWithoutUserInput>
+    connectOrCreate?: CareerRoadmapCreateOrConnectWithoutUserInput
+    connect?: CareerRoadmapWhereUniqueInput
+  }
+
+  export type JobApplicationUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<JobApplicationCreateWithoutUserInput, JobApplicationUncheckedCreateWithoutUserInput> | JobApplicationCreateWithoutUserInput[] | JobApplicationUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: JobApplicationCreateOrConnectWithoutUserInput | JobApplicationCreateOrConnectWithoutUserInput[]
+    createMany?: JobApplicationCreateManyUserInputEnvelope
+    connect?: JobApplicationWhereUniqueInput | JobApplicationWhereUniqueInput[]
+  }
+
+  export type AiMentorSessionUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<AiMentorSessionCreateWithoutUserInput, AiMentorSessionUncheckedCreateWithoutUserInput> | AiMentorSessionCreateWithoutUserInput[] | AiMentorSessionUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: AiMentorSessionCreateOrConnectWithoutUserInput | AiMentorSessionCreateOrConnectWithoutUserInput[]
+    createMany?: AiMentorSessionCreateManyUserInputEnvelope
+    connect?: AiMentorSessionWhereUniqueInput | AiMentorSessionWhereUniqueInput[]
   }
 
   export type StringFieldUpdateOperationsInput = {
@@ -24948,6 +34533,82 @@ export namespace Prisma {
     deleteMany?: InterviewIQPaymentScalarWhereInput | InterviewIQPaymentScalarWhereInput[]
   }
 
+  export type UserCreditsUpdateOneWithoutUserNestedInput = {
+    create?: XOR<UserCreditsCreateWithoutUserInput, UserCreditsUncheckedCreateWithoutUserInput>
+    connectOrCreate?: UserCreditsCreateOrConnectWithoutUserInput
+    upsert?: UserCreditsUpsertWithoutUserInput
+    disconnect?: UserCreditsWhereInput | boolean
+    delete?: UserCreditsWhereInput | boolean
+    connect?: UserCreditsWhereUniqueInput
+    update?: XOR<XOR<UserCreditsUpdateToOneWithWhereWithoutUserInput, UserCreditsUpdateWithoutUserInput>, UserCreditsUncheckedUpdateWithoutUserInput>
+  }
+
+  export type CreditTransactionUpdateManyWithoutUserNestedInput = {
+    create?: XOR<CreditTransactionCreateWithoutUserInput, CreditTransactionUncheckedCreateWithoutUserInput> | CreditTransactionCreateWithoutUserInput[] | CreditTransactionUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: CreditTransactionCreateOrConnectWithoutUserInput | CreditTransactionCreateOrConnectWithoutUserInput[]
+    upsert?: CreditTransactionUpsertWithWhereUniqueWithoutUserInput | CreditTransactionUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: CreditTransactionCreateManyUserInputEnvelope
+    set?: CreditTransactionWhereUniqueInput | CreditTransactionWhereUniqueInput[]
+    disconnect?: CreditTransactionWhereUniqueInput | CreditTransactionWhereUniqueInput[]
+    delete?: CreditTransactionWhereUniqueInput | CreditTransactionWhereUniqueInput[]
+    connect?: CreditTransactionWhereUniqueInput | CreditTransactionWhereUniqueInput[]
+    update?: CreditTransactionUpdateWithWhereUniqueWithoutUserInput | CreditTransactionUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: CreditTransactionUpdateManyWithWhereWithoutUserInput | CreditTransactionUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: CreditTransactionScalarWhereInput | CreditTransactionScalarWhereInput[]
+  }
+
+  export type PrecisionWeaveUpdateManyWithoutUserNestedInput = {
+    create?: XOR<PrecisionWeaveCreateWithoutUserInput, PrecisionWeaveUncheckedCreateWithoutUserInput> | PrecisionWeaveCreateWithoutUserInput[] | PrecisionWeaveUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: PrecisionWeaveCreateOrConnectWithoutUserInput | PrecisionWeaveCreateOrConnectWithoutUserInput[]
+    upsert?: PrecisionWeaveUpsertWithWhereUniqueWithoutUserInput | PrecisionWeaveUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: PrecisionWeaveCreateManyUserInputEnvelope
+    set?: PrecisionWeaveWhereUniqueInput | PrecisionWeaveWhereUniqueInput[]
+    disconnect?: PrecisionWeaveWhereUniqueInput | PrecisionWeaveWhereUniqueInput[]
+    delete?: PrecisionWeaveWhereUniqueInput | PrecisionWeaveWhereUniqueInput[]
+    connect?: PrecisionWeaveWhereUniqueInput | PrecisionWeaveWhereUniqueInput[]
+    update?: PrecisionWeaveUpdateWithWhereUniqueWithoutUserInput | PrecisionWeaveUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: PrecisionWeaveUpdateManyWithWhereWithoutUserInput | PrecisionWeaveUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: PrecisionWeaveScalarWhereInput | PrecisionWeaveScalarWhereInput[]
+  }
+
+  export type CareerRoadmapUpdateOneWithoutUserNestedInput = {
+    create?: XOR<CareerRoadmapCreateWithoutUserInput, CareerRoadmapUncheckedCreateWithoutUserInput>
+    connectOrCreate?: CareerRoadmapCreateOrConnectWithoutUserInput
+    upsert?: CareerRoadmapUpsertWithoutUserInput
+    disconnect?: CareerRoadmapWhereInput | boolean
+    delete?: CareerRoadmapWhereInput | boolean
+    connect?: CareerRoadmapWhereUniqueInput
+    update?: XOR<XOR<CareerRoadmapUpdateToOneWithWhereWithoutUserInput, CareerRoadmapUpdateWithoutUserInput>, CareerRoadmapUncheckedUpdateWithoutUserInput>
+  }
+
+  export type JobApplicationUpdateManyWithoutUserNestedInput = {
+    create?: XOR<JobApplicationCreateWithoutUserInput, JobApplicationUncheckedCreateWithoutUserInput> | JobApplicationCreateWithoutUserInput[] | JobApplicationUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: JobApplicationCreateOrConnectWithoutUserInput | JobApplicationCreateOrConnectWithoutUserInput[]
+    upsert?: JobApplicationUpsertWithWhereUniqueWithoutUserInput | JobApplicationUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: JobApplicationCreateManyUserInputEnvelope
+    set?: JobApplicationWhereUniqueInput | JobApplicationWhereUniqueInput[]
+    disconnect?: JobApplicationWhereUniqueInput | JobApplicationWhereUniqueInput[]
+    delete?: JobApplicationWhereUniqueInput | JobApplicationWhereUniqueInput[]
+    connect?: JobApplicationWhereUniqueInput | JobApplicationWhereUniqueInput[]
+    update?: JobApplicationUpdateWithWhereUniqueWithoutUserInput | JobApplicationUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: JobApplicationUpdateManyWithWhereWithoutUserInput | JobApplicationUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: JobApplicationScalarWhereInput | JobApplicationScalarWhereInput[]
+  }
+
+  export type AiMentorSessionUpdateManyWithoutUserNestedInput = {
+    create?: XOR<AiMentorSessionCreateWithoutUserInput, AiMentorSessionUncheckedCreateWithoutUserInput> | AiMentorSessionCreateWithoutUserInput[] | AiMentorSessionUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: AiMentorSessionCreateOrConnectWithoutUserInput | AiMentorSessionCreateOrConnectWithoutUserInput[]
+    upsert?: AiMentorSessionUpsertWithWhereUniqueWithoutUserInput | AiMentorSessionUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: AiMentorSessionCreateManyUserInputEnvelope
+    set?: AiMentorSessionWhereUniqueInput | AiMentorSessionWhereUniqueInput[]
+    disconnect?: AiMentorSessionWhereUniqueInput | AiMentorSessionWhereUniqueInput[]
+    delete?: AiMentorSessionWhereUniqueInput | AiMentorSessionWhereUniqueInput[]
+    connect?: AiMentorSessionWhereUniqueInput | AiMentorSessionWhereUniqueInput[]
+    update?: AiMentorSessionUpdateWithWhereUniqueWithoutUserInput | AiMentorSessionUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: AiMentorSessionUpdateManyWithWhereWithoutUserInput | AiMentorSessionUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: AiMentorSessionScalarWhereInput | AiMentorSessionScalarWhereInput[]
+  }
+
   export type AssessmentUncheckedUpdateManyWithoutUserNestedInput = {
     create?: XOR<AssessmentCreateWithoutUserInput, AssessmentUncheckedCreateWithoutUserInput> | AssessmentCreateWithoutUserInput[] | AssessmentUncheckedCreateWithoutUserInput[]
     connectOrCreate?: AssessmentCreateOrConnectWithoutUserInput | AssessmentCreateOrConnectWithoutUserInput[]
@@ -25092,6 +34753,114 @@ export namespace Prisma {
     update?: InterviewIQPaymentUpdateWithWhereUniqueWithoutUserInput | InterviewIQPaymentUpdateWithWhereUniqueWithoutUserInput[]
     updateMany?: InterviewIQPaymentUpdateManyWithWhereWithoutUserInput | InterviewIQPaymentUpdateManyWithWhereWithoutUserInput[]
     deleteMany?: InterviewIQPaymentScalarWhereInput | InterviewIQPaymentScalarWhereInput[]
+  }
+
+  export type UserCreditsUncheckedUpdateOneWithoutUserNestedInput = {
+    create?: XOR<UserCreditsCreateWithoutUserInput, UserCreditsUncheckedCreateWithoutUserInput>
+    connectOrCreate?: UserCreditsCreateOrConnectWithoutUserInput
+    upsert?: UserCreditsUpsertWithoutUserInput
+    disconnect?: UserCreditsWhereInput | boolean
+    delete?: UserCreditsWhereInput | boolean
+    connect?: UserCreditsWhereUniqueInput
+    update?: XOR<XOR<UserCreditsUpdateToOneWithWhereWithoutUserInput, UserCreditsUpdateWithoutUserInput>, UserCreditsUncheckedUpdateWithoutUserInput>
+  }
+
+  export type CreditTransactionUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<CreditTransactionCreateWithoutUserInput, CreditTransactionUncheckedCreateWithoutUserInput> | CreditTransactionCreateWithoutUserInput[] | CreditTransactionUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: CreditTransactionCreateOrConnectWithoutUserInput | CreditTransactionCreateOrConnectWithoutUserInput[]
+    upsert?: CreditTransactionUpsertWithWhereUniqueWithoutUserInput | CreditTransactionUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: CreditTransactionCreateManyUserInputEnvelope
+    set?: CreditTransactionWhereUniqueInput | CreditTransactionWhereUniqueInput[]
+    disconnect?: CreditTransactionWhereUniqueInput | CreditTransactionWhereUniqueInput[]
+    delete?: CreditTransactionWhereUniqueInput | CreditTransactionWhereUniqueInput[]
+    connect?: CreditTransactionWhereUniqueInput | CreditTransactionWhereUniqueInput[]
+    update?: CreditTransactionUpdateWithWhereUniqueWithoutUserInput | CreditTransactionUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: CreditTransactionUpdateManyWithWhereWithoutUserInput | CreditTransactionUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: CreditTransactionScalarWhereInput | CreditTransactionScalarWhereInput[]
+  }
+
+  export type PrecisionWeaveUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<PrecisionWeaveCreateWithoutUserInput, PrecisionWeaveUncheckedCreateWithoutUserInput> | PrecisionWeaveCreateWithoutUserInput[] | PrecisionWeaveUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: PrecisionWeaveCreateOrConnectWithoutUserInput | PrecisionWeaveCreateOrConnectWithoutUserInput[]
+    upsert?: PrecisionWeaveUpsertWithWhereUniqueWithoutUserInput | PrecisionWeaveUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: PrecisionWeaveCreateManyUserInputEnvelope
+    set?: PrecisionWeaveWhereUniqueInput | PrecisionWeaveWhereUniqueInput[]
+    disconnect?: PrecisionWeaveWhereUniqueInput | PrecisionWeaveWhereUniqueInput[]
+    delete?: PrecisionWeaveWhereUniqueInput | PrecisionWeaveWhereUniqueInput[]
+    connect?: PrecisionWeaveWhereUniqueInput | PrecisionWeaveWhereUniqueInput[]
+    update?: PrecisionWeaveUpdateWithWhereUniqueWithoutUserInput | PrecisionWeaveUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: PrecisionWeaveUpdateManyWithWhereWithoutUserInput | PrecisionWeaveUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: PrecisionWeaveScalarWhereInput | PrecisionWeaveScalarWhereInput[]
+  }
+
+  export type CareerRoadmapUncheckedUpdateOneWithoutUserNestedInput = {
+    create?: XOR<CareerRoadmapCreateWithoutUserInput, CareerRoadmapUncheckedCreateWithoutUserInput>
+    connectOrCreate?: CareerRoadmapCreateOrConnectWithoutUserInput
+    upsert?: CareerRoadmapUpsertWithoutUserInput
+    disconnect?: CareerRoadmapWhereInput | boolean
+    delete?: CareerRoadmapWhereInput | boolean
+    connect?: CareerRoadmapWhereUniqueInput
+    update?: XOR<XOR<CareerRoadmapUpdateToOneWithWhereWithoutUserInput, CareerRoadmapUpdateWithoutUserInput>, CareerRoadmapUncheckedUpdateWithoutUserInput>
+  }
+
+  export type JobApplicationUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<JobApplicationCreateWithoutUserInput, JobApplicationUncheckedCreateWithoutUserInput> | JobApplicationCreateWithoutUserInput[] | JobApplicationUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: JobApplicationCreateOrConnectWithoutUserInput | JobApplicationCreateOrConnectWithoutUserInput[]
+    upsert?: JobApplicationUpsertWithWhereUniqueWithoutUserInput | JobApplicationUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: JobApplicationCreateManyUserInputEnvelope
+    set?: JobApplicationWhereUniqueInput | JobApplicationWhereUniqueInput[]
+    disconnect?: JobApplicationWhereUniqueInput | JobApplicationWhereUniqueInput[]
+    delete?: JobApplicationWhereUniqueInput | JobApplicationWhereUniqueInput[]
+    connect?: JobApplicationWhereUniqueInput | JobApplicationWhereUniqueInput[]
+    update?: JobApplicationUpdateWithWhereUniqueWithoutUserInput | JobApplicationUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: JobApplicationUpdateManyWithWhereWithoutUserInput | JobApplicationUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: JobApplicationScalarWhereInput | JobApplicationScalarWhereInput[]
+  }
+
+  export type AiMentorSessionUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<AiMentorSessionCreateWithoutUserInput, AiMentorSessionUncheckedCreateWithoutUserInput> | AiMentorSessionCreateWithoutUserInput[] | AiMentorSessionUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: AiMentorSessionCreateOrConnectWithoutUserInput | AiMentorSessionCreateOrConnectWithoutUserInput[]
+    upsert?: AiMentorSessionUpsertWithWhereUniqueWithoutUserInput | AiMentorSessionUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: AiMentorSessionCreateManyUserInputEnvelope
+    set?: AiMentorSessionWhereUniqueInput | AiMentorSessionWhereUniqueInput[]
+    disconnect?: AiMentorSessionWhereUniqueInput | AiMentorSessionWhereUniqueInput[]
+    delete?: AiMentorSessionWhereUniqueInput | AiMentorSessionWhereUniqueInput[]
+    connect?: AiMentorSessionWhereUniqueInput | AiMentorSessionWhereUniqueInput[]
+    update?: AiMentorSessionUpdateWithWhereUniqueWithoutUserInput | AiMentorSessionUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: AiMentorSessionUpdateManyWithWhereWithoutUserInput | AiMentorSessionUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: AiMentorSessionScalarWhereInput | AiMentorSessionScalarWhereInput[]
+  }
+
+  export type UserCreateNestedOneWithoutUserCreditsInput = {
+    create?: XOR<UserCreateWithoutUserCreditsInput, UserUncheckedCreateWithoutUserCreditsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutUserCreditsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type UserUpdateOneRequiredWithoutUserCreditsNestedInput = {
+    create?: XOR<UserCreateWithoutUserCreditsInput, UserUncheckedCreateWithoutUserCreditsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutUserCreditsInput
+    upsert?: UserUpsertWithoutUserCreditsInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutUserCreditsInput, UserUpdateWithoutUserCreditsInput>, UserUncheckedUpdateWithoutUserCreditsInput>
+  }
+
+  export type UserCreateNestedOneWithoutCreditTransactionsInput = {
+    create?: XOR<UserCreateWithoutCreditTransactionsInput, UserUncheckedCreateWithoutCreditTransactionsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutCreditTransactionsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type EnumCreditTransactionTypeFieldUpdateOperationsInput = {
+    set?: $Enums.CreditTransactionType
+  }
+
+  export type UserUpdateOneRequiredWithoutCreditTransactionsNestedInput = {
+    create?: XOR<UserCreateWithoutCreditTransactionsInput, UserUncheckedCreateWithoutCreditTransactionsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutCreditTransactionsInput
+    upsert?: UserUpsertWithoutCreditTransactionsInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutCreditTransactionsInput, UserUpdateWithoutCreditTransactionsInput>, UserUncheckedUpdateWithoutCreditTransactionsInput>
   }
 
   export type UserCreateNestedOneWithoutInterviewIqInterviewsInput = {
@@ -25789,6 +35558,133 @@ export namespace Prisma {
     update?: XOR<XOR<MentorProfileUpdateToOneWithWhereWithoutRealtimeEventsInput, MentorProfileUpdateWithoutRealtimeEventsInput>, MentorProfileUncheckedUpdateWithoutRealtimeEventsInput>
   }
 
+  export type PrecisionWeaveCreatematchedKeywordsInput = {
+    set: string[]
+  }
+
+  export type PrecisionWeaveCreatemissingKeywordsInput = {
+    set: string[]
+  }
+
+  export type UserCreateNestedOneWithoutPrecisionWeavesInput = {
+    create?: XOR<UserCreateWithoutPrecisionWeavesInput, UserUncheckedCreateWithoutPrecisionWeavesInput>
+    connectOrCreate?: UserCreateOrConnectWithoutPrecisionWeavesInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type PrecisionWeaveUpdatematchedKeywordsInput = {
+    set?: string[]
+    push?: string | string[]
+  }
+
+  export type PrecisionWeaveUpdatemissingKeywordsInput = {
+    set?: string[]
+    push?: string | string[]
+  }
+
+  export type UserUpdateOneRequiredWithoutPrecisionWeavesNestedInput = {
+    create?: XOR<UserCreateWithoutPrecisionWeavesInput, UserUncheckedCreateWithoutPrecisionWeavesInput>
+    connectOrCreate?: UserCreateOrConnectWithoutPrecisionWeavesInput
+    upsert?: UserUpsertWithoutPrecisionWeavesInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutPrecisionWeavesInput, UserUpdateWithoutPrecisionWeavesInput>, UserUncheckedUpdateWithoutPrecisionWeavesInput>
+  }
+
+  export type CareerRoadmapCreateskillGapsInput = {
+    set: InputJsonValue[]
+  }
+
+  export type CareerRoadmapCreateroadmapStepsInput = {
+    set: InputJsonValue[]
+  }
+
+  export type CareerRoadmapCreatecompletedSkillsInput = {
+    set: string[]
+  }
+
+  export type CareerRoadmapCreateweeklyFocusNowInput = {
+    set: string[]
+  }
+
+  export type UserCreateNestedOneWithoutCareerRoadmapInput = {
+    create?: XOR<UserCreateWithoutCareerRoadmapInput, UserUncheckedCreateWithoutCareerRoadmapInput>
+    connectOrCreate?: UserCreateOrConnectWithoutCareerRoadmapInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type CareerRoadmapUpdateskillGapsInput = {
+    set?: InputJsonValue[]
+    push?: InputJsonValue | InputJsonValue[]
+  }
+
+  export type CareerRoadmapUpdateroadmapStepsInput = {
+    set?: InputJsonValue[]
+    push?: InputJsonValue | InputJsonValue[]
+  }
+
+  export type CareerRoadmapUpdatecompletedSkillsInput = {
+    set?: string[]
+    push?: string | string[]
+  }
+
+  export type CareerRoadmapUpdateweeklyFocusNowInput = {
+    set?: string[]
+    push?: string | string[]
+  }
+
+  export type UserUpdateOneRequiredWithoutCareerRoadmapNestedInput = {
+    create?: XOR<UserCreateWithoutCareerRoadmapInput, UserUncheckedCreateWithoutCareerRoadmapInput>
+    connectOrCreate?: UserCreateOrConnectWithoutCareerRoadmapInput
+    upsert?: UserUpsertWithoutCareerRoadmapInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutCareerRoadmapInput, UserUpdateWithoutCareerRoadmapInput>, UserUncheckedUpdateWithoutCareerRoadmapInput>
+  }
+
+  export type UserCreateNestedOneWithoutJobApplicationsInput = {
+    create?: XOR<UserCreateWithoutJobApplicationsInput, UserUncheckedCreateWithoutJobApplicationsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutJobApplicationsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type EnumApplicationStatusFieldUpdateOperationsInput = {
+    set?: $Enums.ApplicationStatus
+  }
+
+  export type UserUpdateOneRequiredWithoutJobApplicationsNestedInput = {
+    create?: XOR<UserCreateWithoutJobApplicationsInput, UserUncheckedCreateWithoutJobApplicationsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutJobApplicationsInput
+    upsert?: UserUpsertWithoutJobApplicationsInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutJobApplicationsInput, UserUpdateWithoutJobApplicationsInput>, UserUncheckedUpdateWithoutJobApplicationsInput>
+  }
+
+  export type AiMentorSessionCreatemessagesInput = {
+    set: InputJsonValue[]
+  }
+
+  export type UserCreateNestedOneWithoutAiMentorSessionsInput = {
+    create?: XOR<UserCreateWithoutAiMentorSessionsInput, UserUncheckedCreateWithoutAiMentorSessionsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutAiMentorSessionsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type AiMentorSessionUpdatemessagesInput = {
+    set?: InputJsonValue[]
+    push?: InputJsonValue | InputJsonValue[]
+  }
+
+  export type BoolFieldUpdateOperationsInput = {
+    set?: boolean
+  }
+
+  export type UserUpdateOneRequiredWithoutAiMentorSessionsNestedInput = {
+    create?: XOR<UserCreateWithoutAiMentorSessionsInput, UserUncheckedCreateWithoutAiMentorSessionsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutAiMentorSessionsInput
+    upsert?: UserUpsertWithoutAiMentorSessionsInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutAiMentorSessionsInput, UserUpdateWithoutAiMentorSessionsInput>, UserUncheckedUpdateWithoutAiMentorSessionsInput>
+  }
+
   export type NestedStringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -25993,6 +35889,23 @@ export namespace Prisma {
     _min?: NestedDateTimeNullableFilter<$PrismaModel>
     _max?: NestedDateTimeNullableFilter<$PrismaModel>
   }
+
+  export type NestedEnumCreditTransactionTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.CreditTransactionType | EnumCreditTransactionTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.CreditTransactionType[] | ListEnumCreditTransactionTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.CreditTransactionType[] | ListEnumCreditTransactionTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumCreditTransactionTypeFilter<$PrismaModel> | $Enums.CreditTransactionType
+  }
+
+  export type NestedEnumCreditTransactionTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.CreditTransactionType | EnumCreditTransactionTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.CreditTransactionType[] | ListEnumCreditTransactionTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.CreditTransactionType[] | ListEnumCreditTransactionTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumCreditTransactionTypeWithAggregatesFilter<$PrismaModel> | $Enums.CreditTransactionType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumCreditTransactionTypeFilter<$PrismaModel>
+    _max?: NestedEnumCreditTransactionTypeFilter<$PrismaModel>
+  }
   export type NestedJsonNullableFilter<$PrismaModel = never> =
     | PatchUndefined<
         Either<Required<NestedJsonNullableFilterBase<$PrismaModel>>, Exclude<keyof Required<NestedJsonNullableFilterBase<$PrismaModel>>, 'path'>>,
@@ -26142,6 +36055,36 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumNotificationTypeFilter<$PrismaModel>
     _max?: NestedEnumNotificationTypeFilter<$PrismaModel>
+  }
+
+  export type NestedEnumApplicationStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.ApplicationStatus | EnumApplicationStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.ApplicationStatus[] | ListEnumApplicationStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ApplicationStatus[] | ListEnumApplicationStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumApplicationStatusFilter<$PrismaModel> | $Enums.ApplicationStatus
+  }
+
+  export type NestedEnumApplicationStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.ApplicationStatus | EnumApplicationStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.ApplicationStatus[] | ListEnumApplicationStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ApplicationStatus[] | ListEnumApplicationStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumApplicationStatusWithAggregatesFilter<$PrismaModel> | $Enums.ApplicationStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumApplicationStatusFilter<$PrismaModel>
+    _max?: NestedEnumApplicationStatusFilter<$PrismaModel>
+  }
+
+  export type NestedBoolFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolFilter<$PrismaModel> | boolean
+  }
+
+  export type NestedBoolWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedBoolFilter<$PrismaModel>
+    _max?: NestedBoolFilter<$PrismaModel>
   }
 
   export type IndustryInsightCreateWithoutUsersInput = {
@@ -26552,6 +36495,222 @@ export namespace Prisma {
 
   export type InterviewIQPaymentCreateManyUserInputEnvelope = {
     data: InterviewIQPaymentCreateManyUserInput | InterviewIQPaymentCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type UserCreditsCreateWithoutUserInput = {
+    id?: string
+    dailyCredits?: number
+    bonusCredits?: number
+    paidCredits?: number
+    lastDailyReset?: Date | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type UserCreditsUncheckedCreateWithoutUserInput = {
+    id?: string
+    dailyCredits?: number
+    bonusCredits?: number
+    paidCredits?: number
+    lastDailyReset?: Date | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type UserCreditsCreateOrConnectWithoutUserInput = {
+    where: UserCreditsWhereUniqueInput
+    create: XOR<UserCreditsCreateWithoutUserInput, UserCreditsUncheckedCreateWithoutUserInput>
+  }
+
+  export type CreditTransactionCreateWithoutUserInput = {
+    id?: string
+    amount: number
+    type: $Enums.CreditTransactionType
+    description: string
+    featureUsed?: string | null
+    createdAt?: Date | string
+  }
+
+  export type CreditTransactionUncheckedCreateWithoutUserInput = {
+    id?: string
+    amount: number
+    type: $Enums.CreditTransactionType
+    description: string
+    featureUsed?: string | null
+    createdAt?: Date | string
+  }
+
+  export type CreditTransactionCreateOrConnectWithoutUserInput = {
+    where: CreditTransactionWhereUniqueInput
+    create: XOR<CreditTransactionCreateWithoutUserInput, CreditTransactionUncheckedCreateWithoutUserInput>
+  }
+
+  export type CreditTransactionCreateManyUserInputEnvelope = {
+    data: CreditTransactionCreateManyUserInput | CreditTransactionCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type PrecisionWeaveCreateWithoutUserInput = {
+    id?: string
+    jobTitle: string
+    companyName: string
+    jobDescription: string
+    originalResume: string
+    refinedResume: string
+    atsScoreBefore?: number | null
+    atsScoreAfter?: number | null
+    matchedKeywords?: PrecisionWeaveCreatematchedKeywordsInput | string[]
+    missingKeywords?: PrecisionWeaveCreatemissingKeywordsInput | string[]
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PrecisionWeaveUncheckedCreateWithoutUserInput = {
+    id?: string
+    jobTitle: string
+    companyName: string
+    jobDescription: string
+    originalResume: string
+    refinedResume: string
+    atsScoreBefore?: number | null
+    atsScoreAfter?: number | null
+    matchedKeywords?: PrecisionWeaveCreatematchedKeywordsInput | string[]
+    missingKeywords?: PrecisionWeaveCreatemissingKeywordsInput | string[]
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PrecisionWeaveCreateOrConnectWithoutUserInput = {
+    where: PrecisionWeaveWhereUniqueInput
+    create: XOR<PrecisionWeaveCreateWithoutUserInput, PrecisionWeaveUncheckedCreateWithoutUserInput>
+  }
+
+  export type PrecisionWeaveCreateManyUserInputEnvelope = {
+    data: PrecisionWeaveCreateManyUserInput | PrecisionWeaveCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type CareerRoadmapCreateWithoutUserInput = {
+    id?: string
+    currentRole: string
+    targetRole: string
+    timelineMonths: number
+    skillGaps?: CareerRoadmapCreateskillGapsInput | InputJsonValue[]
+    roadmapSteps?: CareerRoadmapCreateroadmapStepsInput | InputJsonValue[]
+    overallProgress?: number
+    completedSkills?: CareerRoadmapCreatecompletedSkillsInput | string[]
+    radarData?: NullableJsonNullValueInput | InputJsonValue
+    weeklyFocusNow?: CareerRoadmapCreateweeklyFocusNowInput | string[]
+    successPrediction?: string | null
+    lastUpdated?: Date | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type CareerRoadmapUncheckedCreateWithoutUserInput = {
+    id?: string
+    currentRole: string
+    targetRole: string
+    timelineMonths: number
+    skillGaps?: CareerRoadmapCreateskillGapsInput | InputJsonValue[]
+    roadmapSteps?: CareerRoadmapCreateroadmapStepsInput | InputJsonValue[]
+    overallProgress?: number
+    completedSkills?: CareerRoadmapCreatecompletedSkillsInput | string[]
+    radarData?: NullableJsonNullValueInput | InputJsonValue
+    weeklyFocusNow?: CareerRoadmapCreateweeklyFocusNowInput | string[]
+    successPrediction?: string | null
+    lastUpdated?: Date | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type CareerRoadmapCreateOrConnectWithoutUserInput = {
+    where: CareerRoadmapWhereUniqueInput
+    create: XOR<CareerRoadmapCreateWithoutUserInput, CareerRoadmapUncheckedCreateWithoutUserInput>
+  }
+
+  export type JobApplicationCreateWithoutUserInput = {
+    id?: string
+    companyName: string
+    jobTitle: string
+    jobUrl?: string | null
+    salary?: string | null
+    location?: string | null
+    workType?: string | null
+    status?: $Enums.ApplicationStatus
+    priority?: string
+    appliedDate?: Date | string | null
+    deadlineDate?: Date | string | null
+    followUpDate?: Date | string | null
+    notes?: string | null
+    jobDescription?: string | null
+    precisionWeaveId?: string | null
+    coverLetterId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type JobApplicationUncheckedCreateWithoutUserInput = {
+    id?: string
+    companyName: string
+    jobTitle: string
+    jobUrl?: string | null
+    salary?: string | null
+    location?: string | null
+    workType?: string | null
+    status?: $Enums.ApplicationStatus
+    priority?: string
+    appliedDate?: Date | string | null
+    deadlineDate?: Date | string | null
+    followUpDate?: Date | string | null
+    notes?: string | null
+    jobDescription?: string | null
+    precisionWeaveId?: string | null
+    coverLetterId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type JobApplicationCreateOrConnectWithoutUserInput = {
+    where: JobApplicationWhereUniqueInput
+    create: XOR<JobApplicationCreateWithoutUserInput, JobApplicationUncheckedCreateWithoutUserInput>
+  }
+
+  export type JobApplicationCreateManyUserInputEnvelope = {
+    data: JobApplicationCreateManyUserInput | JobApplicationCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type AiMentorSessionCreateWithoutUserInput = {
+    id?: string
+    title: string
+    messages?: AiMentorSessionCreatemessagesInput | InputJsonValue[]
+    context?: string | null
+    category?: string | null
+    isArchived?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type AiMentorSessionUncheckedCreateWithoutUserInput = {
+    id?: string
+    title: string
+    messages?: AiMentorSessionCreatemessagesInput | InputJsonValue[]
+    context?: string | null
+    category?: string | null
+    isArchived?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type AiMentorSessionCreateOrConnectWithoutUserInput = {
+    where: AiMentorSessionWhereUniqueInput
+    create: XOR<AiMentorSessionCreateWithoutUserInput, AiMentorSessionUncheckedCreateWithoutUserInput>
+  }
+
+  export type AiMentorSessionCreateManyUserInputEnvelope = {
+    data: AiMentorSessionCreateManyUserInput | AiMentorSessionCreateManyUserInput[]
     skipDuplicates?: boolean
   }
 
@@ -26968,6 +37127,522 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"InterviewIQPayment"> | Date | string
   }
 
+  export type UserCreditsUpsertWithoutUserInput = {
+    update: XOR<UserCreditsUpdateWithoutUserInput, UserCreditsUncheckedUpdateWithoutUserInput>
+    create: XOR<UserCreditsCreateWithoutUserInput, UserCreditsUncheckedCreateWithoutUserInput>
+    where?: UserCreditsWhereInput
+  }
+
+  export type UserCreditsUpdateToOneWithWhereWithoutUserInput = {
+    where?: UserCreditsWhereInput
+    data: XOR<UserCreditsUpdateWithoutUserInput, UserCreditsUncheckedUpdateWithoutUserInput>
+  }
+
+  export type UserCreditsUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    dailyCredits?: IntFieldUpdateOperationsInput | number
+    bonusCredits?: IntFieldUpdateOperationsInput | number
+    paidCredits?: IntFieldUpdateOperationsInput | number
+    lastDailyReset?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type UserCreditsUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    dailyCredits?: IntFieldUpdateOperationsInput | number
+    bonusCredits?: IntFieldUpdateOperationsInput | number
+    paidCredits?: IntFieldUpdateOperationsInput | number
+    lastDailyReset?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CreditTransactionUpsertWithWhereUniqueWithoutUserInput = {
+    where: CreditTransactionWhereUniqueInput
+    update: XOR<CreditTransactionUpdateWithoutUserInput, CreditTransactionUncheckedUpdateWithoutUserInput>
+    create: XOR<CreditTransactionCreateWithoutUserInput, CreditTransactionUncheckedCreateWithoutUserInput>
+  }
+
+  export type CreditTransactionUpdateWithWhereUniqueWithoutUserInput = {
+    where: CreditTransactionWhereUniqueInput
+    data: XOR<CreditTransactionUpdateWithoutUserInput, CreditTransactionUncheckedUpdateWithoutUserInput>
+  }
+
+  export type CreditTransactionUpdateManyWithWhereWithoutUserInput = {
+    where: CreditTransactionScalarWhereInput
+    data: XOR<CreditTransactionUpdateManyMutationInput, CreditTransactionUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type CreditTransactionScalarWhereInput = {
+    AND?: CreditTransactionScalarWhereInput | CreditTransactionScalarWhereInput[]
+    OR?: CreditTransactionScalarWhereInput[]
+    NOT?: CreditTransactionScalarWhereInput | CreditTransactionScalarWhereInput[]
+    id?: StringFilter<"CreditTransaction"> | string
+    userId?: StringFilter<"CreditTransaction"> | string
+    amount?: IntFilter<"CreditTransaction"> | number
+    type?: EnumCreditTransactionTypeFilter<"CreditTransaction"> | $Enums.CreditTransactionType
+    description?: StringFilter<"CreditTransaction"> | string
+    featureUsed?: StringNullableFilter<"CreditTransaction"> | string | null
+    createdAt?: DateTimeFilter<"CreditTransaction"> | Date | string
+  }
+
+  export type PrecisionWeaveUpsertWithWhereUniqueWithoutUserInput = {
+    where: PrecisionWeaveWhereUniqueInput
+    update: XOR<PrecisionWeaveUpdateWithoutUserInput, PrecisionWeaveUncheckedUpdateWithoutUserInput>
+    create: XOR<PrecisionWeaveCreateWithoutUserInput, PrecisionWeaveUncheckedCreateWithoutUserInput>
+  }
+
+  export type PrecisionWeaveUpdateWithWhereUniqueWithoutUserInput = {
+    where: PrecisionWeaveWhereUniqueInput
+    data: XOR<PrecisionWeaveUpdateWithoutUserInput, PrecisionWeaveUncheckedUpdateWithoutUserInput>
+  }
+
+  export type PrecisionWeaveUpdateManyWithWhereWithoutUserInput = {
+    where: PrecisionWeaveScalarWhereInput
+    data: XOR<PrecisionWeaveUpdateManyMutationInput, PrecisionWeaveUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type PrecisionWeaveScalarWhereInput = {
+    AND?: PrecisionWeaveScalarWhereInput | PrecisionWeaveScalarWhereInput[]
+    OR?: PrecisionWeaveScalarWhereInput[]
+    NOT?: PrecisionWeaveScalarWhereInput | PrecisionWeaveScalarWhereInput[]
+    id?: StringFilter<"PrecisionWeave"> | string
+    userId?: StringFilter<"PrecisionWeave"> | string
+    jobTitle?: StringFilter<"PrecisionWeave"> | string
+    companyName?: StringFilter<"PrecisionWeave"> | string
+    jobDescription?: StringFilter<"PrecisionWeave"> | string
+    originalResume?: StringFilter<"PrecisionWeave"> | string
+    refinedResume?: StringFilter<"PrecisionWeave"> | string
+    atsScoreBefore?: FloatNullableFilter<"PrecisionWeave"> | number | null
+    atsScoreAfter?: FloatNullableFilter<"PrecisionWeave"> | number | null
+    matchedKeywords?: StringNullableListFilter<"PrecisionWeave">
+    missingKeywords?: StringNullableListFilter<"PrecisionWeave">
+    createdAt?: DateTimeFilter<"PrecisionWeave"> | Date | string
+    updatedAt?: DateTimeFilter<"PrecisionWeave"> | Date | string
+  }
+
+  export type CareerRoadmapUpsertWithoutUserInput = {
+    update: XOR<CareerRoadmapUpdateWithoutUserInput, CareerRoadmapUncheckedUpdateWithoutUserInput>
+    create: XOR<CareerRoadmapCreateWithoutUserInput, CareerRoadmapUncheckedCreateWithoutUserInput>
+    where?: CareerRoadmapWhereInput
+  }
+
+  export type CareerRoadmapUpdateToOneWithWhereWithoutUserInput = {
+    where?: CareerRoadmapWhereInput
+    data: XOR<CareerRoadmapUpdateWithoutUserInput, CareerRoadmapUncheckedUpdateWithoutUserInput>
+  }
+
+  export type CareerRoadmapUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    currentRole?: StringFieldUpdateOperationsInput | string
+    targetRole?: StringFieldUpdateOperationsInput | string
+    timelineMonths?: IntFieldUpdateOperationsInput | number
+    skillGaps?: CareerRoadmapUpdateskillGapsInput | InputJsonValue[]
+    roadmapSteps?: CareerRoadmapUpdateroadmapStepsInput | InputJsonValue[]
+    overallProgress?: FloatFieldUpdateOperationsInput | number
+    completedSkills?: CareerRoadmapUpdatecompletedSkillsInput | string[]
+    radarData?: NullableJsonNullValueInput | InputJsonValue
+    weeklyFocusNow?: CareerRoadmapUpdateweeklyFocusNowInput | string[]
+    successPrediction?: NullableStringFieldUpdateOperationsInput | string | null
+    lastUpdated?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CareerRoadmapUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    currentRole?: StringFieldUpdateOperationsInput | string
+    targetRole?: StringFieldUpdateOperationsInput | string
+    timelineMonths?: IntFieldUpdateOperationsInput | number
+    skillGaps?: CareerRoadmapUpdateskillGapsInput | InputJsonValue[]
+    roadmapSteps?: CareerRoadmapUpdateroadmapStepsInput | InputJsonValue[]
+    overallProgress?: FloatFieldUpdateOperationsInput | number
+    completedSkills?: CareerRoadmapUpdatecompletedSkillsInput | string[]
+    radarData?: NullableJsonNullValueInput | InputJsonValue
+    weeklyFocusNow?: CareerRoadmapUpdateweeklyFocusNowInput | string[]
+    successPrediction?: NullableStringFieldUpdateOperationsInput | string | null
+    lastUpdated?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type JobApplicationUpsertWithWhereUniqueWithoutUserInput = {
+    where: JobApplicationWhereUniqueInput
+    update: XOR<JobApplicationUpdateWithoutUserInput, JobApplicationUncheckedUpdateWithoutUserInput>
+    create: XOR<JobApplicationCreateWithoutUserInput, JobApplicationUncheckedCreateWithoutUserInput>
+  }
+
+  export type JobApplicationUpdateWithWhereUniqueWithoutUserInput = {
+    where: JobApplicationWhereUniqueInput
+    data: XOR<JobApplicationUpdateWithoutUserInput, JobApplicationUncheckedUpdateWithoutUserInput>
+  }
+
+  export type JobApplicationUpdateManyWithWhereWithoutUserInput = {
+    where: JobApplicationScalarWhereInput
+    data: XOR<JobApplicationUpdateManyMutationInput, JobApplicationUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type JobApplicationScalarWhereInput = {
+    AND?: JobApplicationScalarWhereInput | JobApplicationScalarWhereInput[]
+    OR?: JobApplicationScalarWhereInput[]
+    NOT?: JobApplicationScalarWhereInput | JobApplicationScalarWhereInput[]
+    id?: StringFilter<"JobApplication"> | string
+    userId?: StringFilter<"JobApplication"> | string
+    companyName?: StringFilter<"JobApplication"> | string
+    jobTitle?: StringFilter<"JobApplication"> | string
+    jobUrl?: StringNullableFilter<"JobApplication"> | string | null
+    salary?: StringNullableFilter<"JobApplication"> | string | null
+    location?: StringNullableFilter<"JobApplication"> | string | null
+    workType?: StringNullableFilter<"JobApplication"> | string | null
+    status?: EnumApplicationStatusFilter<"JobApplication"> | $Enums.ApplicationStatus
+    priority?: StringFilter<"JobApplication"> | string
+    appliedDate?: DateTimeNullableFilter<"JobApplication"> | Date | string | null
+    deadlineDate?: DateTimeNullableFilter<"JobApplication"> | Date | string | null
+    followUpDate?: DateTimeNullableFilter<"JobApplication"> | Date | string | null
+    notes?: StringNullableFilter<"JobApplication"> | string | null
+    jobDescription?: StringNullableFilter<"JobApplication"> | string | null
+    precisionWeaveId?: StringNullableFilter<"JobApplication"> | string | null
+    coverLetterId?: StringNullableFilter<"JobApplication"> | string | null
+    createdAt?: DateTimeFilter<"JobApplication"> | Date | string
+    updatedAt?: DateTimeFilter<"JobApplication"> | Date | string
+  }
+
+  export type AiMentorSessionUpsertWithWhereUniqueWithoutUserInput = {
+    where: AiMentorSessionWhereUniqueInput
+    update: XOR<AiMentorSessionUpdateWithoutUserInput, AiMentorSessionUncheckedUpdateWithoutUserInput>
+    create: XOR<AiMentorSessionCreateWithoutUserInput, AiMentorSessionUncheckedCreateWithoutUserInput>
+  }
+
+  export type AiMentorSessionUpdateWithWhereUniqueWithoutUserInput = {
+    where: AiMentorSessionWhereUniqueInput
+    data: XOR<AiMentorSessionUpdateWithoutUserInput, AiMentorSessionUncheckedUpdateWithoutUserInput>
+  }
+
+  export type AiMentorSessionUpdateManyWithWhereWithoutUserInput = {
+    where: AiMentorSessionScalarWhereInput
+    data: XOR<AiMentorSessionUpdateManyMutationInput, AiMentorSessionUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type AiMentorSessionScalarWhereInput = {
+    AND?: AiMentorSessionScalarWhereInput | AiMentorSessionScalarWhereInput[]
+    OR?: AiMentorSessionScalarWhereInput[]
+    NOT?: AiMentorSessionScalarWhereInput | AiMentorSessionScalarWhereInput[]
+    id?: StringFilter<"AiMentorSession"> | string
+    userId?: StringFilter<"AiMentorSession"> | string
+    title?: StringFilter<"AiMentorSession"> | string
+    messages?: JsonNullableListFilter<"AiMentorSession">
+    context?: StringNullableFilter<"AiMentorSession"> | string | null
+    category?: StringNullableFilter<"AiMentorSession"> | string | null
+    isArchived?: BoolFilter<"AiMentorSession"> | boolean
+    createdAt?: DateTimeFilter<"AiMentorSession"> | Date | string
+    updatedAt?: DateTimeFilter<"AiMentorSession"> | Date | string
+  }
+
+  export type UserCreateWithoutUserCreditsInput = {
+    id?: string
+    clerkUserId: string
+    email: string
+    name?: string | null
+    imageUrl?: string | null
+    credits?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    bio?: string | null
+    experience?: number | null
+    skills?: UserCreateskillsInput | string[]
+    mentorStatus?: $Enums.MentorStatus
+    mentorStatusReason?: string | null
+    mentorStatusUpdatedAt?: Date | string | null
+    industryInsight?: IndustryInsightCreateNestedOneWithoutUsersInput
+    assessments?: AssessmentCreateNestedManyWithoutUserInput
+    resume?: ResumeCreateNestedOneWithoutUserInput
+    coverLetter?: CoverLetterCreateNestedManyWithoutUserInput
+    mentorProfile?: MentorProfileCreateNestedOneWithoutUserInput
+    mentorSessions?: MentorSessionCreateNestedManyWithoutMenteeInput
+    conversations?: MentorConversationCreateNestedManyWithoutMenteeInput
+    messages?: MentorMessageCreateNestedManyWithoutSenderInput
+    recommendations?: MentorRecommendationCreateNestedManyWithoutMenteeInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    interviewIqInterviews?: InterviewIQInterviewCreateNestedManyWithoutUserInput
+    interviewIqPayments?: InterviewIQPaymentCreateNestedManyWithoutUserInput
+    creditTransactions?: CreditTransactionCreateNestedManyWithoutUserInput
+    precisionWeaves?: PrecisionWeaveCreateNestedManyWithoutUserInput
+    careerRoadmap?: CareerRoadmapCreateNestedOneWithoutUserInput
+    jobApplications?: JobApplicationCreateNestedManyWithoutUserInput
+    aiMentorSessions?: AiMentorSessionCreateNestedManyWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutUserCreditsInput = {
+    id?: string
+    clerkUserId: string
+    email: string
+    name?: string | null
+    imageUrl?: string | null
+    credits?: number
+    industry?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    bio?: string | null
+    experience?: number | null
+    skills?: UserCreateskillsInput | string[]
+    mentorStatus?: $Enums.MentorStatus
+    mentorStatusReason?: string | null
+    mentorStatusUpdatedAt?: Date | string | null
+    assessments?: AssessmentUncheckedCreateNestedManyWithoutUserInput
+    resume?: ResumeUncheckedCreateNestedOneWithoutUserInput
+    coverLetter?: CoverLetterUncheckedCreateNestedManyWithoutUserInput
+    mentorProfile?: MentorProfileUncheckedCreateNestedOneWithoutUserInput
+    mentorSessions?: MentorSessionUncheckedCreateNestedManyWithoutMenteeInput
+    conversations?: MentorConversationUncheckedCreateNestedManyWithoutMenteeInput
+    messages?: MentorMessageUncheckedCreateNestedManyWithoutSenderInput
+    recommendations?: MentorRecommendationUncheckedCreateNestedManyWithoutMenteeInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    interviewIqInterviews?: InterviewIQInterviewUncheckedCreateNestedManyWithoutUserInput
+    interviewIqPayments?: InterviewIQPaymentUncheckedCreateNestedManyWithoutUserInput
+    creditTransactions?: CreditTransactionUncheckedCreateNestedManyWithoutUserInput
+    precisionWeaves?: PrecisionWeaveUncheckedCreateNestedManyWithoutUserInput
+    careerRoadmap?: CareerRoadmapUncheckedCreateNestedOneWithoutUserInput
+    jobApplications?: JobApplicationUncheckedCreateNestedManyWithoutUserInput
+    aiMentorSessions?: AiMentorSessionUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutUserCreditsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutUserCreditsInput, UserUncheckedCreateWithoutUserCreditsInput>
+  }
+
+  export type UserUpsertWithoutUserCreditsInput = {
+    update: XOR<UserUpdateWithoutUserCreditsInput, UserUncheckedUpdateWithoutUserCreditsInput>
+    create: XOR<UserCreateWithoutUserCreditsInput, UserUncheckedCreateWithoutUserCreditsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutUserCreditsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutUserCreditsInput, UserUncheckedUpdateWithoutUserCreditsInput>
+  }
+
+  export type UserUpdateWithoutUserCreditsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clerkUserId?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    credits?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    bio?: NullableStringFieldUpdateOperationsInput | string | null
+    experience?: NullableIntFieldUpdateOperationsInput | number | null
+    skills?: UserUpdateskillsInput | string[]
+    mentorStatus?: EnumMentorStatusFieldUpdateOperationsInput | $Enums.MentorStatus
+    mentorStatusReason?: NullableStringFieldUpdateOperationsInput | string | null
+    mentorStatusUpdatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    industryInsight?: IndustryInsightUpdateOneWithoutUsersNestedInput
+    assessments?: AssessmentUpdateManyWithoutUserNestedInput
+    resume?: ResumeUpdateOneWithoutUserNestedInput
+    coverLetter?: CoverLetterUpdateManyWithoutUserNestedInput
+    mentorProfile?: MentorProfileUpdateOneWithoutUserNestedInput
+    mentorSessions?: MentorSessionUpdateManyWithoutMenteeNestedInput
+    conversations?: MentorConversationUpdateManyWithoutMenteeNestedInput
+    messages?: MentorMessageUpdateManyWithoutSenderNestedInput
+    recommendations?: MentorRecommendationUpdateManyWithoutMenteeNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    interviewIqInterviews?: InterviewIQInterviewUpdateManyWithoutUserNestedInput
+    interviewIqPayments?: InterviewIQPaymentUpdateManyWithoutUserNestedInput
+    creditTransactions?: CreditTransactionUpdateManyWithoutUserNestedInput
+    precisionWeaves?: PrecisionWeaveUpdateManyWithoutUserNestedInput
+    careerRoadmap?: CareerRoadmapUpdateOneWithoutUserNestedInput
+    jobApplications?: JobApplicationUpdateManyWithoutUserNestedInput
+    aiMentorSessions?: AiMentorSessionUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutUserCreditsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clerkUserId?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    credits?: IntFieldUpdateOperationsInput | number
+    industry?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    bio?: NullableStringFieldUpdateOperationsInput | string | null
+    experience?: NullableIntFieldUpdateOperationsInput | number | null
+    skills?: UserUpdateskillsInput | string[]
+    mentorStatus?: EnumMentorStatusFieldUpdateOperationsInput | $Enums.MentorStatus
+    mentorStatusReason?: NullableStringFieldUpdateOperationsInput | string | null
+    mentorStatusUpdatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    assessments?: AssessmentUncheckedUpdateManyWithoutUserNestedInput
+    resume?: ResumeUncheckedUpdateOneWithoutUserNestedInput
+    coverLetter?: CoverLetterUncheckedUpdateManyWithoutUserNestedInput
+    mentorProfile?: MentorProfileUncheckedUpdateOneWithoutUserNestedInput
+    mentorSessions?: MentorSessionUncheckedUpdateManyWithoutMenteeNestedInput
+    conversations?: MentorConversationUncheckedUpdateManyWithoutMenteeNestedInput
+    messages?: MentorMessageUncheckedUpdateManyWithoutSenderNestedInput
+    recommendations?: MentorRecommendationUncheckedUpdateManyWithoutMenteeNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    interviewIqInterviews?: InterviewIQInterviewUncheckedUpdateManyWithoutUserNestedInput
+    interviewIqPayments?: InterviewIQPaymentUncheckedUpdateManyWithoutUserNestedInput
+    creditTransactions?: CreditTransactionUncheckedUpdateManyWithoutUserNestedInput
+    precisionWeaves?: PrecisionWeaveUncheckedUpdateManyWithoutUserNestedInput
+    careerRoadmap?: CareerRoadmapUncheckedUpdateOneWithoutUserNestedInput
+    jobApplications?: JobApplicationUncheckedUpdateManyWithoutUserNestedInput
+    aiMentorSessions?: AiMentorSessionUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserCreateWithoutCreditTransactionsInput = {
+    id?: string
+    clerkUserId: string
+    email: string
+    name?: string | null
+    imageUrl?: string | null
+    credits?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    bio?: string | null
+    experience?: number | null
+    skills?: UserCreateskillsInput | string[]
+    mentorStatus?: $Enums.MentorStatus
+    mentorStatusReason?: string | null
+    mentorStatusUpdatedAt?: Date | string | null
+    industryInsight?: IndustryInsightCreateNestedOneWithoutUsersInput
+    assessments?: AssessmentCreateNestedManyWithoutUserInput
+    resume?: ResumeCreateNestedOneWithoutUserInput
+    coverLetter?: CoverLetterCreateNestedManyWithoutUserInput
+    mentorProfile?: MentorProfileCreateNestedOneWithoutUserInput
+    mentorSessions?: MentorSessionCreateNestedManyWithoutMenteeInput
+    conversations?: MentorConversationCreateNestedManyWithoutMenteeInput
+    messages?: MentorMessageCreateNestedManyWithoutSenderInput
+    recommendations?: MentorRecommendationCreateNestedManyWithoutMenteeInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    interviewIqInterviews?: InterviewIQInterviewCreateNestedManyWithoutUserInput
+    interviewIqPayments?: InterviewIQPaymentCreateNestedManyWithoutUserInput
+    userCredits?: UserCreditsCreateNestedOneWithoutUserInput
+    precisionWeaves?: PrecisionWeaveCreateNestedManyWithoutUserInput
+    careerRoadmap?: CareerRoadmapCreateNestedOneWithoutUserInput
+    jobApplications?: JobApplicationCreateNestedManyWithoutUserInput
+    aiMentorSessions?: AiMentorSessionCreateNestedManyWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutCreditTransactionsInput = {
+    id?: string
+    clerkUserId: string
+    email: string
+    name?: string | null
+    imageUrl?: string | null
+    credits?: number
+    industry?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    bio?: string | null
+    experience?: number | null
+    skills?: UserCreateskillsInput | string[]
+    mentorStatus?: $Enums.MentorStatus
+    mentorStatusReason?: string | null
+    mentorStatusUpdatedAt?: Date | string | null
+    assessments?: AssessmentUncheckedCreateNestedManyWithoutUserInput
+    resume?: ResumeUncheckedCreateNestedOneWithoutUserInput
+    coverLetter?: CoverLetterUncheckedCreateNestedManyWithoutUserInput
+    mentorProfile?: MentorProfileUncheckedCreateNestedOneWithoutUserInput
+    mentorSessions?: MentorSessionUncheckedCreateNestedManyWithoutMenteeInput
+    conversations?: MentorConversationUncheckedCreateNestedManyWithoutMenteeInput
+    messages?: MentorMessageUncheckedCreateNestedManyWithoutSenderInput
+    recommendations?: MentorRecommendationUncheckedCreateNestedManyWithoutMenteeInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    interviewIqInterviews?: InterviewIQInterviewUncheckedCreateNestedManyWithoutUserInput
+    interviewIqPayments?: InterviewIQPaymentUncheckedCreateNestedManyWithoutUserInput
+    userCredits?: UserCreditsUncheckedCreateNestedOneWithoutUserInput
+    precisionWeaves?: PrecisionWeaveUncheckedCreateNestedManyWithoutUserInput
+    careerRoadmap?: CareerRoadmapUncheckedCreateNestedOneWithoutUserInput
+    jobApplications?: JobApplicationUncheckedCreateNestedManyWithoutUserInput
+    aiMentorSessions?: AiMentorSessionUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutCreditTransactionsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutCreditTransactionsInput, UserUncheckedCreateWithoutCreditTransactionsInput>
+  }
+
+  export type UserUpsertWithoutCreditTransactionsInput = {
+    update: XOR<UserUpdateWithoutCreditTransactionsInput, UserUncheckedUpdateWithoutCreditTransactionsInput>
+    create: XOR<UserCreateWithoutCreditTransactionsInput, UserUncheckedCreateWithoutCreditTransactionsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutCreditTransactionsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutCreditTransactionsInput, UserUncheckedUpdateWithoutCreditTransactionsInput>
+  }
+
+  export type UserUpdateWithoutCreditTransactionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clerkUserId?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    credits?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    bio?: NullableStringFieldUpdateOperationsInput | string | null
+    experience?: NullableIntFieldUpdateOperationsInput | number | null
+    skills?: UserUpdateskillsInput | string[]
+    mentorStatus?: EnumMentorStatusFieldUpdateOperationsInput | $Enums.MentorStatus
+    mentorStatusReason?: NullableStringFieldUpdateOperationsInput | string | null
+    mentorStatusUpdatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    industryInsight?: IndustryInsightUpdateOneWithoutUsersNestedInput
+    assessments?: AssessmentUpdateManyWithoutUserNestedInput
+    resume?: ResumeUpdateOneWithoutUserNestedInput
+    coverLetter?: CoverLetterUpdateManyWithoutUserNestedInput
+    mentorProfile?: MentorProfileUpdateOneWithoutUserNestedInput
+    mentorSessions?: MentorSessionUpdateManyWithoutMenteeNestedInput
+    conversations?: MentorConversationUpdateManyWithoutMenteeNestedInput
+    messages?: MentorMessageUpdateManyWithoutSenderNestedInput
+    recommendations?: MentorRecommendationUpdateManyWithoutMenteeNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    interviewIqInterviews?: InterviewIQInterviewUpdateManyWithoutUserNestedInput
+    interviewIqPayments?: InterviewIQPaymentUpdateManyWithoutUserNestedInput
+    userCredits?: UserCreditsUpdateOneWithoutUserNestedInput
+    precisionWeaves?: PrecisionWeaveUpdateManyWithoutUserNestedInput
+    careerRoadmap?: CareerRoadmapUpdateOneWithoutUserNestedInput
+    jobApplications?: JobApplicationUpdateManyWithoutUserNestedInput
+    aiMentorSessions?: AiMentorSessionUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutCreditTransactionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clerkUserId?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    credits?: IntFieldUpdateOperationsInput | number
+    industry?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    bio?: NullableStringFieldUpdateOperationsInput | string | null
+    experience?: NullableIntFieldUpdateOperationsInput | number | null
+    skills?: UserUpdateskillsInput | string[]
+    mentorStatus?: EnumMentorStatusFieldUpdateOperationsInput | $Enums.MentorStatus
+    mentorStatusReason?: NullableStringFieldUpdateOperationsInput | string | null
+    mentorStatusUpdatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    assessments?: AssessmentUncheckedUpdateManyWithoutUserNestedInput
+    resume?: ResumeUncheckedUpdateOneWithoutUserNestedInput
+    coverLetter?: CoverLetterUncheckedUpdateManyWithoutUserNestedInput
+    mentorProfile?: MentorProfileUncheckedUpdateOneWithoutUserNestedInput
+    mentorSessions?: MentorSessionUncheckedUpdateManyWithoutMenteeNestedInput
+    conversations?: MentorConversationUncheckedUpdateManyWithoutMenteeNestedInput
+    messages?: MentorMessageUncheckedUpdateManyWithoutSenderNestedInput
+    recommendations?: MentorRecommendationUncheckedUpdateManyWithoutMenteeNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    interviewIqInterviews?: InterviewIQInterviewUncheckedUpdateManyWithoutUserNestedInput
+    interviewIqPayments?: InterviewIQPaymentUncheckedUpdateManyWithoutUserNestedInput
+    userCredits?: UserCreditsUncheckedUpdateOneWithoutUserNestedInput
+    precisionWeaves?: PrecisionWeaveUncheckedUpdateManyWithoutUserNestedInput
+    careerRoadmap?: CareerRoadmapUncheckedUpdateOneWithoutUserNestedInput
+    jobApplications?: JobApplicationUncheckedUpdateManyWithoutUserNestedInput
+    aiMentorSessions?: AiMentorSessionUncheckedUpdateManyWithoutUserNestedInput
+  }
+
   export type UserCreateWithoutInterviewIqInterviewsInput = {
     id?: string
     clerkUserId: string
@@ -26994,6 +37669,12 @@ export namespace Prisma {
     recommendations?: MentorRecommendationCreateNestedManyWithoutMenteeInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
     interviewIqPayments?: InterviewIQPaymentCreateNestedManyWithoutUserInput
+    userCredits?: UserCreditsCreateNestedOneWithoutUserInput
+    creditTransactions?: CreditTransactionCreateNestedManyWithoutUserInput
+    precisionWeaves?: PrecisionWeaveCreateNestedManyWithoutUserInput
+    careerRoadmap?: CareerRoadmapCreateNestedOneWithoutUserInput
+    jobApplications?: JobApplicationCreateNestedManyWithoutUserInput
+    aiMentorSessions?: AiMentorSessionCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutInterviewIqInterviewsInput = {
@@ -27022,6 +37703,12 @@ export namespace Prisma {
     recommendations?: MentorRecommendationUncheckedCreateNestedManyWithoutMenteeInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
     interviewIqPayments?: InterviewIQPaymentUncheckedCreateNestedManyWithoutUserInput
+    userCredits?: UserCreditsUncheckedCreateNestedOneWithoutUserInput
+    creditTransactions?: CreditTransactionUncheckedCreateNestedManyWithoutUserInput
+    precisionWeaves?: PrecisionWeaveUncheckedCreateNestedManyWithoutUserInput
+    careerRoadmap?: CareerRoadmapUncheckedCreateNestedOneWithoutUserInput
+    jobApplications?: JobApplicationUncheckedCreateNestedManyWithoutUserInput
+    aiMentorSessions?: AiMentorSessionUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutInterviewIqInterviewsInput = {
@@ -27066,6 +37753,12 @@ export namespace Prisma {
     recommendations?: MentorRecommendationUpdateManyWithoutMenteeNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
     interviewIqPayments?: InterviewIQPaymentUpdateManyWithoutUserNestedInput
+    userCredits?: UserCreditsUpdateOneWithoutUserNestedInput
+    creditTransactions?: CreditTransactionUpdateManyWithoutUserNestedInput
+    precisionWeaves?: PrecisionWeaveUpdateManyWithoutUserNestedInput
+    careerRoadmap?: CareerRoadmapUpdateOneWithoutUserNestedInput
+    jobApplications?: JobApplicationUpdateManyWithoutUserNestedInput
+    aiMentorSessions?: AiMentorSessionUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutInterviewIqInterviewsInput = {
@@ -27094,6 +37787,12 @@ export namespace Prisma {
     recommendations?: MentorRecommendationUncheckedUpdateManyWithoutMenteeNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
     interviewIqPayments?: InterviewIQPaymentUncheckedUpdateManyWithoutUserNestedInput
+    userCredits?: UserCreditsUncheckedUpdateOneWithoutUserNestedInput
+    creditTransactions?: CreditTransactionUncheckedUpdateManyWithoutUserNestedInput
+    precisionWeaves?: PrecisionWeaveUncheckedUpdateManyWithoutUserNestedInput
+    careerRoadmap?: CareerRoadmapUncheckedUpdateOneWithoutUserNestedInput
+    jobApplications?: JobApplicationUncheckedUpdateManyWithoutUserNestedInput
+    aiMentorSessions?: AiMentorSessionUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutInterviewIqPaymentsInput = {
@@ -27122,6 +37821,12 @@ export namespace Prisma {
     recommendations?: MentorRecommendationCreateNestedManyWithoutMenteeInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
     interviewIqInterviews?: InterviewIQInterviewCreateNestedManyWithoutUserInput
+    userCredits?: UserCreditsCreateNestedOneWithoutUserInput
+    creditTransactions?: CreditTransactionCreateNestedManyWithoutUserInput
+    precisionWeaves?: PrecisionWeaveCreateNestedManyWithoutUserInput
+    careerRoadmap?: CareerRoadmapCreateNestedOneWithoutUserInput
+    jobApplications?: JobApplicationCreateNestedManyWithoutUserInput
+    aiMentorSessions?: AiMentorSessionCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutInterviewIqPaymentsInput = {
@@ -27150,6 +37855,12 @@ export namespace Prisma {
     recommendations?: MentorRecommendationUncheckedCreateNestedManyWithoutMenteeInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
     interviewIqInterviews?: InterviewIQInterviewUncheckedCreateNestedManyWithoutUserInput
+    userCredits?: UserCreditsUncheckedCreateNestedOneWithoutUserInput
+    creditTransactions?: CreditTransactionUncheckedCreateNestedManyWithoutUserInput
+    precisionWeaves?: PrecisionWeaveUncheckedCreateNestedManyWithoutUserInput
+    careerRoadmap?: CareerRoadmapUncheckedCreateNestedOneWithoutUserInput
+    jobApplications?: JobApplicationUncheckedCreateNestedManyWithoutUserInput
+    aiMentorSessions?: AiMentorSessionUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutInterviewIqPaymentsInput = {
@@ -27194,6 +37905,12 @@ export namespace Prisma {
     recommendations?: MentorRecommendationUpdateManyWithoutMenteeNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
     interviewIqInterviews?: InterviewIQInterviewUpdateManyWithoutUserNestedInput
+    userCredits?: UserCreditsUpdateOneWithoutUserNestedInput
+    creditTransactions?: CreditTransactionUpdateManyWithoutUserNestedInput
+    precisionWeaves?: PrecisionWeaveUpdateManyWithoutUserNestedInput
+    careerRoadmap?: CareerRoadmapUpdateOneWithoutUserNestedInput
+    jobApplications?: JobApplicationUpdateManyWithoutUserNestedInput
+    aiMentorSessions?: AiMentorSessionUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutInterviewIqPaymentsInput = {
@@ -27222,6 +37939,12 @@ export namespace Prisma {
     recommendations?: MentorRecommendationUncheckedUpdateManyWithoutMenteeNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
     interviewIqInterviews?: InterviewIQInterviewUncheckedUpdateManyWithoutUserNestedInput
+    userCredits?: UserCreditsUncheckedUpdateOneWithoutUserNestedInput
+    creditTransactions?: CreditTransactionUncheckedUpdateManyWithoutUserNestedInput
+    precisionWeaves?: PrecisionWeaveUncheckedUpdateManyWithoutUserNestedInput
+    careerRoadmap?: CareerRoadmapUncheckedUpdateOneWithoutUserNestedInput
+    jobApplications?: JobApplicationUncheckedUpdateManyWithoutUserNestedInput
+    aiMentorSessions?: AiMentorSessionUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutAssessmentsInput = {
@@ -27250,6 +37973,12 @@ export namespace Prisma {
     notifications?: NotificationCreateNestedManyWithoutUserInput
     interviewIqInterviews?: InterviewIQInterviewCreateNestedManyWithoutUserInput
     interviewIqPayments?: InterviewIQPaymentCreateNestedManyWithoutUserInput
+    userCredits?: UserCreditsCreateNestedOneWithoutUserInput
+    creditTransactions?: CreditTransactionCreateNestedManyWithoutUserInput
+    precisionWeaves?: PrecisionWeaveCreateNestedManyWithoutUserInput
+    careerRoadmap?: CareerRoadmapCreateNestedOneWithoutUserInput
+    jobApplications?: JobApplicationCreateNestedManyWithoutUserInput
+    aiMentorSessions?: AiMentorSessionCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutAssessmentsInput = {
@@ -27278,6 +38007,12 @@ export namespace Prisma {
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
     interviewIqInterviews?: InterviewIQInterviewUncheckedCreateNestedManyWithoutUserInput
     interviewIqPayments?: InterviewIQPaymentUncheckedCreateNestedManyWithoutUserInput
+    userCredits?: UserCreditsUncheckedCreateNestedOneWithoutUserInput
+    creditTransactions?: CreditTransactionUncheckedCreateNestedManyWithoutUserInput
+    precisionWeaves?: PrecisionWeaveUncheckedCreateNestedManyWithoutUserInput
+    careerRoadmap?: CareerRoadmapUncheckedCreateNestedOneWithoutUserInput
+    jobApplications?: JobApplicationUncheckedCreateNestedManyWithoutUserInput
+    aiMentorSessions?: AiMentorSessionUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutAssessmentsInput = {
@@ -27322,6 +38057,12 @@ export namespace Prisma {
     notifications?: NotificationUpdateManyWithoutUserNestedInput
     interviewIqInterviews?: InterviewIQInterviewUpdateManyWithoutUserNestedInput
     interviewIqPayments?: InterviewIQPaymentUpdateManyWithoutUserNestedInput
+    userCredits?: UserCreditsUpdateOneWithoutUserNestedInput
+    creditTransactions?: CreditTransactionUpdateManyWithoutUserNestedInput
+    precisionWeaves?: PrecisionWeaveUpdateManyWithoutUserNestedInput
+    careerRoadmap?: CareerRoadmapUpdateOneWithoutUserNestedInput
+    jobApplications?: JobApplicationUpdateManyWithoutUserNestedInput
+    aiMentorSessions?: AiMentorSessionUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAssessmentsInput = {
@@ -27350,6 +38091,12 @@ export namespace Prisma {
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
     interviewIqInterviews?: InterviewIQInterviewUncheckedUpdateManyWithoutUserNestedInput
     interviewIqPayments?: InterviewIQPaymentUncheckedUpdateManyWithoutUserNestedInput
+    userCredits?: UserCreditsUncheckedUpdateOneWithoutUserNestedInput
+    creditTransactions?: CreditTransactionUncheckedUpdateManyWithoutUserNestedInput
+    precisionWeaves?: PrecisionWeaveUncheckedUpdateManyWithoutUserNestedInput
+    careerRoadmap?: CareerRoadmapUncheckedUpdateOneWithoutUserNestedInput
+    jobApplications?: JobApplicationUncheckedUpdateManyWithoutUserNestedInput
+    aiMentorSessions?: AiMentorSessionUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutResumeInput = {
@@ -27378,6 +38125,12 @@ export namespace Prisma {
     notifications?: NotificationCreateNestedManyWithoutUserInput
     interviewIqInterviews?: InterviewIQInterviewCreateNestedManyWithoutUserInput
     interviewIqPayments?: InterviewIQPaymentCreateNestedManyWithoutUserInput
+    userCredits?: UserCreditsCreateNestedOneWithoutUserInput
+    creditTransactions?: CreditTransactionCreateNestedManyWithoutUserInput
+    precisionWeaves?: PrecisionWeaveCreateNestedManyWithoutUserInput
+    careerRoadmap?: CareerRoadmapCreateNestedOneWithoutUserInput
+    jobApplications?: JobApplicationCreateNestedManyWithoutUserInput
+    aiMentorSessions?: AiMentorSessionCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutResumeInput = {
@@ -27406,6 +38159,12 @@ export namespace Prisma {
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
     interviewIqInterviews?: InterviewIQInterviewUncheckedCreateNestedManyWithoutUserInput
     interviewIqPayments?: InterviewIQPaymentUncheckedCreateNestedManyWithoutUserInput
+    userCredits?: UserCreditsUncheckedCreateNestedOneWithoutUserInput
+    creditTransactions?: CreditTransactionUncheckedCreateNestedManyWithoutUserInput
+    precisionWeaves?: PrecisionWeaveUncheckedCreateNestedManyWithoutUserInput
+    careerRoadmap?: CareerRoadmapUncheckedCreateNestedOneWithoutUserInput
+    jobApplications?: JobApplicationUncheckedCreateNestedManyWithoutUserInput
+    aiMentorSessions?: AiMentorSessionUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutResumeInput = {
@@ -27450,6 +38209,12 @@ export namespace Prisma {
     notifications?: NotificationUpdateManyWithoutUserNestedInput
     interviewIqInterviews?: InterviewIQInterviewUpdateManyWithoutUserNestedInput
     interviewIqPayments?: InterviewIQPaymentUpdateManyWithoutUserNestedInput
+    userCredits?: UserCreditsUpdateOneWithoutUserNestedInput
+    creditTransactions?: CreditTransactionUpdateManyWithoutUserNestedInput
+    precisionWeaves?: PrecisionWeaveUpdateManyWithoutUserNestedInput
+    careerRoadmap?: CareerRoadmapUpdateOneWithoutUserNestedInput
+    jobApplications?: JobApplicationUpdateManyWithoutUserNestedInput
+    aiMentorSessions?: AiMentorSessionUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutResumeInput = {
@@ -27478,6 +38243,12 @@ export namespace Prisma {
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
     interviewIqInterviews?: InterviewIQInterviewUncheckedUpdateManyWithoutUserNestedInput
     interviewIqPayments?: InterviewIQPaymentUncheckedUpdateManyWithoutUserNestedInput
+    userCredits?: UserCreditsUncheckedUpdateOneWithoutUserNestedInput
+    creditTransactions?: CreditTransactionUncheckedUpdateManyWithoutUserNestedInput
+    precisionWeaves?: PrecisionWeaveUncheckedUpdateManyWithoutUserNestedInput
+    careerRoadmap?: CareerRoadmapUncheckedUpdateOneWithoutUserNestedInput
+    jobApplications?: JobApplicationUncheckedUpdateManyWithoutUserNestedInput
+    aiMentorSessions?: AiMentorSessionUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutCoverLetterInput = {
@@ -27506,6 +38277,12 @@ export namespace Prisma {
     notifications?: NotificationCreateNestedManyWithoutUserInput
     interviewIqInterviews?: InterviewIQInterviewCreateNestedManyWithoutUserInput
     interviewIqPayments?: InterviewIQPaymentCreateNestedManyWithoutUserInput
+    userCredits?: UserCreditsCreateNestedOneWithoutUserInput
+    creditTransactions?: CreditTransactionCreateNestedManyWithoutUserInput
+    precisionWeaves?: PrecisionWeaveCreateNestedManyWithoutUserInput
+    careerRoadmap?: CareerRoadmapCreateNestedOneWithoutUserInput
+    jobApplications?: JobApplicationCreateNestedManyWithoutUserInput
+    aiMentorSessions?: AiMentorSessionCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutCoverLetterInput = {
@@ -27534,6 +38311,12 @@ export namespace Prisma {
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
     interviewIqInterviews?: InterviewIQInterviewUncheckedCreateNestedManyWithoutUserInput
     interviewIqPayments?: InterviewIQPaymentUncheckedCreateNestedManyWithoutUserInput
+    userCredits?: UserCreditsUncheckedCreateNestedOneWithoutUserInput
+    creditTransactions?: CreditTransactionUncheckedCreateNestedManyWithoutUserInput
+    precisionWeaves?: PrecisionWeaveUncheckedCreateNestedManyWithoutUserInput
+    careerRoadmap?: CareerRoadmapUncheckedCreateNestedOneWithoutUserInput
+    jobApplications?: JobApplicationUncheckedCreateNestedManyWithoutUserInput
+    aiMentorSessions?: AiMentorSessionUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutCoverLetterInput = {
@@ -27578,6 +38361,12 @@ export namespace Prisma {
     notifications?: NotificationUpdateManyWithoutUserNestedInput
     interviewIqInterviews?: InterviewIQInterviewUpdateManyWithoutUserNestedInput
     interviewIqPayments?: InterviewIQPaymentUpdateManyWithoutUserNestedInput
+    userCredits?: UserCreditsUpdateOneWithoutUserNestedInput
+    creditTransactions?: CreditTransactionUpdateManyWithoutUserNestedInput
+    precisionWeaves?: PrecisionWeaveUpdateManyWithoutUserNestedInput
+    careerRoadmap?: CareerRoadmapUpdateOneWithoutUserNestedInput
+    jobApplications?: JobApplicationUpdateManyWithoutUserNestedInput
+    aiMentorSessions?: AiMentorSessionUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutCoverLetterInput = {
@@ -27606,6 +38395,12 @@ export namespace Prisma {
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
     interviewIqInterviews?: InterviewIQInterviewUncheckedUpdateManyWithoutUserNestedInput
     interviewIqPayments?: InterviewIQPaymentUncheckedUpdateManyWithoutUserNestedInput
+    userCredits?: UserCreditsUncheckedUpdateOneWithoutUserNestedInput
+    creditTransactions?: CreditTransactionUncheckedUpdateManyWithoutUserNestedInput
+    precisionWeaves?: PrecisionWeaveUncheckedUpdateManyWithoutUserNestedInput
+    careerRoadmap?: CareerRoadmapUncheckedUpdateOneWithoutUserNestedInput
+    jobApplications?: JobApplicationUncheckedUpdateManyWithoutUserNestedInput
+    aiMentorSessions?: AiMentorSessionUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutIndustryInsightInput = {
@@ -27634,6 +38429,12 @@ export namespace Prisma {
     notifications?: NotificationCreateNestedManyWithoutUserInput
     interviewIqInterviews?: InterviewIQInterviewCreateNestedManyWithoutUserInput
     interviewIqPayments?: InterviewIQPaymentCreateNestedManyWithoutUserInput
+    userCredits?: UserCreditsCreateNestedOneWithoutUserInput
+    creditTransactions?: CreditTransactionCreateNestedManyWithoutUserInput
+    precisionWeaves?: PrecisionWeaveCreateNestedManyWithoutUserInput
+    careerRoadmap?: CareerRoadmapCreateNestedOneWithoutUserInput
+    jobApplications?: JobApplicationCreateNestedManyWithoutUserInput
+    aiMentorSessions?: AiMentorSessionCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutIndustryInsightInput = {
@@ -27662,6 +38463,12 @@ export namespace Prisma {
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
     interviewIqInterviews?: InterviewIQInterviewUncheckedCreateNestedManyWithoutUserInput
     interviewIqPayments?: InterviewIQPaymentUncheckedCreateNestedManyWithoutUserInput
+    userCredits?: UserCreditsUncheckedCreateNestedOneWithoutUserInput
+    creditTransactions?: CreditTransactionUncheckedCreateNestedManyWithoutUserInput
+    precisionWeaves?: PrecisionWeaveUncheckedCreateNestedManyWithoutUserInput
+    careerRoadmap?: CareerRoadmapUncheckedCreateNestedOneWithoutUserInput
+    jobApplications?: JobApplicationUncheckedCreateNestedManyWithoutUserInput
+    aiMentorSessions?: AiMentorSessionUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutIndustryInsightInput = {
@@ -27737,6 +38544,12 @@ export namespace Prisma {
     notifications?: NotificationCreateNestedManyWithoutUserInput
     interviewIqInterviews?: InterviewIQInterviewCreateNestedManyWithoutUserInput
     interviewIqPayments?: InterviewIQPaymentCreateNestedManyWithoutUserInput
+    userCredits?: UserCreditsCreateNestedOneWithoutUserInput
+    creditTransactions?: CreditTransactionCreateNestedManyWithoutUserInput
+    precisionWeaves?: PrecisionWeaveCreateNestedManyWithoutUserInput
+    careerRoadmap?: CareerRoadmapCreateNestedOneWithoutUserInput
+    jobApplications?: JobApplicationCreateNestedManyWithoutUserInput
+    aiMentorSessions?: AiMentorSessionCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutMentorProfileInput = {
@@ -27765,6 +38578,12 @@ export namespace Prisma {
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
     interviewIqInterviews?: InterviewIQInterviewUncheckedCreateNestedManyWithoutUserInput
     interviewIqPayments?: InterviewIQPaymentUncheckedCreateNestedManyWithoutUserInput
+    userCredits?: UserCreditsUncheckedCreateNestedOneWithoutUserInput
+    creditTransactions?: CreditTransactionUncheckedCreateNestedManyWithoutUserInput
+    precisionWeaves?: PrecisionWeaveUncheckedCreateNestedManyWithoutUserInput
+    careerRoadmap?: CareerRoadmapUncheckedCreateNestedOneWithoutUserInput
+    jobApplications?: JobApplicationUncheckedCreateNestedManyWithoutUserInput
+    aiMentorSessions?: AiMentorSessionUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutMentorProfileInput = {
@@ -27973,6 +38792,12 @@ export namespace Prisma {
     notifications?: NotificationUpdateManyWithoutUserNestedInput
     interviewIqInterviews?: InterviewIQInterviewUpdateManyWithoutUserNestedInput
     interviewIqPayments?: InterviewIQPaymentUpdateManyWithoutUserNestedInput
+    userCredits?: UserCreditsUpdateOneWithoutUserNestedInput
+    creditTransactions?: CreditTransactionUpdateManyWithoutUserNestedInput
+    precisionWeaves?: PrecisionWeaveUpdateManyWithoutUserNestedInput
+    careerRoadmap?: CareerRoadmapUpdateOneWithoutUserNestedInput
+    jobApplications?: JobApplicationUpdateManyWithoutUserNestedInput
+    aiMentorSessions?: AiMentorSessionUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutMentorProfileInput = {
@@ -28001,6 +38826,12 @@ export namespace Prisma {
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
     interviewIqInterviews?: InterviewIQInterviewUncheckedUpdateManyWithoutUserNestedInput
     interviewIqPayments?: InterviewIQPaymentUncheckedUpdateManyWithoutUserNestedInput
+    userCredits?: UserCreditsUncheckedUpdateOneWithoutUserNestedInput
+    creditTransactions?: CreditTransactionUncheckedUpdateManyWithoutUserNestedInput
+    precisionWeaves?: PrecisionWeaveUncheckedUpdateManyWithoutUserNestedInput
+    careerRoadmap?: CareerRoadmapUncheckedUpdateOneWithoutUserNestedInput
+    jobApplications?: JobApplicationUncheckedUpdateManyWithoutUserNestedInput
+    aiMentorSessions?: AiMentorSessionUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type MentorDocumentUpsertWithWhereUniqueWithoutMentorInput = {
@@ -28313,6 +39144,12 @@ export namespace Prisma {
     notifications?: NotificationCreateNestedManyWithoutUserInput
     interviewIqInterviews?: InterviewIQInterviewCreateNestedManyWithoutUserInput
     interviewIqPayments?: InterviewIQPaymentCreateNestedManyWithoutUserInput
+    userCredits?: UserCreditsCreateNestedOneWithoutUserInput
+    creditTransactions?: CreditTransactionCreateNestedManyWithoutUserInput
+    precisionWeaves?: PrecisionWeaveCreateNestedManyWithoutUserInput
+    careerRoadmap?: CareerRoadmapCreateNestedOneWithoutUserInput
+    jobApplications?: JobApplicationCreateNestedManyWithoutUserInput
+    aiMentorSessions?: AiMentorSessionCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutMentorSessionsInput = {
@@ -28341,6 +39178,12 @@ export namespace Prisma {
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
     interviewIqInterviews?: InterviewIQInterviewUncheckedCreateNestedManyWithoutUserInput
     interviewIqPayments?: InterviewIQPaymentUncheckedCreateNestedManyWithoutUserInput
+    userCredits?: UserCreditsUncheckedCreateNestedOneWithoutUserInput
+    creditTransactions?: CreditTransactionUncheckedCreateNestedManyWithoutUserInput
+    precisionWeaves?: PrecisionWeaveUncheckedCreateNestedManyWithoutUserInput
+    careerRoadmap?: CareerRoadmapUncheckedCreateNestedOneWithoutUserInput
+    jobApplications?: JobApplicationUncheckedCreateNestedManyWithoutUserInput
+    aiMentorSessions?: AiMentorSessionUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutMentorSessionsInput = {
@@ -28482,6 +39325,12 @@ export namespace Prisma {
     notifications?: NotificationUpdateManyWithoutUserNestedInput
     interviewIqInterviews?: InterviewIQInterviewUpdateManyWithoutUserNestedInput
     interviewIqPayments?: InterviewIQPaymentUpdateManyWithoutUserNestedInput
+    userCredits?: UserCreditsUpdateOneWithoutUserNestedInput
+    creditTransactions?: CreditTransactionUpdateManyWithoutUserNestedInput
+    precisionWeaves?: PrecisionWeaveUpdateManyWithoutUserNestedInput
+    careerRoadmap?: CareerRoadmapUpdateOneWithoutUserNestedInput
+    jobApplications?: JobApplicationUpdateManyWithoutUserNestedInput
+    aiMentorSessions?: AiMentorSessionUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutMentorSessionsInput = {
@@ -28510,6 +39359,12 @@ export namespace Prisma {
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
     interviewIqInterviews?: InterviewIQInterviewUncheckedUpdateManyWithoutUserNestedInput
     interviewIqPayments?: InterviewIQPaymentUncheckedUpdateManyWithoutUserNestedInput
+    userCredits?: UserCreditsUncheckedUpdateOneWithoutUserNestedInput
+    creditTransactions?: CreditTransactionUncheckedUpdateManyWithoutUserNestedInput
+    precisionWeaves?: PrecisionWeaveUncheckedUpdateManyWithoutUserNestedInput
+    careerRoadmap?: CareerRoadmapUncheckedUpdateOneWithoutUserNestedInput
+    jobApplications?: JobApplicationUncheckedUpdateManyWithoutUserNestedInput
+    aiMentorSessions?: AiMentorSessionUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type MentorRecommendationUpsertWithWhereUniqueWithoutSessionInput = {
@@ -28611,6 +39466,12 @@ export namespace Prisma {
     notifications?: NotificationCreateNestedManyWithoutUserInput
     interviewIqInterviews?: InterviewIQInterviewCreateNestedManyWithoutUserInput
     interviewIqPayments?: InterviewIQPaymentCreateNestedManyWithoutUserInput
+    userCredits?: UserCreditsCreateNestedOneWithoutUserInput
+    creditTransactions?: CreditTransactionCreateNestedManyWithoutUserInput
+    precisionWeaves?: PrecisionWeaveCreateNestedManyWithoutUserInput
+    careerRoadmap?: CareerRoadmapCreateNestedOneWithoutUserInput
+    jobApplications?: JobApplicationCreateNestedManyWithoutUserInput
+    aiMentorSessions?: AiMentorSessionCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutConversationsInput = {
@@ -28639,6 +39500,12 @@ export namespace Prisma {
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
     interviewIqInterviews?: InterviewIQInterviewUncheckedCreateNestedManyWithoutUserInput
     interviewIqPayments?: InterviewIQPaymentUncheckedCreateNestedManyWithoutUserInput
+    userCredits?: UserCreditsUncheckedCreateNestedOneWithoutUserInput
+    creditTransactions?: CreditTransactionUncheckedCreateNestedManyWithoutUserInput
+    precisionWeaves?: PrecisionWeaveUncheckedCreateNestedManyWithoutUserInput
+    careerRoadmap?: CareerRoadmapUncheckedCreateNestedOneWithoutUserInput
+    jobApplications?: JobApplicationUncheckedCreateNestedManyWithoutUserInput
+    aiMentorSessions?: AiMentorSessionUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutConversationsInput = {
@@ -28774,6 +39641,12 @@ export namespace Prisma {
     notifications?: NotificationUpdateManyWithoutUserNestedInput
     interviewIqInterviews?: InterviewIQInterviewUpdateManyWithoutUserNestedInput
     interviewIqPayments?: InterviewIQPaymentUpdateManyWithoutUserNestedInput
+    userCredits?: UserCreditsUpdateOneWithoutUserNestedInput
+    creditTransactions?: CreditTransactionUpdateManyWithoutUserNestedInput
+    precisionWeaves?: PrecisionWeaveUpdateManyWithoutUserNestedInput
+    careerRoadmap?: CareerRoadmapUpdateOneWithoutUserNestedInput
+    jobApplications?: JobApplicationUpdateManyWithoutUserNestedInput
+    aiMentorSessions?: AiMentorSessionUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutConversationsInput = {
@@ -28802,6 +39675,12 @@ export namespace Prisma {
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
     interviewIqInterviews?: InterviewIQInterviewUncheckedUpdateManyWithoutUserNestedInput
     interviewIqPayments?: InterviewIQPaymentUncheckedUpdateManyWithoutUserNestedInput
+    userCredits?: UserCreditsUncheckedUpdateOneWithoutUserNestedInput
+    creditTransactions?: CreditTransactionUncheckedUpdateManyWithoutUserNestedInput
+    precisionWeaves?: PrecisionWeaveUncheckedUpdateManyWithoutUserNestedInput
+    careerRoadmap?: CareerRoadmapUncheckedUpdateOneWithoutUserNestedInput
+    jobApplications?: JobApplicationUncheckedUpdateManyWithoutUserNestedInput
+    aiMentorSessions?: AiMentorSessionUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type MentorMessageUpsertWithWhereUniqueWithoutConversationInput = {
@@ -28869,6 +39748,12 @@ export namespace Prisma {
     notifications?: NotificationCreateNestedManyWithoutUserInput
     interviewIqInterviews?: InterviewIQInterviewCreateNestedManyWithoutUserInput
     interviewIqPayments?: InterviewIQPaymentCreateNestedManyWithoutUserInput
+    userCredits?: UserCreditsCreateNestedOneWithoutUserInput
+    creditTransactions?: CreditTransactionCreateNestedManyWithoutUserInput
+    precisionWeaves?: PrecisionWeaveCreateNestedManyWithoutUserInput
+    careerRoadmap?: CareerRoadmapCreateNestedOneWithoutUserInput
+    jobApplications?: JobApplicationCreateNestedManyWithoutUserInput
+    aiMentorSessions?: AiMentorSessionCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutMessagesInput = {
@@ -28897,6 +39782,12 @@ export namespace Prisma {
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
     interviewIqInterviews?: InterviewIQInterviewUncheckedCreateNestedManyWithoutUserInput
     interviewIqPayments?: InterviewIQPaymentUncheckedCreateNestedManyWithoutUserInput
+    userCredits?: UserCreditsUncheckedCreateNestedOneWithoutUserInput
+    creditTransactions?: CreditTransactionUncheckedCreateNestedManyWithoutUserInput
+    precisionWeaves?: PrecisionWeaveUncheckedCreateNestedManyWithoutUserInput
+    careerRoadmap?: CareerRoadmapUncheckedCreateNestedOneWithoutUserInput
+    jobApplications?: JobApplicationUncheckedCreateNestedManyWithoutUserInput
+    aiMentorSessions?: AiMentorSessionUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutMessagesInput = {
@@ -28970,6 +39861,12 @@ export namespace Prisma {
     notifications?: NotificationUpdateManyWithoutUserNestedInput
     interviewIqInterviews?: InterviewIQInterviewUpdateManyWithoutUserNestedInput
     interviewIqPayments?: InterviewIQPaymentUpdateManyWithoutUserNestedInput
+    userCredits?: UserCreditsUpdateOneWithoutUserNestedInput
+    creditTransactions?: CreditTransactionUpdateManyWithoutUserNestedInput
+    precisionWeaves?: PrecisionWeaveUpdateManyWithoutUserNestedInput
+    careerRoadmap?: CareerRoadmapUpdateOneWithoutUserNestedInput
+    jobApplications?: JobApplicationUpdateManyWithoutUserNestedInput
+    aiMentorSessions?: AiMentorSessionUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutMessagesInput = {
@@ -28998,6 +39895,12 @@ export namespace Prisma {
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
     interviewIqInterviews?: InterviewIQInterviewUncheckedUpdateManyWithoutUserNestedInput
     interviewIqPayments?: InterviewIQPaymentUncheckedUpdateManyWithoutUserNestedInput
+    userCredits?: UserCreditsUncheckedUpdateOneWithoutUserNestedInput
+    creditTransactions?: CreditTransactionUncheckedUpdateManyWithoutUserNestedInput
+    precisionWeaves?: PrecisionWeaveUncheckedUpdateManyWithoutUserNestedInput
+    careerRoadmap?: CareerRoadmapUncheckedUpdateOneWithoutUserNestedInput
+    jobApplications?: JobApplicationUncheckedUpdateManyWithoutUserNestedInput
+    aiMentorSessions?: AiMentorSessionUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type MentorProfileCreateWithoutRecommendationsInput = {
@@ -29083,6 +39986,12 @@ export namespace Prisma {
     notifications?: NotificationCreateNestedManyWithoutUserInput
     interviewIqInterviews?: InterviewIQInterviewCreateNestedManyWithoutUserInput
     interviewIqPayments?: InterviewIQPaymentCreateNestedManyWithoutUserInput
+    userCredits?: UserCreditsCreateNestedOneWithoutUserInput
+    creditTransactions?: CreditTransactionCreateNestedManyWithoutUserInput
+    precisionWeaves?: PrecisionWeaveCreateNestedManyWithoutUserInput
+    careerRoadmap?: CareerRoadmapCreateNestedOneWithoutUserInput
+    jobApplications?: JobApplicationCreateNestedManyWithoutUserInput
+    aiMentorSessions?: AiMentorSessionCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutRecommendationsInput = {
@@ -29111,6 +40020,12 @@ export namespace Prisma {
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
     interviewIqInterviews?: InterviewIQInterviewUncheckedCreateNestedManyWithoutUserInput
     interviewIqPayments?: InterviewIQPaymentUncheckedCreateNestedManyWithoutUserInput
+    userCredits?: UserCreditsUncheckedCreateNestedOneWithoutUserInput
+    creditTransactions?: CreditTransactionUncheckedCreateNestedManyWithoutUserInput
+    precisionWeaves?: PrecisionWeaveUncheckedCreateNestedManyWithoutUserInput
+    careerRoadmap?: CareerRoadmapUncheckedCreateNestedOneWithoutUserInput
+    jobApplications?: JobApplicationUncheckedCreateNestedManyWithoutUserInput
+    aiMentorSessions?: AiMentorSessionUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutRecommendationsInput = {
@@ -29257,6 +40172,12 @@ export namespace Prisma {
     notifications?: NotificationUpdateManyWithoutUserNestedInput
     interviewIqInterviews?: InterviewIQInterviewUpdateManyWithoutUserNestedInput
     interviewIqPayments?: InterviewIQPaymentUpdateManyWithoutUserNestedInput
+    userCredits?: UserCreditsUpdateOneWithoutUserNestedInput
+    creditTransactions?: CreditTransactionUpdateManyWithoutUserNestedInput
+    precisionWeaves?: PrecisionWeaveUpdateManyWithoutUserNestedInput
+    careerRoadmap?: CareerRoadmapUpdateOneWithoutUserNestedInput
+    jobApplications?: JobApplicationUpdateManyWithoutUserNestedInput
+    aiMentorSessions?: AiMentorSessionUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutRecommendationsInput = {
@@ -29285,6 +40206,12 @@ export namespace Prisma {
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
     interviewIqInterviews?: InterviewIQInterviewUncheckedUpdateManyWithoutUserNestedInput
     interviewIqPayments?: InterviewIQPaymentUncheckedUpdateManyWithoutUserNestedInput
+    userCredits?: UserCreditsUncheckedUpdateOneWithoutUserNestedInput
+    creditTransactions?: CreditTransactionUncheckedUpdateManyWithoutUserNestedInput
+    precisionWeaves?: PrecisionWeaveUncheckedUpdateManyWithoutUserNestedInput
+    careerRoadmap?: CareerRoadmapUncheckedUpdateOneWithoutUserNestedInput
+    jobApplications?: JobApplicationUncheckedUpdateManyWithoutUserNestedInput
+    aiMentorSessions?: AiMentorSessionUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type MentorSessionUpsertWithoutRecommendationsInput = {
@@ -29358,6 +40285,12 @@ export namespace Prisma {
     recommendations?: MentorRecommendationCreateNestedManyWithoutMenteeInput
     interviewIqInterviews?: InterviewIQInterviewCreateNestedManyWithoutUserInput
     interviewIqPayments?: InterviewIQPaymentCreateNestedManyWithoutUserInput
+    userCredits?: UserCreditsCreateNestedOneWithoutUserInput
+    creditTransactions?: CreditTransactionCreateNestedManyWithoutUserInput
+    precisionWeaves?: PrecisionWeaveCreateNestedManyWithoutUserInput
+    careerRoadmap?: CareerRoadmapCreateNestedOneWithoutUserInput
+    jobApplications?: JobApplicationCreateNestedManyWithoutUserInput
+    aiMentorSessions?: AiMentorSessionCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutNotificationsInput = {
@@ -29386,6 +40319,12 @@ export namespace Prisma {
     recommendations?: MentorRecommendationUncheckedCreateNestedManyWithoutMenteeInput
     interviewIqInterviews?: InterviewIQInterviewUncheckedCreateNestedManyWithoutUserInput
     interviewIqPayments?: InterviewIQPaymentUncheckedCreateNestedManyWithoutUserInput
+    userCredits?: UserCreditsUncheckedCreateNestedOneWithoutUserInput
+    creditTransactions?: CreditTransactionUncheckedCreateNestedManyWithoutUserInput
+    precisionWeaves?: PrecisionWeaveUncheckedCreateNestedManyWithoutUserInput
+    careerRoadmap?: CareerRoadmapUncheckedCreateNestedOneWithoutUserInput
+    jobApplications?: JobApplicationUncheckedCreateNestedManyWithoutUserInput
+    aiMentorSessions?: AiMentorSessionUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutNotificationsInput = {
@@ -29430,6 +40369,12 @@ export namespace Prisma {
     recommendations?: MentorRecommendationUpdateManyWithoutMenteeNestedInput
     interviewIqInterviews?: InterviewIQInterviewUpdateManyWithoutUserNestedInput
     interviewIqPayments?: InterviewIQPaymentUpdateManyWithoutUserNestedInput
+    userCredits?: UserCreditsUpdateOneWithoutUserNestedInput
+    creditTransactions?: CreditTransactionUpdateManyWithoutUserNestedInput
+    precisionWeaves?: PrecisionWeaveUpdateManyWithoutUserNestedInput
+    careerRoadmap?: CareerRoadmapUpdateOneWithoutUserNestedInput
+    jobApplications?: JobApplicationUpdateManyWithoutUserNestedInput
+    aiMentorSessions?: AiMentorSessionUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutNotificationsInput = {
@@ -29458,6 +40403,12 @@ export namespace Prisma {
     recommendations?: MentorRecommendationUncheckedUpdateManyWithoutMenteeNestedInput
     interviewIqInterviews?: InterviewIQInterviewUncheckedUpdateManyWithoutUserNestedInput
     interviewIqPayments?: InterviewIQPaymentUncheckedUpdateManyWithoutUserNestedInput
+    userCredits?: UserCreditsUncheckedUpdateOneWithoutUserNestedInput
+    creditTransactions?: CreditTransactionUncheckedUpdateManyWithoutUserNestedInput
+    precisionWeaves?: PrecisionWeaveUncheckedUpdateManyWithoutUserNestedInput
+    careerRoadmap?: CareerRoadmapUncheckedUpdateOneWithoutUserNestedInput
+    jobApplications?: JobApplicationUncheckedUpdateManyWithoutUserNestedInput
+    aiMentorSessions?: AiMentorSessionUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type MentorProfileCreateWithoutRealtimeEventsInput = {
@@ -29580,6 +40531,614 @@ export namespace Prisma {
     recommendations?: MentorRecommendationUncheckedUpdateManyWithoutMentorNestedInput
   }
 
+  export type UserCreateWithoutPrecisionWeavesInput = {
+    id?: string
+    clerkUserId: string
+    email: string
+    name?: string | null
+    imageUrl?: string | null
+    credits?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    bio?: string | null
+    experience?: number | null
+    skills?: UserCreateskillsInput | string[]
+    mentorStatus?: $Enums.MentorStatus
+    mentorStatusReason?: string | null
+    mentorStatusUpdatedAt?: Date | string | null
+    industryInsight?: IndustryInsightCreateNestedOneWithoutUsersInput
+    assessments?: AssessmentCreateNestedManyWithoutUserInput
+    resume?: ResumeCreateNestedOneWithoutUserInput
+    coverLetter?: CoverLetterCreateNestedManyWithoutUserInput
+    mentorProfile?: MentorProfileCreateNestedOneWithoutUserInput
+    mentorSessions?: MentorSessionCreateNestedManyWithoutMenteeInput
+    conversations?: MentorConversationCreateNestedManyWithoutMenteeInput
+    messages?: MentorMessageCreateNestedManyWithoutSenderInput
+    recommendations?: MentorRecommendationCreateNestedManyWithoutMenteeInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    interviewIqInterviews?: InterviewIQInterviewCreateNestedManyWithoutUserInput
+    interviewIqPayments?: InterviewIQPaymentCreateNestedManyWithoutUserInput
+    userCredits?: UserCreditsCreateNestedOneWithoutUserInput
+    creditTransactions?: CreditTransactionCreateNestedManyWithoutUserInput
+    careerRoadmap?: CareerRoadmapCreateNestedOneWithoutUserInput
+    jobApplications?: JobApplicationCreateNestedManyWithoutUserInput
+    aiMentorSessions?: AiMentorSessionCreateNestedManyWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutPrecisionWeavesInput = {
+    id?: string
+    clerkUserId: string
+    email: string
+    name?: string | null
+    imageUrl?: string | null
+    credits?: number
+    industry?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    bio?: string | null
+    experience?: number | null
+    skills?: UserCreateskillsInput | string[]
+    mentorStatus?: $Enums.MentorStatus
+    mentorStatusReason?: string | null
+    mentorStatusUpdatedAt?: Date | string | null
+    assessments?: AssessmentUncheckedCreateNestedManyWithoutUserInput
+    resume?: ResumeUncheckedCreateNestedOneWithoutUserInput
+    coverLetter?: CoverLetterUncheckedCreateNestedManyWithoutUserInput
+    mentorProfile?: MentorProfileUncheckedCreateNestedOneWithoutUserInput
+    mentorSessions?: MentorSessionUncheckedCreateNestedManyWithoutMenteeInput
+    conversations?: MentorConversationUncheckedCreateNestedManyWithoutMenteeInput
+    messages?: MentorMessageUncheckedCreateNestedManyWithoutSenderInput
+    recommendations?: MentorRecommendationUncheckedCreateNestedManyWithoutMenteeInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    interviewIqInterviews?: InterviewIQInterviewUncheckedCreateNestedManyWithoutUserInput
+    interviewIqPayments?: InterviewIQPaymentUncheckedCreateNestedManyWithoutUserInput
+    userCredits?: UserCreditsUncheckedCreateNestedOneWithoutUserInput
+    creditTransactions?: CreditTransactionUncheckedCreateNestedManyWithoutUserInput
+    careerRoadmap?: CareerRoadmapUncheckedCreateNestedOneWithoutUserInput
+    jobApplications?: JobApplicationUncheckedCreateNestedManyWithoutUserInput
+    aiMentorSessions?: AiMentorSessionUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutPrecisionWeavesInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutPrecisionWeavesInput, UserUncheckedCreateWithoutPrecisionWeavesInput>
+  }
+
+  export type UserUpsertWithoutPrecisionWeavesInput = {
+    update: XOR<UserUpdateWithoutPrecisionWeavesInput, UserUncheckedUpdateWithoutPrecisionWeavesInput>
+    create: XOR<UserCreateWithoutPrecisionWeavesInput, UserUncheckedCreateWithoutPrecisionWeavesInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutPrecisionWeavesInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutPrecisionWeavesInput, UserUncheckedUpdateWithoutPrecisionWeavesInput>
+  }
+
+  export type UserUpdateWithoutPrecisionWeavesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clerkUserId?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    credits?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    bio?: NullableStringFieldUpdateOperationsInput | string | null
+    experience?: NullableIntFieldUpdateOperationsInput | number | null
+    skills?: UserUpdateskillsInput | string[]
+    mentorStatus?: EnumMentorStatusFieldUpdateOperationsInput | $Enums.MentorStatus
+    mentorStatusReason?: NullableStringFieldUpdateOperationsInput | string | null
+    mentorStatusUpdatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    industryInsight?: IndustryInsightUpdateOneWithoutUsersNestedInput
+    assessments?: AssessmentUpdateManyWithoutUserNestedInput
+    resume?: ResumeUpdateOneWithoutUserNestedInput
+    coverLetter?: CoverLetterUpdateManyWithoutUserNestedInput
+    mentorProfile?: MentorProfileUpdateOneWithoutUserNestedInput
+    mentorSessions?: MentorSessionUpdateManyWithoutMenteeNestedInput
+    conversations?: MentorConversationUpdateManyWithoutMenteeNestedInput
+    messages?: MentorMessageUpdateManyWithoutSenderNestedInput
+    recommendations?: MentorRecommendationUpdateManyWithoutMenteeNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    interviewIqInterviews?: InterviewIQInterviewUpdateManyWithoutUserNestedInput
+    interviewIqPayments?: InterviewIQPaymentUpdateManyWithoutUserNestedInput
+    userCredits?: UserCreditsUpdateOneWithoutUserNestedInput
+    creditTransactions?: CreditTransactionUpdateManyWithoutUserNestedInput
+    careerRoadmap?: CareerRoadmapUpdateOneWithoutUserNestedInput
+    jobApplications?: JobApplicationUpdateManyWithoutUserNestedInput
+    aiMentorSessions?: AiMentorSessionUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutPrecisionWeavesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clerkUserId?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    credits?: IntFieldUpdateOperationsInput | number
+    industry?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    bio?: NullableStringFieldUpdateOperationsInput | string | null
+    experience?: NullableIntFieldUpdateOperationsInput | number | null
+    skills?: UserUpdateskillsInput | string[]
+    mentorStatus?: EnumMentorStatusFieldUpdateOperationsInput | $Enums.MentorStatus
+    mentorStatusReason?: NullableStringFieldUpdateOperationsInput | string | null
+    mentorStatusUpdatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    assessments?: AssessmentUncheckedUpdateManyWithoutUserNestedInput
+    resume?: ResumeUncheckedUpdateOneWithoutUserNestedInput
+    coverLetter?: CoverLetterUncheckedUpdateManyWithoutUserNestedInput
+    mentorProfile?: MentorProfileUncheckedUpdateOneWithoutUserNestedInput
+    mentorSessions?: MentorSessionUncheckedUpdateManyWithoutMenteeNestedInput
+    conversations?: MentorConversationUncheckedUpdateManyWithoutMenteeNestedInput
+    messages?: MentorMessageUncheckedUpdateManyWithoutSenderNestedInput
+    recommendations?: MentorRecommendationUncheckedUpdateManyWithoutMenteeNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    interviewIqInterviews?: InterviewIQInterviewUncheckedUpdateManyWithoutUserNestedInput
+    interviewIqPayments?: InterviewIQPaymentUncheckedUpdateManyWithoutUserNestedInput
+    userCredits?: UserCreditsUncheckedUpdateOneWithoutUserNestedInput
+    creditTransactions?: CreditTransactionUncheckedUpdateManyWithoutUserNestedInput
+    careerRoadmap?: CareerRoadmapUncheckedUpdateOneWithoutUserNestedInput
+    jobApplications?: JobApplicationUncheckedUpdateManyWithoutUserNestedInput
+    aiMentorSessions?: AiMentorSessionUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserCreateWithoutCareerRoadmapInput = {
+    id?: string
+    clerkUserId: string
+    email: string
+    name?: string | null
+    imageUrl?: string | null
+    credits?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    bio?: string | null
+    experience?: number | null
+    skills?: UserCreateskillsInput | string[]
+    mentorStatus?: $Enums.MentorStatus
+    mentorStatusReason?: string | null
+    mentorStatusUpdatedAt?: Date | string | null
+    industryInsight?: IndustryInsightCreateNestedOneWithoutUsersInput
+    assessments?: AssessmentCreateNestedManyWithoutUserInput
+    resume?: ResumeCreateNestedOneWithoutUserInput
+    coverLetter?: CoverLetterCreateNestedManyWithoutUserInput
+    mentorProfile?: MentorProfileCreateNestedOneWithoutUserInput
+    mentorSessions?: MentorSessionCreateNestedManyWithoutMenteeInput
+    conversations?: MentorConversationCreateNestedManyWithoutMenteeInput
+    messages?: MentorMessageCreateNestedManyWithoutSenderInput
+    recommendations?: MentorRecommendationCreateNestedManyWithoutMenteeInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    interviewIqInterviews?: InterviewIQInterviewCreateNestedManyWithoutUserInput
+    interviewIqPayments?: InterviewIQPaymentCreateNestedManyWithoutUserInput
+    userCredits?: UserCreditsCreateNestedOneWithoutUserInput
+    creditTransactions?: CreditTransactionCreateNestedManyWithoutUserInput
+    precisionWeaves?: PrecisionWeaveCreateNestedManyWithoutUserInput
+    jobApplications?: JobApplicationCreateNestedManyWithoutUserInput
+    aiMentorSessions?: AiMentorSessionCreateNestedManyWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutCareerRoadmapInput = {
+    id?: string
+    clerkUserId: string
+    email: string
+    name?: string | null
+    imageUrl?: string | null
+    credits?: number
+    industry?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    bio?: string | null
+    experience?: number | null
+    skills?: UserCreateskillsInput | string[]
+    mentorStatus?: $Enums.MentorStatus
+    mentorStatusReason?: string | null
+    mentorStatusUpdatedAt?: Date | string | null
+    assessments?: AssessmentUncheckedCreateNestedManyWithoutUserInput
+    resume?: ResumeUncheckedCreateNestedOneWithoutUserInput
+    coverLetter?: CoverLetterUncheckedCreateNestedManyWithoutUserInput
+    mentorProfile?: MentorProfileUncheckedCreateNestedOneWithoutUserInput
+    mentorSessions?: MentorSessionUncheckedCreateNestedManyWithoutMenteeInput
+    conversations?: MentorConversationUncheckedCreateNestedManyWithoutMenteeInput
+    messages?: MentorMessageUncheckedCreateNestedManyWithoutSenderInput
+    recommendations?: MentorRecommendationUncheckedCreateNestedManyWithoutMenteeInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    interviewIqInterviews?: InterviewIQInterviewUncheckedCreateNestedManyWithoutUserInput
+    interviewIqPayments?: InterviewIQPaymentUncheckedCreateNestedManyWithoutUserInput
+    userCredits?: UserCreditsUncheckedCreateNestedOneWithoutUserInput
+    creditTransactions?: CreditTransactionUncheckedCreateNestedManyWithoutUserInput
+    precisionWeaves?: PrecisionWeaveUncheckedCreateNestedManyWithoutUserInput
+    jobApplications?: JobApplicationUncheckedCreateNestedManyWithoutUserInput
+    aiMentorSessions?: AiMentorSessionUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutCareerRoadmapInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutCareerRoadmapInput, UserUncheckedCreateWithoutCareerRoadmapInput>
+  }
+
+  export type UserUpsertWithoutCareerRoadmapInput = {
+    update: XOR<UserUpdateWithoutCareerRoadmapInput, UserUncheckedUpdateWithoutCareerRoadmapInput>
+    create: XOR<UserCreateWithoutCareerRoadmapInput, UserUncheckedCreateWithoutCareerRoadmapInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutCareerRoadmapInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutCareerRoadmapInput, UserUncheckedUpdateWithoutCareerRoadmapInput>
+  }
+
+  export type UserUpdateWithoutCareerRoadmapInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clerkUserId?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    credits?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    bio?: NullableStringFieldUpdateOperationsInput | string | null
+    experience?: NullableIntFieldUpdateOperationsInput | number | null
+    skills?: UserUpdateskillsInput | string[]
+    mentorStatus?: EnumMentorStatusFieldUpdateOperationsInput | $Enums.MentorStatus
+    mentorStatusReason?: NullableStringFieldUpdateOperationsInput | string | null
+    mentorStatusUpdatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    industryInsight?: IndustryInsightUpdateOneWithoutUsersNestedInput
+    assessments?: AssessmentUpdateManyWithoutUserNestedInput
+    resume?: ResumeUpdateOneWithoutUserNestedInput
+    coverLetter?: CoverLetterUpdateManyWithoutUserNestedInput
+    mentorProfile?: MentorProfileUpdateOneWithoutUserNestedInput
+    mentorSessions?: MentorSessionUpdateManyWithoutMenteeNestedInput
+    conversations?: MentorConversationUpdateManyWithoutMenteeNestedInput
+    messages?: MentorMessageUpdateManyWithoutSenderNestedInput
+    recommendations?: MentorRecommendationUpdateManyWithoutMenteeNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    interviewIqInterviews?: InterviewIQInterviewUpdateManyWithoutUserNestedInput
+    interviewIqPayments?: InterviewIQPaymentUpdateManyWithoutUserNestedInput
+    userCredits?: UserCreditsUpdateOneWithoutUserNestedInput
+    creditTransactions?: CreditTransactionUpdateManyWithoutUserNestedInput
+    precisionWeaves?: PrecisionWeaveUpdateManyWithoutUserNestedInput
+    jobApplications?: JobApplicationUpdateManyWithoutUserNestedInput
+    aiMentorSessions?: AiMentorSessionUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutCareerRoadmapInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clerkUserId?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    credits?: IntFieldUpdateOperationsInput | number
+    industry?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    bio?: NullableStringFieldUpdateOperationsInput | string | null
+    experience?: NullableIntFieldUpdateOperationsInput | number | null
+    skills?: UserUpdateskillsInput | string[]
+    mentorStatus?: EnumMentorStatusFieldUpdateOperationsInput | $Enums.MentorStatus
+    mentorStatusReason?: NullableStringFieldUpdateOperationsInput | string | null
+    mentorStatusUpdatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    assessments?: AssessmentUncheckedUpdateManyWithoutUserNestedInput
+    resume?: ResumeUncheckedUpdateOneWithoutUserNestedInput
+    coverLetter?: CoverLetterUncheckedUpdateManyWithoutUserNestedInput
+    mentorProfile?: MentorProfileUncheckedUpdateOneWithoutUserNestedInput
+    mentorSessions?: MentorSessionUncheckedUpdateManyWithoutMenteeNestedInput
+    conversations?: MentorConversationUncheckedUpdateManyWithoutMenteeNestedInput
+    messages?: MentorMessageUncheckedUpdateManyWithoutSenderNestedInput
+    recommendations?: MentorRecommendationUncheckedUpdateManyWithoutMenteeNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    interviewIqInterviews?: InterviewIQInterviewUncheckedUpdateManyWithoutUserNestedInput
+    interviewIqPayments?: InterviewIQPaymentUncheckedUpdateManyWithoutUserNestedInput
+    userCredits?: UserCreditsUncheckedUpdateOneWithoutUserNestedInput
+    creditTransactions?: CreditTransactionUncheckedUpdateManyWithoutUserNestedInput
+    precisionWeaves?: PrecisionWeaveUncheckedUpdateManyWithoutUserNestedInput
+    jobApplications?: JobApplicationUncheckedUpdateManyWithoutUserNestedInput
+    aiMentorSessions?: AiMentorSessionUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserCreateWithoutJobApplicationsInput = {
+    id?: string
+    clerkUserId: string
+    email: string
+    name?: string | null
+    imageUrl?: string | null
+    credits?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    bio?: string | null
+    experience?: number | null
+    skills?: UserCreateskillsInput | string[]
+    mentorStatus?: $Enums.MentorStatus
+    mentorStatusReason?: string | null
+    mentorStatusUpdatedAt?: Date | string | null
+    industryInsight?: IndustryInsightCreateNestedOneWithoutUsersInput
+    assessments?: AssessmentCreateNestedManyWithoutUserInput
+    resume?: ResumeCreateNestedOneWithoutUserInput
+    coverLetter?: CoverLetterCreateNestedManyWithoutUserInput
+    mentorProfile?: MentorProfileCreateNestedOneWithoutUserInput
+    mentorSessions?: MentorSessionCreateNestedManyWithoutMenteeInput
+    conversations?: MentorConversationCreateNestedManyWithoutMenteeInput
+    messages?: MentorMessageCreateNestedManyWithoutSenderInput
+    recommendations?: MentorRecommendationCreateNestedManyWithoutMenteeInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    interviewIqInterviews?: InterviewIQInterviewCreateNestedManyWithoutUserInput
+    interviewIqPayments?: InterviewIQPaymentCreateNestedManyWithoutUserInput
+    userCredits?: UserCreditsCreateNestedOneWithoutUserInput
+    creditTransactions?: CreditTransactionCreateNestedManyWithoutUserInput
+    precisionWeaves?: PrecisionWeaveCreateNestedManyWithoutUserInput
+    careerRoadmap?: CareerRoadmapCreateNestedOneWithoutUserInput
+    aiMentorSessions?: AiMentorSessionCreateNestedManyWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutJobApplicationsInput = {
+    id?: string
+    clerkUserId: string
+    email: string
+    name?: string | null
+    imageUrl?: string | null
+    credits?: number
+    industry?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    bio?: string | null
+    experience?: number | null
+    skills?: UserCreateskillsInput | string[]
+    mentorStatus?: $Enums.MentorStatus
+    mentorStatusReason?: string | null
+    mentorStatusUpdatedAt?: Date | string | null
+    assessments?: AssessmentUncheckedCreateNestedManyWithoutUserInput
+    resume?: ResumeUncheckedCreateNestedOneWithoutUserInput
+    coverLetter?: CoverLetterUncheckedCreateNestedManyWithoutUserInput
+    mentorProfile?: MentorProfileUncheckedCreateNestedOneWithoutUserInput
+    mentorSessions?: MentorSessionUncheckedCreateNestedManyWithoutMenteeInput
+    conversations?: MentorConversationUncheckedCreateNestedManyWithoutMenteeInput
+    messages?: MentorMessageUncheckedCreateNestedManyWithoutSenderInput
+    recommendations?: MentorRecommendationUncheckedCreateNestedManyWithoutMenteeInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    interviewIqInterviews?: InterviewIQInterviewUncheckedCreateNestedManyWithoutUserInput
+    interviewIqPayments?: InterviewIQPaymentUncheckedCreateNestedManyWithoutUserInput
+    userCredits?: UserCreditsUncheckedCreateNestedOneWithoutUserInput
+    creditTransactions?: CreditTransactionUncheckedCreateNestedManyWithoutUserInput
+    precisionWeaves?: PrecisionWeaveUncheckedCreateNestedManyWithoutUserInput
+    careerRoadmap?: CareerRoadmapUncheckedCreateNestedOneWithoutUserInput
+    aiMentorSessions?: AiMentorSessionUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutJobApplicationsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutJobApplicationsInput, UserUncheckedCreateWithoutJobApplicationsInput>
+  }
+
+  export type UserUpsertWithoutJobApplicationsInput = {
+    update: XOR<UserUpdateWithoutJobApplicationsInput, UserUncheckedUpdateWithoutJobApplicationsInput>
+    create: XOR<UserCreateWithoutJobApplicationsInput, UserUncheckedCreateWithoutJobApplicationsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutJobApplicationsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutJobApplicationsInput, UserUncheckedUpdateWithoutJobApplicationsInput>
+  }
+
+  export type UserUpdateWithoutJobApplicationsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clerkUserId?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    credits?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    bio?: NullableStringFieldUpdateOperationsInput | string | null
+    experience?: NullableIntFieldUpdateOperationsInput | number | null
+    skills?: UserUpdateskillsInput | string[]
+    mentorStatus?: EnumMentorStatusFieldUpdateOperationsInput | $Enums.MentorStatus
+    mentorStatusReason?: NullableStringFieldUpdateOperationsInput | string | null
+    mentorStatusUpdatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    industryInsight?: IndustryInsightUpdateOneWithoutUsersNestedInput
+    assessments?: AssessmentUpdateManyWithoutUserNestedInput
+    resume?: ResumeUpdateOneWithoutUserNestedInput
+    coverLetter?: CoverLetterUpdateManyWithoutUserNestedInput
+    mentorProfile?: MentorProfileUpdateOneWithoutUserNestedInput
+    mentorSessions?: MentorSessionUpdateManyWithoutMenteeNestedInput
+    conversations?: MentorConversationUpdateManyWithoutMenteeNestedInput
+    messages?: MentorMessageUpdateManyWithoutSenderNestedInput
+    recommendations?: MentorRecommendationUpdateManyWithoutMenteeNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    interviewIqInterviews?: InterviewIQInterviewUpdateManyWithoutUserNestedInput
+    interviewIqPayments?: InterviewIQPaymentUpdateManyWithoutUserNestedInput
+    userCredits?: UserCreditsUpdateOneWithoutUserNestedInput
+    creditTransactions?: CreditTransactionUpdateManyWithoutUserNestedInput
+    precisionWeaves?: PrecisionWeaveUpdateManyWithoutUserNestedInput
+    careerRoadmap?: CareerRoadmapUpdateOneWithoutUserNestedInput
+    aiMentorSessions?: AiMentorSessionUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutJobApplicationsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clerkUserId?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    credits?: IntFieldUpdateOperationsInput | number
+    industry?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    bio?: NullableStringFieldUpdateOperationsInput | string | null
+    experience?: NullableIntFieldUpdateOperationsInput | number | null
+    skills?: UserUpdateskillsInput | string[]
+    mentorStatus?: EnumMentorStatusFieldUpdateOperationsInput | $Enums.MentorStatus
+    mentorStatusReason?: NullableStringFieldUpdateOperationsInput | string | null
+    mentorStatusUpdatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    assessments?: AssessmentUncheckedUpdateManyWithoutUserNestedInput
+    resume?: ResumeUncheckedUpdateOneWithoutUserNestedInput
+    coverLetter?: CoverLetterUncheckedUpdateManyWithoutUserNestedInput
+    mentorProfile?: MentorProfileUncheckedUpdateOneWithoutUserNestedInput
+    mentorSessions?: MentorSessionUncheckedUpdateManyWithoutMenteeNestedInput
+    conversations?: MentorConversationUncheckedUpdateManyWithoutMenteeNestedInput
+    messages?: MentorMessageUncheckedUpdateManyWithoutSenderNestedInput
+    recommendations?: MentorRecommendationUncheckedUpdateManyWithoutMenteeNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    interviewIqInterviews?: InterviewIQInterviewUncheckedUpdateManyWithoutUserNestedInput
+    interviewIqPayments?: InterviewIQPaymentUncheckedUpdateManyWithoutUserNestedInput
+    userCredits?: UserCreditsUncheckedUpdateOneWithoutUserNestedInput
+    creditTransactions?: CreditTransactionUncheckedUpdateManyWithoutUserNestedInput
+    precisionWeaves?: PrecisionWeaveUncheckedUpdateManyWithoutUserNestedInput
+    careerRoadmap?: CareerRoadmapUncheckedUpdateOneWithoutUserNestedInput
+    aiMentorSessions?: AiMentorSessionUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserCreateWithoutAiMentorSessionsInput = {
+    id?: string
+    clerkUserId: string
+    email: string
+    name?: string | null
+    imageUrl?: string | null
+    credits?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    bio?: string | null
+    experience?: number | null
+    skills?: UserCreateskillsInput | string[]
+    mentorStatus?: $Enums.MentorStatus
+    mentorStatusReason?: string | null
+    mentorStatusUpdatedAt?: Date | string | null
+    industryInsight?: IndustryInsightCreateNestedOneWithoutUsersInput
+    assessments?: AssessmentCreateNestedManyWithoutUserInput
+    resume?: ResumeCreateNestedOneWithoutUserInput
+    coverLetter?: CoverLetterCreateNestedManyWithoutUserInput
+    mentorProfile?: MentorProfileCreateNestedOneWithoutUserInput
+    mentorSessions?: MentorSessionCreateNestedManyWithoutMenteeInput
+    conversations?: MentorConversationCreateNestedManyWithoutMenteeInput
+    messages?: MentorMessageCreateNestedManyWithoutSenderInput
+    recommendations?: MentorRecommendationCreateNestedManyWithoutMenteeInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    interviewIqInterviews?: InterviewIQInterviewCreateNestedManyWithoutUserInput
+    interviewIqPayments?: InterviewIQPaymentCreateNestedManyWithoutUserInput
+    userCredits?: UserCreditsCreateNestedOneWithoutUserInput
+    creditTransactions?: CreditTransactionCreateNestedManyWithoutUserInput
+    precisionWeaves?: PrecisionWeaveCreateNestedManyWithoutUserInput
+    careerRoadmap?: CareerRoadmapCreateNestedOneWithoutUserInput
+    jobApplications?: JobApplicationCreateNestedManyWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutAiMentorSessionsInput = {
+    id?: string
+    clerkUserId: string
+    email: string
+    name?: string | null
+    imageUrl?: string | null
+    credits?: number
+    industry?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    bio?: string | null
+    experience?: number | null
+    skills?: UserCreateskillsInput | string[]
+    mentorStatus?: $Enums.MentorStatus
+    mentorStatusReason?: string | null
+    mentorStatusUpdatedAt?: Date | string | null
+    assessments?: AssessmentUncheckedCreateNestedManyWithoutUserInput
+    resume?: ResumeUncheckedCreateNestedOneWithoutUserInput
+    coverLetter?: CoverLetterUncheckedCreateNestedManyWithoutUserInput
+    mentorProfile?: MentorProfileUncheckedCreateNestedOneWithoutUserInput
+    mentorSessions?: MentorSessionUncheckedCreateNestedManyWithoutMenteeInput
+    conversations?: MentorConversationUncheckedCreateNestedManyWithoutMenteeInput
+    messages?: MentorMessageUncheckedCreateNestedManyWithoutSenderInput
+    recommendations?: MentorRecommendationUncheckedCreateNestedManyWithoutMenteeInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    interviewIqInterviews?: InterviewIQInterviewUncheckedCreateNestedManyWithoutUserInput
+    interviewIqPayments?: InterviewIQPaymentUncheckedCreateNestedManyWithoutUserInput
+    userCredits?: UserCreditsUncheckedCreateNestedOneWithoutUserInput
+    creditTransactions?: CreditTransactionUncheckedCreateNestedManyWithoutUserInput
+    precisionWeaves?: PrecisionWeaveUncheckedCreateNestedManyWithoutUserInput
+    careerRoadmap?: CareerRoadmapUncheckedCreateNestedOneWithoutUserInput
+    jobApplications?: JobApplicationUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutAiMentorSessionsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutAiMentorSessionsInput, UserUncheckedCreateWithoutAiMentorSessionsInput>
+  }
+
+  export type UserUpsertWithoutAiMentorSessionsInput = {
+    update: XOR<UserUpdateWithoutAiMentorSessionsInput, UserUncheckedUpdateWithoutAiMentorSessionsInput>
+    create: XOR<UserCreateWithoutAiMentorSessionsInput, UserUncheckedCreateWithoutAiMentorSessionsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutAiMentorSessionsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutAiMentorSessionsInput, UserUncheckedUpdateWithoutAiMentorSessionsInput>
+  }
+
+  export type UserUpdateWithoutAiMentorSessionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clerkUserId?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    credits?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    bio?: NullableStringFieldUpdateOperationsInput | string | null
+    experience?: NullableIntFieldUpdateOperationsInput | number | null
+    skills?: UserUpdateskillsInput | string[]
+    mentorStatus?: EnumMentorStatusFieldUpdateOperationsInput | $Enums.MentorStatus
+    mentorStatusReason?: NullableStringFieldUpdateOperationsInput | string | null
+    mentorStatusUpdatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    industryInsight?: IndustryInsightUpdateOneWithoutUsersNestedInput
+    assessments?: AssessmentUpdateManyWithoutUserNestedInput
+    resume?: ResumeUpdateOneWithoutUserNestedInput
+    coverLetter?: CoverLetterUpdateManyWithoutUserNestedInput
+    mentorProfile?: MentorProfileUpdateOneWithoutUserNestedInput
+    mentorSessions?: MentorSessionUpdateManyWithoutMenteeNestedInput
+    conversations?: MentorConversationUpdateManyWithoutMenteeNestedInput
+    messages?: MentorMessageUpdateManyWithoutSenderNestedInput
+    recommendations?: MentorRecommendationUpdateManyWithoutMenteeNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    interviewIqInterviews?: InterviewIQInterviewUpdateManyWithoutUserNestedInput
+    interviewIqPayments?: InterviewIQPaymentUpdateManyWithoutUserNestedInput
+    userCredits?: UserCreditsUpdateOneWithoutUserNestedInput
+    creditTransactions?: CreditTransactionUpdateManyWithoutUserNestedInput
+    precisionWeaves?: PrecisionWeaveUpdateManyWithoutUserNestedInput
+    careerRoadmap?: CareerRoadmapUpdateOneWithoutUserNestedInput
+    jobApplications?: JobApplicationUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutAiMentorSessionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clerkUserId?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    credits?: IntFieldUpdateOperationsInput | number
+    industry?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    bio?: NullableStringFieldUpdateOperationsInput | string | null
+    experience?: NullableIntFieldUpdateOperationsInput | number | null
+    skills?: UserUpdateskillsInput | string[]
+    mentorStatus?: EnumMentorStatusFieldUpdateOperationsInput | $Enums.MentorStatus
+    mentorStatusReason?: NullableStringFieldUpdateOperationsInput | string | null
+    mentorStatusUpdatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    assessments?: AssessmentUncheckedUpdateManyWithoutUserNestedInput
+    resume?: ResumeUncheckedUpdateOneWithoutUserNestedInput
+    coverLetter?: CoverLetterUncheckedUpdateManyWithoutUserNestedInput
+    mentorProfile?: MentorProfileUncheckedUpdateOneWithoutUserNestedInput
+    mentorSessions?: MentorSessionUncheckedUpdateManyWithoutMenteeNestedInput
+    conversations?: MentorConversationUncheckedUpdateManyWithoutMenteeNestedInput
+    messages?: MentorMessageUncheckedUpdateManyWithoutSenderNestedInput
+    recommendations?: MentorRecommendationUncheckedUpdateManyWithoutMenteeNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    interviewIqInterviews?: InterviewIQInterviewUncheckedUpdateManyWithoutUserNestedInput
+    interviewIqPayments?: InterviewIQPaymentUncheckedUpdateManyWithoutUserNestedInput
+    userCredits?: UserCreditsUncheckedUpdateOneWithoutUserNestedInput
+    creditTransactions?: CreditTransactionUncheckedUpdateManyWithoutUserNestedInput
+    precisionWeaves?: PrecisionWeaveUncheckedUpdateManyWithoutUserNestedInput
+    careerRoadmap?: CareerRoadmapUncheckedUpdateOneWithoutUserNestedInput
+    jobApplications?: JobApplicationUncheckedUpdateManyWithoutUserNestedInput
+  }
+
   export type AssessmentCreateManyUserInput = {
     id?: string
     quizScore: number
@@ -29678,6 +41237,62 @@ export namespace Prisma {
     razorpayOrderId?: string | null
     razorpayPaymentId?: string | null
     status?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type CreditTransactionCreateManyUserInput = {
+    id?: string
+    amount: number
+    type: $Enums.CreditTransactionType
+    description: string
+    featureUsed?: string | null
+    createdAt?: Date | string
+  }
+
+  export type PrecisionWeaveCreateManyUserInput = {
+    id?: string
+    jobTitle: string
+    companyName: string
+    jobDescription: string
+    originalResume: string
+    refinedResume: string
+    atsScoreBefore?: number | null
+    atsScoreAfter?: number | null
+    matchedKeywords?: PrecisionWeaveCreatematchedKeywordsInput | string[]
+    missingKeywords?: PrecisionWeaveCreatemissingKeywordsInput | string[]
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type JobApplicationCreateManyUserInput = {
+    id?: string
+    companyName: string
+    jobTitle: string
+    jobUrl?: string | null
+    salary?: string | null
+    location?: string | null
+    workType?: string | null
+    status?: $Enums.ApplicationStatus
+    priority?: string
+    appliedDate?: Date | string | null
+    deadlineDate?: Date | string | null
+    followUpDate?: Date | string | null
+    notes?: string | null
+    jobDescription?: string | null
+    precisionWeaveId?: string | null
+    coverLetterId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type AiMentorSessionCreateManyUserInput = {
+    id?: string
+    title: string
+    messages?: AiMentorSessionCreatemessagesInput | InputJsonValue[]
+    context?: string | null
+    category?: string | null
+    isArchived?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -29992,6 +41607,174 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type CreditTransactionUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    amount?: IntFieldUpdateOperationsInput | number
+    type?: EnumCreditTransactionTypeFieldUpdateOperationsInput | $Enums.CreditTransactionType
+    description?: StringFieldUpdateOperationsInput | string
+    featureUsed?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CreditTransactionUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    amount?: IntFieldUpdateOperationsInput | number
+    type?: EnumCreditTransactionTypeFieldUpdateOperationsInput | $Enums.CreditTransactionType
+    description?: StringFieldUpdateOperationsInput | string
+    featureUsed?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CreditTransactionUncheckedUpdateManyWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    amount?: IntFieldUpdateOperationsInput | number
+    type?: EnumCreditTransactionTypeFieldUpdateOperationsInput | $Enums.CreditTransactionType
+    description?: StringFieldUpdateOperationsInput | string
+    featureUsed?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PrecisionWeaveUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    jobTitle?: StringFieldUpdateOperationsInput | string
+    companyName?: StringFieldUpdateOperationsInput | string
+    jobDescription?: StringFieldUpdateOperationsInput | string
+    originalResume?: StringFieldUpdateOperationsInput | string
+    refinedResume?: StringFieldUpdateOperationsInput | string
+    atsScoreBefore?: NullableFloatFieldUpdateOperationsInput | number | null
+    atsScoreAfter?: NullableFloatFieldUpdateOperationsInput | number | null
+    matchedKeywords?: PrecisionWeaveUpdatematchedKeywordsInput | string[]
+    missingKeywords?: PrecisionWeaveUpdatemissingKeywordsInput | string[]
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PrecisionWeaveUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    jobTitle?: StringFieldUpdateOperationsInput | string
+    companyName?: StringFieldUpdateOperationsInput | string
+    jobDescription?: StringFieldUpdateOperationsInput | string
+    originalResume?: StringFieldUpdateOperationsInput | string
+    refinedResume?: StringFieldUpdateOperationsInput | string
+    atsScoreBefore?: NullableFloatFieldUpdateOperationsInput | number | null
+    atsScoreAfter?: NullableFloatFieldUpdateOperationsInput | number | null
+    matchedKeywords?: PrecisionWeaveUpdatematchedKeywordsInput | string[]
+    missingKeywords?: PrecisionWeaveUpdatemissingKeywordsInput | string[]
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PrecisionWeaveUncheckedUpdateManyWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    jobTitle?: StringFieldUpdateOperationsInput | string
+    companyName?: StringFieldUpdateOperationsInput | string
+    jobDescription?: StringFieldUpdateOperationsInput | string
+    originalResume?: StringFieldUpdateOperationsInput | string
+    refinedResume?: StringFieldUpdateOperationsInput | string
+    atsScoreBefore?: NullableFloatFieldUpdateOperationsInput | number | null
+    atsScoreAfter?: NullableFloatFieldUpdateOperationsInput | number | null
+    matchedKeywords?: PrecisionWeaveUpdatematchedKeywordsInput | string[]
+    missingKeywords?: PrecisionWeaveUpdatemissingKeywordsInput | string[]
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type JobApplicationUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyName?: StringFieldUpdateOperationsInput | string
+    jobTitle?: StringFieldUpdateOperationsInput | string
+    jobUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    salary?: NullableStringFieldUpdateOperationsInput | string | null
+    location?: NullableStringFieldUpdateOperationsInput | string | null
+    workType?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumApplicationStatusFieldUpdateOperationsInput | $Enums.ApplicationStatus
+    priority?: StringFieldUpdateOperationsInput | string
+    appliedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deadlineDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    followUpDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    jobDescription?: NullableStringFieldUpdateOperationsInput | string | null
+    precisionWeaveId?: NullableStringFieldUpdateOperationsInput | string | null
+    coverLetterId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type JobApplicationUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyName?: StringFieldUpdateOperationsInput | string
+    jobTitle?: StringFieldUpdateOperationsInput | string
+    jobUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    salary?: NullableStringFieldUpdateOperationsInput | string | null
+    location?: NullableStringFieldUpdateOperationsInput | string | null
+    workType?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumApplicationStatusFieldUpdateOperationsInput | $Enums.ApplicationStatus
+    priority?: StringFieldUpdateOperationsInput | string
+    appliedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deadlineDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    followUpDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    jobDescription?: NullableStringFieldUpdateOperationsInput | string | null
+    precisionWeaveId?: NullableStringFieldUpdateOperationsInput | string | null
+    coverLetterId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type JobApplicationUncheckedUpdateManyWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyName?: StringFieldUpdateOperationsInput | string
+    jobTitle?: StringFieldUpdateOperationsInput | string
+    jobUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    salary?: NullableStringFieldUpdateOperationsInput | string | null
+    location?: NullableStringFieldUpdateOperationsInput | string | null
+    workType?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumApplicationStatusFieldUpdateOperationsInput | $Enums.ApplicationStatus
+    priority?: StringFieldUpdateOperationsInput | string
+    appliedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deadlineDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    followUpDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    jobDescription?: NullableStringFieldUpdateOperationsInput | string | null
+    precisionWeaveId?: NullableStringFieldUpdateOperationsInput | string | null
+    coverLetterId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AiMentorSessionUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    messages?: AiMentorSessionUpdatemessagesInput | InputJsonValue[]
+    context?: NullableStringFieldUpdateOperationsInput | string | null
+    category?: NullableStringFieldUpdateOperationsInput | string | null
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AiMentorSessionUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    messages?: AiMentorSessionUpdatemessagesInput | InputJsonValue[]
+    context?: NullableStringFieldUpdateOperationsInput | string | null
+    category?: NullableStringFieldUpdateOperationsInput | string | null
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AiMentorSessionUncheckedUpdateManyWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    messages?: AiMentorSessionUpdatemessagesInput | InputJsonValue[]
+    context?: NullableStringFieldUpdateOperationsInput | string | null
+    category?: NullableStringFieldUpdateOperationsInput | string | null
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type UserCreateManyIndustryInsightInput = {
     id?: string
     clerkUserId: string
@@ -30035,6 +41818,12 @@ export namespace Prisma {
     notifications?: NotificationUpdateManyWithoutUserNestedInput
     interviewIqInterviews?: InterviewIQInterviewUpdateManyWithoutUserNestedInput
     interviewIqPayments?: InterviewIQPaymentUpdateManyWithoutUserNestedInput
+    userCredits?: UserCreditsUpdateOneWithoutUserNestedInput
+    creditTransactions?: CreditTransactionUpdateManyWithoutUserNestedInput
+    precisionWeaves?: PrecisionWeaveUpdateManyWithoutUserNestedInput
+    careerRoadmap?: CareerRoadmapUpdateOneWithoutUserNestedInput
+    jobApplications?: JobApplicationUpdateManyWithoutUserNestedInput
+    aiMentorSessions?: AiMentorSessionUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutIndustryInsightInput = {
@@ -30063,6 +41852,12 @@ export namespace Prisma {
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
     interviewIqInterviews?: InterviewIQInterviewUncheckedUpdateManyWithoutUserNestedInput
     interviewIqPayments?: InterviewIQPaymentUncheckedUpdateManyWithoutUserNestedInput
+    userCredits?: UserCreditsUncheckedUpdateOneWithoutUserNestedInput
+    creditTransactions?: CreditTransactionUncheckedUpdateManyWithoutUserNestedInput
+    precisionWeaves?: PrecisionWeaveUncheckedUpdateManyWithoutUserNestedInput
+    careerRoadmap?: CareerRoadmapUncheckedUpdateOneWithoutUserNestedInput
+    jobApplications?: JobApplicationUncheckedUpdateManyWithoutUserNestedInput
+    aiMentorSessions?: AiMentorSessionUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateManyWithoutIndustryInsightInput = {

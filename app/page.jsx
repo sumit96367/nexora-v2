@@ -1,23 +1,27 @@
-import HeroSection from '@/components/hero';
-import RobotShowcase from '@/components/robot-showcase';
-import { LandingSections } from '@/components/landing-sections';
-import { features } from '@/data/features';
-import { howItWorks } from '@/data/howItWork';
-import { testimonial } from '@/data/testimonials';
-import { faqs } from '@/data/faqs';
+import Image from "next/image";
+import { Suspense } from "react";
+import dynamic from "next/dynamic";
+
+const FeaturesSection = dynamic(() => import("@/components/home/FeaturesSection"));
+const StatsSection = dynamic(() => import("@/components/home/StatsSection"));
+const HowItWorksSection = dynamic(() => import("@/components/home/HowItWorksSection"));
+const TestimonialsSection = dynamic(() => import("@/components/home/TestimonialsSection"));
+const FAQSection = dynamic(() => import("@/components/home/FAQSection"));
+
+import { HeroSection } from "@/components/blocks/hero-section-1";
 
 export default function LandingPage() {
   return (
     <div className="relative">
       <div className="grid-background" />
       <HeroSection />
-      <RobotShowcase />
-      <LandingSections
-        features={features}
-        howItWorks={howItWorks}
-        testimonials={testimonial}
-        faqs={faqs}
-      />
+      <Suspense fallback={<div className="h-32 animate-pulse bg-[#111118]" />}>
+        <FeaturesSection />
+        <StatsSection />
+        <HowItWorksSection />
+        <TestimonialsSection />
+        <FAQSection />
+      </Suspense>
     </div>
   );
 }

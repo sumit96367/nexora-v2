@@ -10,12 +10,14 @@ const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
   display: "swap",
+  preload: true,
 });
 
 const playfair = Playfair_Display({
   subsets: ["latin"],
   variable: "--font-playfair",
   display: "swap",
+  preload: true,
   weight: ["400", "500", "600", "700", "800", "900"],
   style: ["normal", "italic"],
 });
@@ -23,11 +25,22 @@ const playfair = Playfair_Display({
 export const metadata = {
   title: "Nexora — AI Career Coach",
   icons: {
-    icon: "/logo3.png",
+    icon: "/logo2.png",
     shortcut: "/favicon.ico",
-    apple: "/logo3.png",
+    apple: "/logo2.png",
   },
   description: "Advance your career with AI-powered guidance, interview preparation, and resume optimization.",
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "black-translucent",
+  },
+};
+
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
+  themeColor: "#09090E",
 };
 
 export default function RootLayout({ children }) {
@@ -57,9 +70,11 @@ export default function RootLayout({ children }) {
                 <div className="flex flex-col md:flex-row items-center justify-between gap-8">
                   {/* Logo + tagline */}
                   <div className="flex flex-col items-center md:items-start gap-2">
-                    <div className="font-display text-2xl font-bold tracking-tight text-[#F0EFE9]">
-                      <span className="gold-gradient-text">N</span>exora
-                    </div>
+                    <img
+                      src="/logo2.png?v=2"
+                      alt="Nexora Logo"
+                      className="h-20 md:h-20 w-auto object-contain"
+                    />
                     <p className="text-sm text-[#7A7A8C] font-display italic">
                       Architecting the future of careers.
                     </p>

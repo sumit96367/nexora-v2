@@ -1,5 +1,5 @@
 "use server";
-import { revalidatePath } from "next/cache";
+import { unstable_cache } from "next/cache";
 import { auth } from "@clerk/nextjs/server";
 import { db } from "@/lib/prisma";
 import { generateWithAI } from "@/lib/ai";
@@ -67,6 +67,11 @@ export async function getIndustryInsights() {
         return null;
     }
 
+    const cachedInsight = await getCachedIndustryInsight(user.industry);
+    if (cachedInsight) {
+        return cachedInsight;
+    }
+
     if (!user.industryInsight) {
         const insights = await generateAIInsights(user.industry);
 
@@ -81,3 +86,14 @@ export async function getIndustryInsights() {
     }
     return user.industryInsight;
 }
+
+export const getCachedIndustryInsight = unstable_cache(
+  async (industry) => {
+    if (!industry) return null;
+    return db.industryInsight.findUnique({
+      where: { industry },
+    });
+  },
+  ["industry-insight"],
+  { revalidate: 3600 }
+);

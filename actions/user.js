@@ -4,6 +4,7 @@ import { auth } from "@clerk/nextjs/server";
 import { db } from "@/lib/prisma";
 import { revalidatePath } from "next/cache";
 import { generateAIInsights } from "./dashboard";
+import { awardBonusCredits } from "./credits";
 
 export async function updateUser(data) {
     const { userId } = await auth();
@@ -19,6 +20,9 @@ export async function updateUser(data) {
     }
 
     try {
+        const wasOnboarded = !!user.industry;
+        const wasProfileComplete = !!user.bio && Array.isArray(user.skills) && user.skills.length >= 3;
+
         const result = await db.$transaction(async (tx) => {
             //find if the industry exists
             let industryInsight = await tx.industryInsight.findUnique({
@@ -56,7 +60,29 @@ export async function updateUser(data) {
             timeout: 10000,
         });
         revalidatePath('/');
-        return result.user;
+
+        const isNowProfileComplete =
+          !!result.updatedUser.bio &&
+          Array.isArray(result.updatedUser.skills) &&
+          result.updatedUser.skills.length >= 3;
+
+        if (!wasOnboarded && !!result.updatedUser.industry) {
+          await awardBonusCredits(
+            "ONBOARDING_BONUS",
+            20,
+            "Bonus for completing onboarding"
+          );
+        }
+
+        if (isNowProfileComplete && !wasProfileComplete) {
+          await awardBonusCredits(
+            "PROFILE_COMPLETE",
+            15,
+            "Bonus for completing your profile"
+          );
+        }
+
+        return result.updatedUser;
     } catch (error) {
         console.error('Error updating user:', error.message);
         throw new Error('Failed to update user');
